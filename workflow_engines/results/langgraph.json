@@ -1,0 +1,172 @@
+{
+  "benchmark": "native dependent order workflow",
+  "framework": "langgraph",
+  "generated_at": "2026-11-19T17:05:05.221488+00:00",
+  "model": "<BENCHMARK_MODEL>",
+  "endpoint_host": "<azure-endpoint>.openai.azure.com",
+  "model_options": {
+    "reasoning_effort": "medium"
+  },
+  "requested_temperature": null,
+  "max_output_tokens_per_call": 1024,
+  "max_model_calls_per_workflow": 9,
+  "retry_attempts": 0,
+  "request_timeout_seconds": 180,
+  "repetitions": 4,
+  "workflow": [
+    "order",
+    "shipment",
+    "resolution policy"
+  ],
+  "results": [
+    {
+      "framework": "langgraph",
+      "repetition": 1,
+      "trace_path": "<repo-root>/benchmarks/workflow_engines/results/traces/20261119T170341.354567Z-b4d38bf9/langgraph-rep-1.json.gz",
+      "answer": "[{'id': 'rs_0379a0705d200a30016aff2bec84a8819587930eb509a8a9e0', 'summary': [], 'type': 'reasoning', 'content': [], 'encrypted_content': 'gAAAAABq_yvtbK95HlD60PwHzlfsNZ4rSLMekTnzxbE7DWaXraVKhBlbkCMZRPVncZj6phnYZDcXG0Dv2sPGC3YPh_MROkDTVk-AgNnp5oI8s4J7orlw4J09k7m66r2fT5pQB-kmozOm9P3THBNKngrZl5Q8SArYxkuZIaOhos9Y3OLsBwk39HcO8Alt9VlDetsundJmdu3wYekJD6zbdzRVM_cOt8GTcXsSAXdE_B9JiEx9zyXNnqyEopCaoFEboaBkCx51hxmORtG9C5L-umSGg45iAznjs7dFMWKCuB_38_UFZf71Guo4-nZo8bPH-h2RsyHnWKGh3P168pr_GJ6x2xdMkqcBqRQ7DPo4AH2qQhFqiBlOoP01nHq7iU26YIJkh6Pp-ZjELbOkE5QH4KWFFQAwYJcxTbbI1l-89q6hMJuGygctgiSNX0aOEtO2kT8-R33E1GBHT63FAHopygjk7m_KNLvDUuJMIidvKREUzGkmvqPrudShWdoRAMsBz-ny2f6JwoBtK1ej0sGTpJifi-bLiHJkdQ9CwBgAfem0OdOxvNmtk0lXQ36sIaP9aRKRJipX8gRgUhggRTDZNlM07Z7Qcx0JRM6WqcrzgqWhYnN75wAStmwq67g4oKyXk__SLC9rgdiaMLKxV0SN4gbydBCN8OkyBevYGrwUQXCzGH7ICUGqSPRJe_-usDd-CHSFlItb1HZoKOBBEwZSZ3HmWu8izFUJ1o-2Ov_94MBjqSmgpG2PwGnvDIcxPSrNkxk-sPmwK7WOF82CSFfIpK150kQuTzbATSHvILCjbXr-SHBqnqNa_Tk3hVmnuJNWFFFpsJWG7e6FC1syR9pnEJPLQD4f7lNLRr3pjeM3Ao0ixvemKTguRJEdRVea1nnL5LA-w_JOf5pqrmumOUt5A1R2Teff0XRQzw6qkdLPysgVv_jZuHlDrkXmF2FdzNxAUgghqqyJm6RN7IFylglfPZZPPeVTkRg0aA1nC2HxL3H6aW_T3Z9Q-vbtvMFk5tXAE-afv41-34YzhaVm3v3Wa70RihgVrY09xeD85Pap33S3PIhiN1nRSQWACi5FN4ZmwjIYSXhmjP1GNn_xY7QYtEi9dUadA-FEssDSvLQuvmPQPMKwf8Qc9Zhk0wsKxkjI33aHcyon1cI1HM6zSaj3g_kfGrz8vPUninoYCh4EYfZzSqlJd71j-xRpyydUfM9d9NOrXapP8pnVsWkH57mUYa2ZdTtgCnRCDqnvMyRCwFTGBUoB3m7XlfSQl3duSfY7zNbecSTp7JDUaL_chyzhYe6skmFQEGmAPhGYs2ae7pmXh8JA3_lGk-9rkjvSL_k5nroaXAHWGG6iL1FlYELfHzwPOUyQ8prIXHt93J6GBZIyEu-0ueeQ_-H8mhoX0ux5b-YI9HPpsGkYkzARWKTEDJOJV7Y7BvV0wyiBa9cZfqOvQ2C1RZi1uOWjrVejnBZQJ6I7dcZSyAoYzccyyXwSXZAfYa_69GLhebS-dQ8G_WYIORiCers0ZQiPjF3BSUjMc1wecGfz64NhrF4IjZaTc-nUegzrXAcGZwi4GxcRFtG4zDrnVMTunhoohESCfyYbHzNBBmkigGI27NG-0dKcaEKj9fWQKKvgPD1WhT3G_W3ckdttTYBpm6rZKAQlr0lKGeYarNWxIDgQ'}, {'type': 'text', 'text': '- **Internal order ID:** IN-88231  \\n- **Status:** Delayed  \\n- **Destination:** Oslo  \\n- **Carrier:** NordShip  \\n- **Latest scan:** Customs hold  \\n- **Approved resolution policy:** Open a carrier case within 2 hours and send the customer a delay notice.', 'annotations': [], 'id': 'msg_0379a0705d200a30016aff2becabb88195a4457a33c3a35a4e', 'phase': 'final_answer'}]",
+      "correct": true,
+      "missing": [],
+      "tool_calls": [
+        {
+          "name": "lookup_order",
+          "arguments": {
+            "order_reference": "ORD-7314"
+          }
+        },
+        {
+          "name": "lookup_shipment",
+          "arguments": {
+            "internal_order_id": "IN-88231"
+          }
+        },
+        {
+          "name": "lookup_resolution_policy",
+          "arguments": {
+            "status": "Delayed"
+          }
+        }
+      ],
+      "model_calls": 6,
+      "prompt_tokens": 1144,
+      "completion_tokens": 240,
+      "total_tokens": 1384,
+      "wall_ms": 8958.938,
+      "model_latency_ms": 8939.023,
+      "framework_overhead_ms": 19.915
+    },
+    {
+      "framework": "langgraph",
+      "repetition": 2,
+      "trace_path": "<repo-root>/benchmarks/workflow_engines/results/traces/20261119T170402.549610Z-816c81be/langgraph-rep-2.json.gz",
+      "answer": "[{'type': 'text', 'text': '- **Internal order ID:** IN-88231\\n- **Status:** Delayed\\n- **Destination:** Oslo\\n- **Carrier:** NordShip\\n- **Latest scan:** Customs hold\\n- **Approved resolution policy:** Open a carrier case within 2 hours and send the customer a delay notice.', 'annotations': [], 'id': 'msg_0721c94a990b9dac016aff2c020b2c81978bee44d5edc63b1b', 'phase': 'final_answer'}]",
+      "correct": true,
+      "missing": [],
+      "tool_calls": [
+        {
+          "name": "lookup_order",
+          "arguments": {
+            "order_reference": "ORD-7314"
+          }
+        },
+        {
+          "name": "lookup_shipment",
+          "arguments": {
+            "internal_order_id": "IN-88231"
+          }
+        },
+        {
+          "name": "lookup_resolution_policy",
+          "arguments": {
+            "status": "Delayed"
+          }
+        }
+      ],
+      "model_calls": 6,
+      "prompt_tokens": 1119,
+      "completion_tokens": 219,
+      "total_tokens": 1338,
+      "wall_ms": 6626.625,
+      "model_latency_ms": 6607.656,
+      "framework_overhead_ms": 18.97
+    },
+    {
+      "framework": "langgraph",
+      "repetition": 3,
+      "trace_path": "<repo-root>/benchmarks/workflow_engines/results/traces/20261119T170420.381637Z-b05fe843/langgraph-rep-3.json.gz",
+      "answer": "[{'id': 'rs_0cbbf054029fd7e3016aff2c13642881938c70bbfbf350ce98', 'summary': [], 'type': 'reasoning', 'content': [], 'encrypted_content': 'gAAAAABq_ywUY3bn6vVRRq8mujfr5qANeaVNpxD3VCQ6w3G2XfxY8fTgi4vCMraMgx6KKPaxfa-leqWM0p8TZgQEQpPjdwumwviOETcs1ZeiptUKyvnJIaWcjkezgCNTCRlYEkTuTkdFxWpYAzg74ExEA9f0woF8nseongbDfrLEe0Jwk60oJGBevpG04F0dgSWbEDUjT-UUg-a_rmApkJZql3okUQy6drcg0zOSxNiY-XsIMCIpcV68WiR0yegHTLrpA7rwn7cmjaDumD1hzMjWXsVFFsjUSWOKClyTtRJW8uHtevrCP32Sli92vMNrl7pLMErCZJ2LqEp6GYGXS27tHivZeHrvjm81KNh6FZhhze6Ylw-RckXyjhd7VOeng7MLCur7rfrEbbBEZvljvc6UNmStDjaXL3w-htR6la9yVIeQzXdIBOom4gpZ_CrOXCY3fxFhuJaGisg8t2iecxas3r0DYL0K8Mu_-i2w14P-6jqmMiWtCOG-GGEuoUfE7YuhJElLRrtfB17n7cdMc08WblN-FQZeDJSDiq0J_bpwsVRDJs3nvuzrZI9LLNtlar6I8z0J-yhe_8x0qf5pNEEwHAkJ7PghKmC1OMyXw8C5njqgBd5UixOzojbPw6rvNjYZSt25ilQCsQlJO4zO3LLsQrIz3uIb7_pyyLooU1ReQvK2XLO8qIITJIlr9wji77Ok6Arzun2x7x-hvBGegIiukjYFJ71ZyJrQL9IxmTb9k50_h0eafg-TtgV0qbtqWf9iOd4a3o0acnF330QO0HPFY4cu1TU0r4t1bpvoeKDTA1sZhS47TlBJ2nNlsmzEE3Q-23NPqWEfG5L4Hc-_gULxFTKkxb1RlB6_xA18K_okJNa6F7Tbe7-UwGP6AFv2riJ7HBYPWBPWFyJVJjLQSgKkEk11ewwICBV6tMBOoj7AOtYQrK71bALR5DHbS2Xkuw552bwE-dg03UjP7gRURwHRYIfB8qlJGJWu0KM_Qkpn9nUsMQoXo7id1sOxLhxPro810aXo6Kh8xTjT5drJG0BHNeKzd2hrsnu8appwJJH4dnaTPDr78Y2L4HqgR4WGWjaEV88EBWXj0e-0kgE0RLHl6oLhvrYEztTgtRIRsAX-ySpwny-uaxUX1C5gj8NCnn8LE5OOeD-80yGM_z53X8OfRMqAYR-T_E3aciq4I1jbm9F1G-xdJ7jRksIDuGs5akS2gdrLUlARHmzz8tbuBoZyJG3B3oSJNrYcAT-V0-PqZaUKun77YC7oh3zpzOmVzQU3SsNncadTd62U7aJFAKMBjkN-KScdzahfn4dTXhZYWKIF2gdy8FSZStlHwoXe7rAZ9WUwet0d6GD2qLwWVMkhyQMajuFShM3smW1gQe_fiCFi5x9YERyGr6SLh9sBgBef3yjkUQitsX2yujk6EdZ582e2DMxSV2SlqndTUfqNiVWkBbZiT0TcOJQp8j1Pgst-2WO0Z-6uP62thEnqpAvVMrNyZbOunAN2VC-xCL7yRtozWClHsPFTofvUKAZ6rXXMDlqM-s5CKrhipOgRirQubEhco8lWOTvBDSX3zuR-pag5oXKtMQaIxYvgu8k-j4PvQaBfPTw-LlhkxXOVvApqAmnLQ-KAWjvk2mqoJ2gBvORc7uYoEoi3LyX3zHuGF7aeqUSlxDNU'}, {'type': 'text', 'text': '- **Internal order ID:** IN-88231  \\n- **Status:** Delayed  \\n- **Destination:** Oslo  \\n- **Carrier:** NordShip  \\n- **Latest scan:** Customs hold  \\n- **Approved resolution policy:** Open a carrier case within 2 hours and send the customer a delay notice.', 'annotations': [], 'id': 'msg_0cbbf054029fd7e3016aff2c138a6c819382373a2b4883c34b', 'phase': 'final_answer'}]",
+      "correct": true,
+      "missing": [],
+      "tool_calls": [
+        {
+          "name": "lookup_order",
+          "arguments": {
+            "order_reference": "ORD-7314"
+          }
+        },
+        {
+          "name": "lookup_shipment",
+          "arguments": {
+            "internal_order_id": "IN-88231"
+          }
+        },
+        {
+          "name": "lookup_resolution_policy",
+          "arguments": {
+            "status": "Delayed"
+          }
+        }
+      ],
+      "model_calls": 6,
+      "prompt_tokens": 1150,
+      "completion_tokens": 248,
+      "total_tokens": 1398,
+      "wall_ms": 5823.538,
+      "model_latency_ms": 5805.228,
+      "framework_overhead_ms": 18.31
+    },
+    {
+      "framework": "langgraph",
+      "repetition": 4,
+      "trace_path": "<repo-root>/benchmarks/workflow_engines/results/traces/20261119T170456.921769Z-fc33d020/langgraph-rep-4.json.gz",
+      "answer": "[{'type': 'text', 'text': '- **Internal order ID:** IN-88231\\n- **Status:** Delayed\\n- **Destination:** Oslo\\n- **Carrier:** NordShip\\n- **Latest scan:** Customs hold\\n- **Approved resolution policy:** Open a carrier case within 2 hours and send the customer a delay notice.', 'annotations': [], 'id': 'msg_0202c7b1ed9b1c2a016aff2c381e688193bb91b05d45988533', 'phase': 'final_answer'}]",
+      "correct": true,
+      "missing": [],
+      "tool_calls": [
+        {
+          "name": "lookup_order",
+          "arguments": {
+            "order_reference": "ORD-7314"
+          }
+        },
+        {
+          "name": "lookup_shipment",
+          "arguments": {
+            "internal_order_id": "IN-88231"
+          }
+        },
+        {
+          "name": "lookup_resolution_policy",
+          "arguments": {
+            "status": "Delayed"
+          }
+        }
+      ],
+      "model_calls": 6,
+      "prompt_tokens": 1135,
+      "completion_tokens": 215,
+      "total_tokens": 1350,
+      "wall_ms": 7664.839,
+      "model_latency_ms": 7648.238,
+      "framework_overhead_ms": 16.601
+    }
+  ],
+  "summary": {
+    "runs": 4,
+    "correct_runs": 4,
+    "correctness_pct": 100.0,
+    "mean_total_tokens": 1367.5,
+    "mean_wall_ms": 7268.485,
+    "mean_model_latency_ms": 7250.036,
+    "mean_framework_overhead_ms": 18.449
+  }
+}

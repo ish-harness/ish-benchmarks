@@ -1,0 +1,449 @@
+{
+  "benchmark": "live coding task",
+  "model": "<BENCHMARK_MODEL>",
+  "endpoint_host": "<azure-endpoint>.openai.azure.com",
+  "temperature": null,
+  "reasoning_effort": "medium",
+  "requested_temperature": null,
+  "repetitions": 4,
+  "prompt": "Fix the bug in pricing.py so apply_discount(price, percent) applies a percentage discount. Reject negative prices and percentages outside 0..100 with ValueError. Inspect the file, make the smallest correct change, and run test_pricing.py. Report what changed and whether the tests passed.",
+  "system": "You are a careful software engineering agent. Inspect source before editing. Make a minimal change, run the provided tests, and report only verified results.",
+  "task_contract": {
+    "workspace_files": [
+      "pricing.py",
+      "test_pricing.py"
+    ],
+    "test_command": "python test_pricing.py",
+    "correctness": "provided tests execute successfully against the final source"
+  },
+  "results": [
+    {
+      "framework": "ish",
+      "repetition": 1,
+      "trace_path": "<repo-root>/benchmarks/coding_agent/results/traces/20261119T171149.830776Z-29570a69/ish-rep-1.json.gz",
+      "correct": true,
+      "tests_passed": true,
+      "agent_ran_tests": true,
+      "independent_test_output": "ALL_TESTS_PASSED",
+      "tool_calls": [
+        "read_file",
+        "edit_file",
+        "run_tests"
+      ],
+      "total_tokens": 1421,
+      "model_calls": 4,
+      "latency_ms": 4983.1,
+      "model_latency_ms": 4651.5,
+      "framework_overhead_ms": 331.7,
+      "answer": "Updated `pricing.py` so `apply_discount(price, percent)`:\n\n- Applies the percentage discount correctly.\n- Raises `ValueError` for negative prices.\n- Raises `ValueError` for percentages outside `0..100`.\n\n`test_pricing.py`: **passed**.",
+      "final_source": "def apply_discount(price, percent):\n    if price < 0 or not 0 <= percent <= 100:\n        raise ValueError\n    return price * (1 - percent / 100)\n"
+    },
+    {
+      "framework": "ish",
+      "repetition": 2,
+      "trace_path": "<repo-root>/benchmarks/coding_agent/results/traces/20261119T171201.214461Z-7e095c39/ish-rep-2.json.gz",
+      "correct": true,
+      "tests_passed": true,
+      "agent_ran_tests": true,
+      "independent_test_output": "ALL_TESTS_PASSED",
+      "tool_calls": [
+        "read_file",
+        "read_file",
+        "edit_file",
+        "run_tests"
+      ],
+      "total_tokens": 2196,
+      "model_calls": 5,
+      "latency_ms": 11353.0,
+      "model_latency_ms": 11325.1,
+      "framework_overhead_ms": 27.9,
+      "answer": "Updated `pricing.py` so `apply_discount(price, percent)`:\n\n- Applies the percentage discount correctly.\n- Raises `ValueError` for negative prices.\n- Raises `ValueError` for percentages outside `0..100`.\n\n`test_pricing.py` passed: `ALL_TESTS_PASSED`.",
+      "final_source": "def apply_discount(price, percent):\n    if price < 0 or not 0 <= percent <= 100:\n        raise ValueError\n    return price * (1 - percent / 100)\n"
+    },
+    {
+      "framework": "ish",
+      "repetition": 3,
+      "trace_path": "<repo-root>/benchmarks/coding_agent/results/traces/20261119T171205.852383Z-36b778a3/ish-rep-3.json.gz",
+      "correct": true,
+      "tests_passed": true,
+      "agent_ran_tests": true,
+      "independent_test_output": "ALL_TESTS_PASSED",
+      "tool_calls": [
+        "read_file",
+        "edit_file",
+        "run_tests"
+      ],
+      "total_tokens": 1422,
+      "model_calls": 4,
+      "latency_ms": 4608.9,
+      "model_latency_ms": 4566.4,
+      "framework_overhead_ms": 42.5,
+      "answer": "Updated `pricing.py` so `apply_discount(price, percent)`:\n\n- Applies the percentage discount correctly.\n- Raises `ValueError` for negative prices.\n- Raises `ValueError` for percentages outside `0..100`.\n\n`test_pricing.py` passed.",
+      "final_source": "def apply_discount(price, percent):\n    if price < 0 or not 0 <= percent <= 100:\n        raise ValueError\n    return price * (1 - percent / 100)\n"
+    },
+    {
+      "framework": "ish",
+      "repetition": 4,
+      "trace_path": "<repo-root>/benchmarks/coding_agent/results/traces/20261119T171212.529371Z-0fc355f0/ish-rep-4.json.gz",
+      "correct": true,
+      "tests_passed": true,
+      "agent_ran_tests": true,
+      "independent_test_output": "ALL_TESTS_PASSED",
+      "tool_calls": [
+        "read_file",
+        "read_file",
+        "edit_file",
+        "run_tests"
+      ],
+      "total_tokens": 2210,
+      "model_calls": 5,
+      "latency_ms": 6660.7,
+      "model_latency_ms": 6632.6,
+      "framework_overhead_ms": 28.0,
+      "answer": "Updated `pricing.py` so `apply_discount(price, percent)`:\n\n- Applies the percentage discount correctly.\n- Raises `ValueError` for negative prices.\n- Raises `ValueError` for percentages outside `0..100`.\n\n`test_pricing.py` passed: `ALL_TESTS_PASSED`.",
+      "final_source": "def apply_discount(price, percent):\n    if price < 0 or not 0 <= percent <= 100:\n        raise ValueError\n    return price * (1 - percent / 100)\n"
+    },
+    {
+      "framework": "ish_blackboard",
+      "repetition": 1,
+      "trace_path": "<repo-root>/benchmarks/coding_agent/results/traces/20261119T171220.098937Z-eab50aa2/ish_blackboard-rep-1.json.gz",
+      "correct": true,
+      "tests_passed": true,
+      "agent_ran_tests": true,
+      "independent_test_output": "ALL_TESTS_PASSED",
+      "tool_calls": [
+        "read_file",
+        "read_file",
+        "edit_file",
+        "run_tests"
+      ],
+      "total_tokens": 5648,
+      "model_calls": 6,
+      "latency_ms": 7546.3,
+      "model_latency_ms": 7510.2,
+      "framework_overhead_ms": 36.1,
+      "answer": "Updated `pricing.py` so `apply_discount(price, percent)`:\n\n- Applies the percentage discount correctly.\n- Raises `ValueError` for negative prices.\n- Raises `ValueError` for percentages outside `0..100`.\n\n`test_pricing.py` passed: `ALL_TESTS_PASSED`.",
+      "final_source": "def apply_discount(price, percent):\n    if price < 0 or not 0 <= percent <= 100:\n        raise ValueError\n    return price * (1 - percent / 100)\n"
+    },
+    {
+      "framework": "ish_blackboard",
+      "repetition": 2,
+      "trace_path": "<repo-root>/benchmarks/coding_agent/results/traces/20261119T171228.608001Z-2545d2cc/ish_blackboard-rep-2.json.gz",
+      "correct": true,
+      "tests_passed": true,
+      "agent_ran_tests": true,
+      "independent_test_output": "ALL_TESTS_PASSED",
+      "tool_calls": [
+        "read_file",
+        "edit_file",
+        "run_tests"
+      ],
+      "total_tokens": 3291,
+      "model_calls": 4,
+      "latency_ms": 8480.9,
+      "model_latency_ms": 8446.9,
+      "framework_overhead_ms": 33.9,
+      "answer": "Updated `pricing.py` so `apply_discount(price, percent)`:\n\n- Applies the percentage discount correctly.\n- Raises `ValueError` for negative prices.\n- Raises `ValueError` for percentages outside `0..100`.\n\n`test_pricing.py` passed: **ALL_TESTS_PASSED**.",
+      "final_source": "def apply_discount(price, percent):\n    if price < 0 or not 0 <= percent <= 100:\n        raise ValueError\n    return price * (1 - percent / 100)\n"
+    },
+    {
+      "framework": "ish_blackboard",
+      "repetition": 3,
+      "trace_path": "<repo-root>/benchmarks/coding_agent/results/traces/20261119T171238.982045Z-33e55904/ish_blackboard-rep-3.json.gz",
+      "correct": true,
+      "tests_passed": true,
+      "agent_ran_tests": true,
+      "independent_test_output": "ALL_TESTS_PASSED",
+      "tool_calls": [
+        "read_file",
+        "read_file",
+        "edit_file",
+        "run_tests"
+      ],
+      "total_tokens": 3744,
+      "model_calls": 4,
+      "latency_ms": 10350.5,
+      "model_latency_ms": 10312.4,
+      "framework_overhead_ms": 38.1,
+      "answer": "Updated `pricing.py` so `apply_discount(price, percent)`:\n\n- Applies a percentage discount.\n- Raises `ValueError` for negative prices.\n- Raises `ValueError` for percentages outside `0..100`.\n\n`test_pricing.py` passed: `ALL_TESTS_PASSED`.",
+      "final_source": "def apply_discount(price, percent):\n    if price < 0 or not 0 <= percent <= 100:\n        raise ValueError\n    return price * (1 - percent / 100)\n"
+    },
+    {
+      "framework": "ish_blackboard",
+      "repetition": 4,
+      "trace_path": "<repo-root>/benchmarks/coding_agent/results/traces/20261119T171248.277129Z-ac4abc24/ish_blackboard-rep-4.json.gz",
+      "correct": true,
+      "tests_passed": true,
+      "agent_ran_tests": true,
+      "independent_test_output": "ALL_TESTS_PASSED",
+      "tool_calls": [
+        "read_file",
+        "read_file",
+        "edit_file",
+        "run_tests"
+      ],
+      "total_tokens": 4453,
+      "model_calls": 5,
+      "latency_ms": 9274.1,
+      "model_latency_ms": 9239.4,
+      "framework_overhead_ms": 34.7,
+      "answer": "Updated `pricing.py` so `apply_discount(price, percent)`:\n\n- Applies the percentage discount correctly.\n- Raises `ValueError` for negative prices.\n- Raises `ValueError` for percentages outside `0..100`.\n\n`test_pricing.py` passed: `ALL_TESTS_PASSED`.",
+      "final_source": "def apply_discount(price, percent):\n    if price < 0 or not 0 <= percent <= 100:\n        raise ValueError\n    return price * (1 - percent / 100)\n"
+    },
+    {
+      "framework": "langchain_react",
+      "repetition": 1,
+      "trace_path": "<repo-root>/benchmarks/coding_agent/results/traces/20261119T171257.690803Z-b7f38b2f/langchain_react-rep-1.json.gz",
+      "correct": true,
+      "tests_passed": true,
+      "agent_ran_tests": true,
+      "independent_test_output": "ALL_TESTS_PASSED",
+      "tool_calls": [
+        "read_file",
+        "read_file",
+        "edit_file",
+        "run_tests"
+      ],
+      "total_tokens": 2331,
+      "model_calls": 5,
+      "latency_ms": 9389.2,
+      "model_latency_ms": 8184.6,
+      "framework_overhead_ms": 1204.5,
+      "answer": "[{'type': 'text', 'text': 'Updated `pricing.py` so `apply_discount(price, percent)`:\\n\\n- Applies the percentage discount correctly.\\n- Raises `ValueError` for negative prices.\\n- Raises `ValueError` for percentages outside `0..100`.\\n\\n`test_pricing.py` passed: `ALL_TESTS_PASSED`.', 'annotations': [], 'id': 'msg_0503b9339492c9fc016aff2e1902a8819783d05c1483e3e289', 'phase': 'final_answer'}]",
+      "final_source": "def apply_discount(price, percent):\n    if price < 0 or not 0 <= percent <= 100:\n        raise ValueError\n    return price - price * percent / 100\n"
+    },
+    {
+      "framework": "langchain_react",
+      "repetition": 2,
+      "trace_path": "<repo-root>/benchmarks/coding_agent/results/traces/20261119T171303.014761Z-ea84171d/langchain_react-rep-2.json.gz",
+      "correct": true,
+      "tests_passed": true,
+      "agent_ran_tests": true,
+      "independent_test_output": "ALL_TESTS_PASSED",
+      "tool_calls": [
+        "read_file",
+        "edit_file",
+        "run_tests"
+      ],
+      "total_tokens": 1569,
+      "model_calls": 4,
+      "latency_ms": 5290.5,
+      "model_latency_ms": 5251.0,
+      "framework_overhead_ms": 39.6,
+      "answer": "[{'type': 'text', 'text': 'Updated `pricing.py` so `apply_discount(price, percent)`:\\n\\n- Applies the percentage discount correctly.\\n- Raises `ValueError` for negative prices.\\n- Raises `ValueError` for percentages outside `0..100`.\\n\\n`test_pricing.py`: **passed** (`ALL_TESTS_PASSED`).', 'annotations': [], 'id': 'msg_0a9235c2cdae3ce8016aff2e1e77388194bbf87bc51093283a', 'phase': 'final_answer'}]",
+      "final_source": "def apply_discount(price, percent):\n    if price < 0 or not 0 <= percent <= 100:\n        raise ValueError\n    return price * (1 - percent / 100)\n"
+    },
+    {
+      "framework": "langchain_react",
+      "repetition": 3,
+      "trace_path": "<repo-root>/benchmarks/coding_agent/results/traces/20261119T171309.657761Z-b5ac1df0/langchain_react-rep-3.json.gz",
+      "correct": true,
+      "tests_passed": true,
+      "agent_ran_tests": true,
+      "independent_test_output": "ALL_TESTS_PASSED",
+      "tool_calls": [
+        "read_file",
+        "read_file",
+        "edit_file",
+        "run_tests"
+      ],
+      "total_tokens": 2333,
+      "model_calls": 5,
+      "latency_ms": 6621.9,
+      "model_latency_ms": 6561.4,
+      "framework_overhead_ms": 60.6,
+      "answer": "[{'type': 'text', 'text': 'Updated `pricing.py` so `apply_discount(price, percent)`:\\n\\n- Applies the percentage discount correctly.\\n- Raises `ValueError` for negative prices.\\n- Raises `ValueError` for percentages outside `0..100`.\\n\\n`test_pricing.py` passed: `ALL_TESTS_PASSED`.', 'annotations': [], 'id': 'msg_0cf196cb6c068cde016aff2e253bf881948f13c26bfe9a03d4', 'phase': 'final_answer'}]",
+      "final_source": "def apply_discount(price, percent):\n    if price < 0 or not 0 <= percent <= 100:\n        raise ValueError\n    return price * (1 - percent / 100)\n"
+    },
+    {
+      "framework": "langchain_react",
+      "repetition": 4,
+      "trace_path": "<repo-root>/benchmarks/coding_agent/results/traces/20261119T171322.163676Z-de9ad9e3/langchain_react-rep-4.json.gz",
+      "correct": true,
+      "tests_passed": true,
+      "agent_ran_tests": true,
+      "independent_test_output": "ALL_TESTS_PASSED",
+      "tool_calls": [
+        "read_file",
+        "read_file",
+        "edit_file",
+        "run_tests"
+      ],
+      "total_tokens": 2303,
+      "model_calls": 5,
+      "latency_ms": 12487.9,
+      "model_latency_ms": 12420.7,
+      "framework_overhead_ms": 67.2,
+      "answer": "[{'type': 'text', 'text': 'Updated `pricing.py` so `apply_discount(price, percent)`:\\n\\n- Applies the percentage discount correctly.\\n- Raises `ValueError` for negative prices.\\n- Raises `ValueError` for percentages outside `0..100`.\\n\\n`test_pricing.py` passed: `ALL_TESTS_PASSED`.', 'annotations': [], 'id': 'msg_0278b5449a98b60c016aff2e315bc08190800ee1906f147989', 'phase': 'final_answer'}]",
+      "final_source": "def apply_discount(price, percent):\n    if price < 0 or not 0 <= percent <= 100:\n        raise ValueError\n    return price * (1 - percent / 100)\n"
+    },
+    {
+      "framework": "deepagents",
+      "repetition": 1,
+      "trace_path": "<repo-root>/benchmarks/coding_agent/results/traces/20261119T171327.387801Z-4556ae4f/deepagents-rep-1.json.gz",
+      "correct": true,
+      "tests_passed": true,
+      "agent_ran_tests": true,
+      "independent_test_output": "ALL_TESTS_PASSED",
+      "tool_calls": [
+        "read_file",
+        "edit_file",
+        "run_tests"
+      ],
+      "total_tokens": 9265,
+      "model_calls": 4,
+      "latency_ms": 5205.4,
+      "model_latency_ms": 5037.1,
+      "framework_overhead_ms": 168.3,
+      "answer": "[{'type': 'text', 'text': 'Updated `pricing.py` so `apply_discount(price, percent)`:\\n\\n- Applies the percentage discount correctly.\\n- Raises `ValueError` for negative prices.\\n- Raises `ValueError` for percentages outside `0..100`.\\n\\n`test_pricing.py`: **passed**.', 'annotations': [], 'id': 'msg_09b0d150eafb3c01016aff2e36d8f88194a13963ce9bc8730f', 'phase': 'final_answer'}]",
+      "final_source": "def apply_discount(price, percent):\n    if price < 0 or percent < 0 or percent > 100:\n        raise ValueError\n    return price * (1 - percent / 100)\n"
+    },
+    {
+      "framework": "deepagents",
+      "repetition": 2,
+      "trace_path": "<repo-root>/benchmarks/coding_agent/results/traces/20261119T171333.222719Z-a7d0957b/deepagents-rep-2.json.gz",
+      "correct": true,
+      "tests_passed": true,
+      "agent_ran_tests": true,
+      "independent_test_output": "ALL_TESTS_PASSED",
+      "tool_calls": [
+        "read_file",
+        "edit_file",
+        "run_tests"
+      ],
+      "total_tokens": 9307,
+      "model_calls": 4,
+      "latency_ms": 5805.4,
+      "model_latency_ms": 5721.9,
+      "framework_overhead_ms": 83.5,
+      "answer": "[{'type': 'text', 'text': 'Updated `pricing.py` so `apply_discount(price, percent)`:\\n\\n- Applies the percentage discount correctly.\\n- Raises `ValueError` for negative prices.\\n- Raises `ValueError` for percentages outside `0..100`.\\n\\n`test_pricing.py` passed.', 'annotations': [], 'id': 'msg_09f9bccbd3b83f8e016aff2e3c1a6c8195958b2c0fb19c3d72', 'phase': 'final_answer'}]",
+      "final_source": "def apply_discount(price, percent):\n    if price < 0 or percent < 0 or percent > 100:\n        raise ValueError\n    return price * (1 - percent / 100)\n"
+    },
+    {
+      "framework": "deepagents",
+      "repetition": 3,
+      "trace_path": "<repo-root>/benchmarks/coding_agent/results/traces/20261119T171338.242887Z-15a38e78/deepagents-rep-3.json.gz",
+      "correct": true,
+      "tests_passed": true,
+      "agent_ran_tests": true,
+      "independent_test_output": "ALL_TESTS_PASSED",
+      "tool_calls": [
+        "read_file",
+        "edit_file",
+        "run_tests"
+      ],
+      "total_tokens": 9308,
+      "model_calls": 4,
+      "latency_ms": 4991.3,
+      "model_latency_ms": 4898.5,
+      "framework_overhead_ms": 92.8,
+      "answer": "[{'type': 'text', 'text': 'Updated `pricing.py` so `apply_discount(price, percent)`:\\n\\n- Applies the percentage discount correctly.\\n- Raises `ValueError` for negative prices.\\n- Raises `ValueError` for percentages outside `0..100`.\\n\\n`test_pricing.py`: **passed**.', 'annotations': [], 'id': 'msg_0d22a8833db3ab65016aff2e419c60819398a446b42be3dda2', 'phase': 'final_answer'}]",
+      "final_source": "def apply_discount(price, percent):\n    if price < 0 or percent < 0 or percent > 100:\n        raise ValueError\n    return price * (1 - percent / 100)\n"
+    },
+    {
+      "framework": "deepagents",
+      "repetition": 4,
+      "trace_path": "<repo-root>/benchmarks/coding_agent/results/traces/20261119T171347.252039Z-95c67d30/deepagents-rep-4.json.gz",
+      "correct": true,
+      "tests_passed": true,
+      "agent_ran_tests": true,
+      "independent_test_output": "ALL_TESTS_PASSED",
+      "tool_calls": [
+        "read_file",
+        "edit_file",
+        "run_tests"
+      ],
+      "total_tokens": 9288,
+      "model_calls": 4,
+      "latency_ms": 8986.9,
+      "model_latency_ms": 8905.9,
+      "framework_overhead_ms": 81.1,
+      "answer": "[{'type': 'text', 'text': 'Updated `pricing.py` so `apply_discount(price, percent)`:\\n\\n- Applies the percentage discount correctly.\\n- Raises `ValueError` for negative prices.\\n- Raises `ValueError` for percentages outside `0..100`.\\n\\n`test_pricing.py`: **passed**.', 'annotations': [], 'id': 'msg_091ce4b826b3456e016aff2e4ab6bc8197a13fb38589b55f43', 'phase': 'final_answer'}]",
+      "final_source": "def apply_discount(price, percent):\n    if price < 0 or percent < 0 or percent > 100:\n        raise ValueError\n    return price * (1 - percent / 100)\n"
+    },
+    {
+      "framework": "google_adk",
+      "repetition": 1,
+      "trace_path": "<repo-root>/benchmarks/coding_agent/results/traces/20261119T171403.229775Z-a7afb603/google_adk-rep-1.json.gz",
+      "correct": true,
+      "tests_passed": true,
+      "agent_ran_tests": true,
+      "independent_test_output": "ALL_TESTS_PASSED",
+      "tool_calls": [
+        "read_file",
+        "edit_file",
+        "run_tests"
+      ],
+      "total_tokens": 1534,
+      "model_calls": 4,
+      "latency_ms": 15958.1,
+      "model_latency_ms": 15461.1,
+      "framework_overhead_ms": 497.0,
+      "answer": "Updated `pricing.py` so `apply_discount`:\n\n- Applies the percentage discount correctly.\n- Raises `ValueError` for negative prices.\n- Raises `ValueError` for percentages outside `0..100`.\n\n`test_pricing.py`: **passed** (`ALL_TESTS_PASSED`).",
+      "final_source": "def apply_discount(price, percent):\n    if price < 0 or not 0 <= percent <= 100:\n        raise ValueError\n    return price * (1 - percent / 100)\n"
+    },
+    {
+      "framework": "google_adk",
+      "repetition": 2,
+      "trace_path": "<repo-root>/benchmarks/coding_agent/results/traces/20261119T171408.747433Z-95156ec6/google_adk-rep-2.json.gz",
+      "correct": true,
+      "tests_passed": true,
+      "agent_ran_tests": true,
+      "independent_test_output": "ALL_TESTS_PASSED",
+      "tool_calls": [
+        "read_file",
+        "edit_file",
+        "run_tests"
+      ],
+      "total_tokens": 1526,
+      "model_calls": 4,
+      "latency_ms": 5485.7,
+      "model_latency_ms": 5463.4,
+      "framework_overhead_ms": 22.2,
+      "answer": "Updated `pricing.py` so `apply_discount(price, percent)`:\n\n- Applies the percentage discount correctly.\n- Raises `ValueError` for negative prices.\n- Raises `ValueError` for percentages outside `0..100`.\n\n`test_pricing.py`: **all tests passed**.",
+      "final_source": "def apply_discount(price, percent):\n    if price < 0 or percent < 0 or percent > 100:\n        raise ValueError\n    return price * (1 - percent / 100)\n"
+    },
+    {
+      "framework": "google_adk",
+      "repetition": 3,
+      "trace_path": "<repo-root>/benchmarks/coding_agent/results/traces/20261119T171413.466309Z-c66d1c2c/google_adk-rep-3.json.gz",
+      "correct": true,
+      "tests_passed": true,
+      "agent_ran_tests": true,
+      "independent_test_output": "ALL_TESTS_PASSED",
+      "tool_calls": [
+        "read_file",
+        "edit_file",
+        "run_tests"
+      ],
+      "total_tokens": 1526,
+      "model_calls": 4,
+      "latency_ms": 4688.3,
+      "model_latency_ms": 4666.9,
+      "framework_overhead_ms": 21.4,
+      "answer": "Updated `pricing.py` so `apply_discount(price, percent)`:\n\n- Applies the percentage discount correctly.\n- Raises `ValueError` for negative prices.\n- Raises `ValueError` when the percentage is outside `0..100`.\n\n`test_pricing.py`: **all tests passed**.",
+      "final_source": "def apply_discount(price, percent):\n    if price < 0 or percent < 0 or percent > 100:\n        raise ValueError\n    return price * (1 - percent / 100)\n"
+    },
+    {
+      "framework": "google_adk",
+      "repetition": 4,
+      "trace_path": "<repo-root>/benchmarks/coding_agent/results/traces/20261119T171418.967915Z-41c9105f/google_adk-rep-4.json.gz",
+      "correct": true,
+      "tests_passed": true,
+      "agent_ran_tests": true,
+      "independent_test_output": "ALL_TESTS_PASSED",
+      "tool_calls": [
+        "read_file",
+        "edit_file",
+        "run_tests"
+      ],
+      "total_tokens": 1537,
+      "model_calls": 4,
+      "latency_ms": 5481.3,
+      "model_latency_ms": 5463.0,
+      "framework_overhead_ms": 18.2,
+      "answer": "Updated `pricing.py` so `apply_discount(price, percent)`:\n\n- Applies the percentage discount correctly.\n- Raises `ValueError` for negative prices.\n- Raises `ValueError` for percentages outside `0..100`.\n\n`test_pricing.py`: **all tests passed**.",
+      "final_source": "def apply_discount(price, percent):\n    if price < 0 or percent < 0 or percent > 100:\n        raise ValueError\n    return price * (1 - percent / 100)\n"
+    }
+  ]
+}

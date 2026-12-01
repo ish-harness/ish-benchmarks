@@ -1,0 +1,11 @@
+[project]
+name = "ish-benchmark-local-runtime"
+version = "0.1.0"
+description = "Deterministic local ISH runtime comparison"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+# ISH is installed separately from the explicit wheel path documented in README.
+[tool.uv]
+package = false

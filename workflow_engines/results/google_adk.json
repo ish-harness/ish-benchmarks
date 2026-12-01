@@ -1,0 +1,172 @@
+{
+  "benchmark": "native dependent order workflow",
+  "framework": "google_adk",
+  "generated_at": "2026-11-19T17:05:05.222158+00:00",
+  "model": "<BENCHMARK_MODEL>",
+  "endpoint_host": "<azure-endpoint>.openai.azure.com",
+  "model_options": {
+    "reasoning_effort": "medium"
+  },
+  "requested_temperature": null,
+  "max_output_tokens_per_call": 1024,
+  "max_model_calls_per_workflow": 9,
+  "retry_attempts": 0,
+  "request_timeout_seconds": 180,
+  "repetitions": 4,
+  "workflow": [
+    "order",
+    "shipment",
+    "resolution policy"
+  ],
+  "results": [
+    {
+      "framework": "google_adk",
+      "repetition": 1,
+      "trace_path": "<repo-root>/benchmarks/workflow_engines/results/traces/20261119T170322.413711Z-b56ea48c/google_adk-rep-1.json.gz",
+      "answer": "- **Internal order ID:** IN-88231\n- **Status:** Delayed\n- **Destination:** Oslo\n- **Carrier:** NordShip\n- **Latest scan:** Customs hold\n- **Approved resolution policy:** Open a carrier case within 2 hours and send the customer a delay notice.",
+      "correct": true,
+      "missing": [],
+      "tool_calls": [
+        {
+          "name": "lookup_order",
+          "arguments": {
+            "order_reference": "ORD-7314"
+          }
+        },
+        {
+          "name": "lookup_shipment",
+          "arguments": {
+            "internal_order_id": "IN-88231"
+          }
+        },
+        {
+          "name": "lookup_resolution_policy",
+          "arguments": {
+            "status": "Delayed"
+          }
+        }
+      ],
+      "model_calls": 6,
+      "prompt_tokens": 928,
+      "completion_tokens": 205,
+      "total_tokens": 1133,
+      "wall_ms": 7195.66,
+      "model_latency_ms": 7147.963,
+      "framework_overhead_ms": 47.697
+    },
+    {
+      "framework": "google_adk",
+      "repetition": 2,
+      "trace_path": "<repo-root>/benchmarks/workflow_engines/results/traces/20261119T170355.901547Z-c890dbd1/google_adk-rep-2.json.gz",
+      "answer": "- **Internal order ID:** IN-88231\n- **Status:** Delayed\n- **Destination:** Oslo\n- **Carrier:** NordShip\n- **Latest scan:** Customs hold\n- **Approved resolution policy:** Open a carrier case within 2 hours and send the customer a delay notice.",
+      "correct": true,
+      "missing": [],
+      "tool_calls": [
+        {
+          "name": "lookup_order",
+          "arguments": {
+            "order_reference": "ORD-7314"
+          }
+        },
+        {
+          "name": "lookup_shipment",
+          "arguments": {
+            "internal_order_id": "IN-88231"
+          }
+        },
+        {
+          "name": "lookup_resolution_policy",
+          "arguments": {
+            "status": "Delayed"
+          }
+        }
+      ],
+      "model_calls": 6,
+      "prompt_tokens": 928,
+      "completion_tokens": 206,
+      "total_tokens": 1134,
+      "wall_ms": 6095.785,
+      "model_latency_ms": 6080.127,
+      "framework_overhead_ms": 15.659
+    },
+    {
+      "framework": "google_adk",
+      "repetition": 3,
+      "trace_path": "<repo-root>/benchmarks/workflow_engines/results/traces/20261119T170414.538994Z-b36d0821/google_adk-rep-3.json.gz",
+      "answer": "- **Internal order ID:** IN-88231  \n- **Status:** Delayed  \n- **Destination:** Oslo  \n- **Carrier:** NordShip  \n- **Latest scan:** Customs hold  \n- **Approved resolution policy:** Open a carrier case within 2 hours and send the customer a delay notice.",
+      "correct": true,
+      "missing": [],
+      "tool_calls": [
+        {
+          "name": "lookup_order",
+          "arguments": {
+            "order_reference": "ORD-7314"
+          }
+        },
+        {
+          "name": "lookup_shipment",
+          "arguments": {
+            "internal_order_id": "IN-88231"
+          }
+        },
+        {
+          "name": "lookup_resolution_policy",
+          "arguments": {
+            "status": "Delayed"
+          }
+        }
+      ],
+      "model_calls": 6,
+      "prompt_tokens": 928,
+      "completion_tokens": 237,
+      "total_tokens": 1165,
+      "wall_ms": 5701.552,
+      "model_latency_ms": 5681.728,
+      "framework_overhead_ms": 19.823
+    },
+    {
+      "framework": "google_adk",
+      "repetition": 4,
+      "trace_path": "<repo-root>/benchmarks/workflow_engines/results/traces/20261119T170441.771113Z-4cb0939c/google_adk-rep-4.json.gz",
+      "answer": "- **Internal order ID:** IN-88231\n- **Status:** Delayed\n- **Destination:** Oslo\n- **Carrier:** NordShip\n- **Latest scan:** Customs hold\n- **Approved resolution policy:** Open a carrier case within 2 hours and send the customer a delay notice.",
+      "correct": true,
+      "missing": [],
+      "tool_calls": [
+        {
+          "name": "lookup_order",
+          "arguments": {
+            "order_reference": "ORD-7314"
+          }
+        },
+        {
+          "name": "lookup_shipment",
+          "arguments": {
+            "internal_order_id": "IN-88231"
+          }
+        },
+        {
+          "name": "lookup_resolution_policy",
+          "arguments": {
+            "status": "Delayed"
+          }
+        }
+      ],
+      "model_calls": 6,
+      "prompt_tokens": 928,
+      "completion_tokens": 216,
+      "total_tokens": 1144,
+      "wall_ms": 6438.419,
+      "model_latency_ms": 6415.839,
+      "framework_overhead_ms": 22.581
+    }
+  ],
+  "summary": {
+    "runs": 4,
+    "correct_runs": 4,
+    "correctness_pct": 100.0,
+    "mean_total_tokens": 1144,
+    "mean_wall_ms": 6357.854,
+    "mean_model_latency_ms": 6331.414,
+    "mean_framework_overhead_ms": 26.44
+  }
+}

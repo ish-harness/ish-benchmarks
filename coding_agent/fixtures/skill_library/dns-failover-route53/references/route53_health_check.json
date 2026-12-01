@@ -1,0 +1,7 @@
+{
+  "Type": "HTTPS",
+  "ResourcePath": "/healthz",
+  "FullyQualifiedDomainName": "primary.api.company.com",
+  "RequestInterval": 10,
+  "FailureThreshold": 3
+}

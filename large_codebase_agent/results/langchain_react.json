@@ -1,0 +1,121 @@
+{
+  "framework": "langchain_react",
+  "summary": {
+    "runs": 4,
+    "correct_runs": 4,
+    "mean_tokens": 10338.25,
+    "tokens_ci": [
+      9690.75,
+      10801.5
+    ],
+    "mean_wall_ms": 8151.9251872450695,
+    "wall_ci": [
+      7558.48655198497,
+      8626.233489252627
+    ],
+    "mean_model_ms": 7890.750604259665,
+    "mean_overhead_ms": 261.1745829854044
+  },
+  "results": [
+    {
+      "framework": "langchain_react",
+      "repetition": 1,
+      "trace_path": "<repo-root>/benchmarks/large_codebase_agent/results/traces/20261119T171656.485218Z-539cf881/langchain_react-rep-1.json.gz",
+      "correct": true,
+      "tests_passed": true,
+      "agent_ran_tests": true,
+      "tool_calls": [
+        "list_files",
+        "read_file:billing.py",
+        "read_file:test_billing.py",
+        "run_tests",
+        "read_file:models.py",
+        "read_file:config.py",
+        "edit_file:billing.py",
+        "run_tests"
+      ],
+      "total_tokens": 10542,
+      "model_calls": 6,
+      "latency_ms": 8779.53008300392,
+      "model_latency_ms": 8085.089541011257,
+      "framework_overhead_ms": 694.4405419926625,
+      "answer": "[{'type': 'text', 'text': 'Updated `billing.py` to:\\n\\n- Apply the volume bonus at the exact threshold using `>=`.\\n- Cap the combined discount rate at `MAX_DISCOUNT_PERCENT`.\\n- Preserve rounding to two decimal places.\\n\\n`test_billing.py` passes all tests: `ALL_BILLING_TESTS_PASSED`.', 'annotations': [], 'id': 'msg_09809de603b54b45016aff2f07f2b08195b719e2811a4c0cd0', 'phase': 'final_answer'}]",
+      "final_source": "\"\"\"Billing calculation engine.\"\"\"\n\nfrom typing import Optional\nfrom config import TAX_RATE, VOLUME_BONUS_THRESHOLD, MAX_DISCOUNT_PERCENT\nfrom models import Account, DiscountTier, Invoice, LineItem\nfrom storage import StorageRepository, AccountNotFoundError, AccountInactiveError\n\n\ndef calculate_tier_discount_rate(tier: DiscountTier) -> float:\n    rates = {\n        DiscountTier.STANDARD: 0.0,\n        DiscountTier.BRONZE: 0.05,\n        DiscountTier.SILVER: 0.10,\n        DiscountTier.GOLD: 0.15,\n        DiscountTier.ENTERPRISE: 0.25,\n    }\n    return rates.get(tier, 0.0)\n\n\ndef apply_volume_discount(subtotal: float, tier: DiscountTier) -> float:\n    \"\"\"Calculate the discount amount for a given subtotal and tier.\n    \n    Rules:\n    - Subtotal must be non-negative (raise ValueError if negative).\n    - Base discount rate depends on tier (STANDARD: 0%, BRONZE: 5%, SILVER: 10%, GOLD: 15%, ENTERPRISE: 25%).\n    - If subtotal is greater than or equal to VOLUME_BONUS_THRESHOLD ($10,000.00), an additional 5% volume bonus is applied.\n    - Total discount cannot exceed MAX_DISCOUNT_PERCENT (30% of subtotal).\n    \"\"\"\n    if subtotal < 0:\n        raise ValueError(\"Subtotal cannot be negative\")\n    if subtotal == 0:\n        return 0.0\n\n    base_rate = calculate_tier_discount_rate(tier)\n    bonus = 0.05 if subtotal >= VOLUME_BONUS_THRESHOLD else 0.0\n    discount_rate = min(base_rate + bonus, MAX_DISCOUNT_PERCENT)\n    discount = subtotal * discount_rate\n    return round(discount, 2)\n\n\ndef calculate_invoice(\n    repo: StorageRepository,\n    account_id: str,\n    items: list[LineItem],\n) -> Invoice:\n    account = repo.get_account(account_id)\n    if not items:\n        return Invoice(\n            invoice_id=f\"inv_{account_id}_empty\",\n            account_id=account_id,\n            items=[],\n            subtotal=0.0,\n            discount_amount=0.0,\n            tax_amount=0.0,\n            total=0.0,\n        )\n\n    subtotal = sum(item.unit_price * item.quantity for item in items)\n    discount_amount = apply_volume_discount(subtotal, account.tier)\n    taxable_subtotal = max(0.0, subtotal - discount_amount)\n    tax_amount = round(taxable_subtotal * TAX_RATE, 2)\n    total = round(taxable_subtotal + tax_amount, 2)\n\n    return Invoice(\n        invoice_id=f\"inv_{account_id}\",\n        account_id=account_id,\n        items=items,\n        subtotal=round(subtotal, 2),\n        discount_amount=discount_amount,\n        tax_amount=tax_amount,\n        total=total,\n    )\n"
+    },
+    {
+      "framework": "langchain_react",
+      "repetition": 2,
+      "trace_path": "<repo-root>/benchmarks/large_codebase_agent/results/traces/20261119T171816.012001Z-3db197e9/langchain_react-rep-2.json.gz",
+      "correct": true,
+      "tests_passed": true,
+      "agent_ran_tests": true,
+      "tool_calls": [
+        "list_files",
+        "read_file:billing.py",
+        "run_tests",
+        "read_file:config.py",
+        "read_file:models.py",
+        "read_file:test_billing.py",
+        "edit_file:billing.py",
+        "run_tests"
+      ],
+      "total_tokens": 9407,
+      "model_calls": 5,
+      "latency_ms": 7286.059624981135,
+      "model_latency_ms": 7175.464749947423,
+      "framework_overhead_ms": 110.59487503371201,
+      "answer": "[{'type': 'text', 'text': 'Updated `billing.py` to:\\n\\n- Apply the volume bonus at the exact threshold using `>=`.\\n- Cap the combined discount rate at `MAX_DISCOUNT_PERCENT`.\\n\\n`test_billing.py` passes all tests: `ALL_BILLING_TESTS_PASSED`.', 'annotations': [], 'id': 'msg_0ed40df1be675d49016aff2f5796fc81939ed3aeef67369ca8', 'phase': 'final_answer'}]",
+      "final_source": "\"\"\"Billing calculation engine.\"\"\"\n\nfrom typing import Optional\nfrom config import TAX_RATE, VOLUME_BONUS_THRESHOLD, MAX_DISCOUNT_PERCENT\nfrom models import Account, DiscountTier, Invoice, LineItem\nfrom storage import StorageRepository, AccountNotFoundError, AccountInactiveError\n\n\ndef calculate_tier_discount_rate(tier: DiscountTier) -> float:\n    rates = {\n        DiscountTier.STANDARD: 0.0,\n        DiscountTier.BRONZE: 0.05,\n        DiscountTier.SILVER: 0.10,\n        DiscountTier.GOLD: 0.15,\n        DiscountTier.ENTERPRISE: 0.25,\n    }\n    return rates.get(tier, 0.0)\n\n\ndef apply_volume_discount(subtotal: float, tier: DiscountTier) -> float:\n    \"\"\"Calculate the discount amount for a given subtotal and tier.\n    \n    Rules:\n    - Subtotal must be non-negative (raise ValueError if negative).\n    - Base discount rate depends on tier (STANDARD: 0%, BRONZE: 5%, SILVER: 10%, GOLD: 15%, ENTERPRISE: 25%).\n    - If subtotal is greater than or equal to VOLUME_BONUS_THRESHOLD ($10,000.00), an additional 5% volume bonus is applied.\n    - Total discount cannot exceed MAX_DISCOUNT_PERCENT (30% of subtotal).\n    \"\"\"\n    if subtotal < 0:\n        raise ValueError(\"Subtotal cannot be negative\")\n    if subtotal == 0:\n        return 0.0\n\n    base_rate = calculate_tier_discount_rate(tier)\n    bonus = 0.05 if subtotal >= VOLUME_BONUS_THRESHOLD else 0.0\n    discount_rate = min(base_rate + bonus, MAX_DISCOUNT_PERCENT)\n    discount = subtotal * discount_rate\n    return round(discount, 2)\n\n\ndef calculate_invoice(\n    repo: StorageRepository,\n    account_id: str,\n    items: list[LineItem],\n) -> Invoice:\n    account = repo.get_account(account_id)\n    if not items:\n        return Invoice(\n            invoice_id=f\"inv_{account_id}_empty\",\n            account_id=account_id,\n            items=[],\n            subtotal=0.0,\n            discount_amount=0.0,\n            tax_amount=0.0,\n            total=0.0,\n        )\n\n    subtotal = sum(item.unit_price * item.quantity for item in items)\n    discount_amount = apply_volume_discount(subtotal, account.tier)\n    taxable_subtotal = max(0.0, subtotal - discount_amount)\n    tax_amount = round(taxable_subtotal * TAX_RATE, 2)\n    total = round(taxable_subtotal + tax_amount, 2)\n\n    return Invoice(\n        invoice_id=f\"inv_{account_id}\",\n        account_id=account_id,\n        items=items,\n        subtotal=round(subtotal, 2),\n        discount_amount=discount_amount,\n        tax_amount=tax_amount,\n        total=total,\n    )\n"
+    },
+    {
+      "framework": "langchain_react",
+      "repetition": 3,
+      "trace_path": "<repo-root>/benchmarks/large_codebase_agent/results/traces/20261119T171831.415701Z-c7b31e79/langchain_react-rep-3.json.gz",
+      "correct": true,
+      "tests_passed": true,
+      "agent_ran_tests": true,
+      "tool_calls": [
+        "list_files",
+        "run_tests",
+        "read_file:billing.py",
+        "read_file:test_billing.py",
+        "read_file:models.py",
+        "read_file:config.py",
+        "edit_file:billing.py",
+        "run_tests"
+      ],
+      "total_tokens": 10901,
+      "model_calls": 6,
+      "latency_ms": 8375.767332996475,
+      "model_latency_ms": 8249.3803340476,
+      "framework_overhead_ms": 126.38699894887395,
+      "answer": "[{'type': 'text', 'text': 'Updated `billing.py` to:\\n\\n- Apply the volume bonus at the exact `$10,000` threshold using `>=`.\\n- Cap the combined discount rate at `MAX_DISCOUNT_PERCENT` (30%).\\n\\n`test_billing.py` passes all tests: `ALL_BILLING_TESTS_PASSED`.', 'annotations': [], 'id': 'msg_0e3e4b60f4968eaf016aff2f66c1fc819688da305a7d58c7c4', 'phase': 'final_answer'}]",
+      "final_source": "\"\"\"Billing calculation engine.\"\"\"\n\nfrom typing import Optional\nfrom config import TAX_RATE, VOLUME_BONUS_THRESHOLD, MAX_DISCOUNT_PERCENT\nfrom models import Account, DiscountTier, Invoice, LineItem\nfrom storage import StorageRepository, AccountNotFoundError, AccountInactiveError\n\n\ndef calculate_tier_discount_rate(tier: DiscountTier) -> float:\n    rates = {\n        DiscountTier.STANDARD: 0.0,\n        DiscountTier.BRONZE: 0.05,\n        DiscountTier.SILVER: 0.10,\n        DiscountTier.GOLD: 0.15,\n        DiscountTier.ENTERPRISE: 0.25,\n    }\n    return rates.get(tier, 0.0)\n\n\ndef apply_volume_discount(subtotal: float, tier: DiscountTier) -> float:\n    \"\"\"Calculate the discount amount for a given subtotal and tier.\n    \n    Rules:\n    - Subtotal must be non-negative (raise ValueError if negative).\n    - Base discount rate depends on tier (STANDARD: 0%, BRONZE: 5%, SILVER: 10%, GOLD: 15%, ENTERPRISE: 25%).\n    - If subtotal is greater than or equal to VOLUME_BONUS_THRESHOLD ($10,000.00), an additional 5% volume bonus is applied.\n    - Total discount cannot exceed MAX_DISCOUNT_PERCENT (30% of subtotal).\n    \"\"\"\n    if subtotal < 0:\n        raise ValueError(\"Subtotal cannot be negative\")\n    if subtotal == 0:\n        return 0.0\n\n    base_rate = calculate_tier_discount_rate(tier)\n    bonus = 0.05 if subtotal >= VOLUME_BONUS_THRESHOLD else 0.0\n    discount_rate = min(base_rate + bonus, MAX_DISCOUNT_PERCENT)\n    discount = subtotal * discount_rate\n    return round(discount, 2)\n\n\ndef calculate_invoice(\n    repo: StorageRepository,\n    account_id: str,\n    items: list[LineItem],\n) -> Invoice:\n    account = repo.get_account(account_id)\n    if not items:\n        return Invoice(\n            invoice_id=f\"inv_{account_id}_empty\",\n            account_id=account_id,\n            items=[],\n            subtotal=0.0,\n            discount_amount=0.0,\n            tax_amount=0.0,\n            total=0.0,\n        )\n\n    subtotal = sum(item.unit_price * item.quantity for item in items)\n    discount_amount = apply_volume_discount(subtotal, account.tier)\n    taxable_subtotal = max(0.0, subtotal - discount_amount)\n    tax_amount = round(taxable_subtotal * TAX_RATE, 2)\n    total = round(taxable_subtotal + tax_amount, 2)\n\n    return Invoice(\n        invoice_id=f\"inv_{account_id}\",\n        account_id=account_id,\n        items=items,\n        subtotal=round(subtotal, 2),\n        discount_amount=discount_amount,\n        tax_amount=tax_amount,\n        total=total,\n    )\n"
+    },
+    {
+      "framework": "langchain_react",
+      "repetition": 4,
+      "trace_path": "<repo-root>/benchmarks/large_codebase_agent/results/traces/20261119T171923.740455Z-e6d10d64/langchain_react-rep-4.json.gz",
+      "correct": true,
+      "tests_passed": true,
+      "agent_ran_tests": true,
+      "tool_calls": [
+        "list_files",
+        "read_file:billing.py",
+        "read_file:models.py",
+        "read_file:test_billing.py",
+        "run_tests",
+        "read_file:config.py",
+        "edit_file:billing.py",
+        "run_tests"
+      ],
+      "total_tokens": 10503,
+      "model_calls": 6,
+      "latency_ms": 8166.343707998749,
+      "model_latency_ms": 8053.06779203238,
+      "framework_overhead_ms": 113.27591596636921,
+      "answer": "[{'type': 'text', 'text': 'Updated `billing.py` to:\\n\\n- Apply the volume bonus at the exact threshold using `>=`.\\n- Cap the combined discount rate at `MAX_DISCOUNT_PERCENT`.\\n- Calculate and round the capped discount.\\n\\n`test_billing.py` passes all tests: `ALL_BILLING_TESTS_PASSED`.', 'annotations': [], 'id': 'msg_0548b23564236c76016aff2f9af3008190991ad767321c999d', 'phase': 'final_answer'}]",
+      "final_source": "\"\"\"Billing calculation engine.\"\"\"\n\nfrom typing import Optional\nfrom config import TAX_RATE, VOLUME_BONUS_THRESHOLD, MAX_DISCOUNT_PERCENT\nfrom models import Account, DiscountTier, Invoice, LineItem\nfrom storage import StorageRepository, AccountNotFoundError, AccountInactiveError\n\n\ndef calculate_tier_discount_rate(tier: DiscountTier) -> float:\n    rates = {\n        DiscountTier.STANDARD: 0.0,\n        DiscountTier.BRONZE: 0.05,\n        DiscountTier.SILVER: 0.10,\n        DiscountTier.GOLD: 0.15,\n        DiscountTier.ENTERPRISE: 0.25,\n    }\n    return rates.get(tier, 0.0)\n\n\ndef apply_volume_discount(subtotal: float, tier: DiscountTier) -> float:\n    \"\"\"Calculate the discount amount for a given subtotal and tier.\n    \n    Rules:\n    - Subtotal must be non-negative (raise ValueError if negative).\n    - Base discount rate depends on tier (STANDARD: 0%, BRONZE: 5%, SILVER: 10%, GOLD: 15%, ENTERPRISE: 25%).\n    - If subtotal is greater than or equal to VOLUME_BONUS_THRESHOLD ($10,000.00), an additional 5% volume bonus is applied.\n    - Total discount cannot exceed MAX_DISCOUNT_PERCENT (30% of subtotal).\n    \"\"\"\n    if subtotal < 0:\n        raise ValueError(\"Subtotal cannot be negative\")\n    if subtotal == 0:\n        return 0.0\n\n    base_rate = calculate_tier_discount_rate(tier)\n    bonus = 0.05 if subtotal >= VOLUME_BONUS_THRESHOLD else 0.0\n    discount_rate = min(base_rate + bonus, MAX_DISCOUNT_PERCENT)\n    discount = subtotal * discount_rate\n    return round(discount, 2)\n\n\ndef calculate_invoice(\n    repo: StorageRepository,\n    account_id: str,\n    items: list[LineItem],\n) -> Invoice:\n    account = repo.get_account(account_id)\n    if not items:\n        return Invoice(\n            invoice_id=f\"inv_{account_id}_empty\",\n            account_id=account_id,\n            items=[],\n            subtotal=0.0,\n            discount_amount=0.0,\n            tax_amount=0.0,\n            total=0.0,\n        )\n\n    subtotal = sum(item.unit_price * item.quantity for item in items)\n    discount_amount = apply_volume_discount(subtotal, account.tier)\n    taxable_subtotal = max(0.0, subtotal - discount_amount)\n    tax_amount = round(taxable_subtotal * TAX_RATE, 2)\n    total = round(taxable_subtotal + tax_amount, 2)\n\n    return Invoice(\n        invoice_id=f\"inv_{account_id}\",\n        account_id=account_id,\n        items=items,\n        subtotal=round(subtotal, 2),\n        discount_amount=discount_amount,\n        tax_amount=tax_amount,\n        total=total,\n    )\n"
+    }
+  ]
+}

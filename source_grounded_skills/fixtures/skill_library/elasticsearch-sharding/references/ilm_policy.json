@@ -1,0 +1,17 @@
+{
+  "policy": {
+    "phases": {
+      "hot": {
+        "actions": {
+          "rollover": {
+            "max_primary_shard_size": "30gb",
+            "max_age": "24h"
+          }
+        }
+      },
+      "warm": {
+        "min_age": "7d"
+      }
+    }
+  }
+}
