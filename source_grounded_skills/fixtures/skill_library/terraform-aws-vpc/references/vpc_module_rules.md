@@ -1,0 +1,1 @@
+Always allocate /20 CIDR blocks per private subnet to support EKS IP exhaustion limits.

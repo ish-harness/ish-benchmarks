@@ -1,0 +1,46 @@
+# Python byte code & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv
+env/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Local benchmark credentials and databases
+.env
+.env.*
+!.env.example
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+
+# Testing
+.pytest_cache/
+.coverage
+
+# Benchmark raw temporary outputs & dumps
+*.log
+*.tmp
+
+# Raw per-run traces are local audit artifacts. They can contain prompts,
+# model responses, environment metadata, or machine-local paths and are too
+# large for routine source releases; keep curated summaries and result tables.
+**/results/**/traces/
+
+# Superseded local-runtime schedule retained only for local comparison.
+/local_runtime/results/archive/
+
+# Large source dumps and retry payloads stay local; curated metrics remain tracked.
+/longbench/task.json
+/longbench/tasks_*.json
+**/results/**/tasks_*_paired.json
+**/results/**/retries_429/
+
+# macOS & IDEs
+.DS_Store
+.idea/
+.vscode/

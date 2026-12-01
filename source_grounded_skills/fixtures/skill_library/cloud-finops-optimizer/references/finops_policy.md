@@ -1,0 +1,1 @@
+Enforce mandatory AWS resource tagging: `Environment`, `Owner`, `CostCenter`.

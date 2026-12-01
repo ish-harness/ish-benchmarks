@@ -1,0 +1,18 @@
+[project]
+name = "ish-tau2-official-benchmark"
+version = "0.1.0"
+description = "Official tau2-bench text-v1 sample for live framework comparison"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "python-dotenv>=1.0",
+  "tau2 @ git+https://github.com/sierra-research/tau2-bench.git@033bf082f48e4a3c6a1256208e93cf2ce9c3bb6f",
+  "langchain>=1.0",
+  "langchain-openai>=1.0",
+  "deepagents>=0.1",
+  "google-adk[openai]>=2.10.0,<3.0.0",
+  "mcp>=1.0",
+]
+
+# ISH is installed separately from the explicit wheel path documented in README.
+[tool.uv]
+package = false

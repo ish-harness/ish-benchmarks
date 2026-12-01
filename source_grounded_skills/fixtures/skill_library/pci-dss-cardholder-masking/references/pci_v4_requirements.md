@@ -1,0 +1,1 @@
+Requirement 3.4.1: Technical verification that PAN displays show no more than the first six and last four digits.

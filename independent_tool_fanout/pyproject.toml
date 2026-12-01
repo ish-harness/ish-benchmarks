@@ -1,0 +1,20 @@
+[project]
+name = "ish-benchmark-independent-tool-fanout"
+version = "0.1.0"
+description = "Self-contained live benchmark: independent tool fanout"
+readme = "README.md"
+requires-python = ">=3.11,<4.0"
+dependencies = [
+    "python-dotenv>=1.0",
+    "langchain-core>=1.0",
+    "langchain-openai>=1.0",
+    "langgraph>=1.0",
+    "langchain>=1.0",
+    "deepagents>=0.1.0",
+    "google-adk[extensions,openai]>=2.10.0,<3.0.0",
+    "mcp>=1.0",
+]
+
+# ISH is installed separately from the explicit wheel path documented in README.
+[tool.uv]
+package = false

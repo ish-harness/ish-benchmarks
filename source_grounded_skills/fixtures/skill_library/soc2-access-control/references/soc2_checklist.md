@@ -1,0 +1,3 @@
+- [ ] Quarterly access review completed
+- [ ] SSH keys disabled in favor of SSM/Teleport
+- [ ] Automated offboarding revocation < 4 hours
