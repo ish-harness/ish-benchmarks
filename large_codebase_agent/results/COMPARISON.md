@@ -1,5 +1,7 @@
 # Large Codebase Coding Agent Benchmark
 
+> This detailed report summarizes the saved result artifacts in this directory. The suite README repeats selected means rounded to one decimal; it is not a separate run. See the [suite summary](../README.md).
+
 Model: `<BENCHMARK_MODEL>`. Repetitions per framework: 4; Total runs: 20.
 Task: Multi-file repository (5 modules) with domain models, configuration constants, storage, and unit tests.
 Experimental Parity: Identical prompt, identical tools, identical model, zero hardcoding, zero asymmetric hints.

@@ -1,5 +1,7 @@
 # Native workflow comparison
 
+> This detailed report summarizes the saved result artifacts in this directory. The suite README repeats selected means rounded to one decimal; it is not a separate run. See the [suite summary](../README.md).
+
 Model: `<BENCHMARK_MODEL>`; repetitions: 4 per framework.
 Correctness gates eligibility. Ranks are descriptive mean ordering; a winner requires all repetitions to pass and a strictly separated bootstrap 95% mean interval.
 Wall time includes model latency and orchestration. Framework overhead is the wall-minus-model residual, not CPU-only time.

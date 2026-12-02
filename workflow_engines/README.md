@@ -19,7 +19,7 @@ uv pip install --python .venv/bin/python "$ISH_WHEEL"
 Configure `AZURE_AI_ENDPOINT`, `AZURE_AI_KEY`, and `AZURE_AI_MODEL` in this module's `.env` or the process environment. To load the repository root `.env` explicitly, run `uv run --no-sync --env-file ../../.env python run.py`; with a module `.env` or exported variables, use `uv run --no-sync python run.py`. Results are written under `results/`.
 
 <!-- latest-mean-metrics:start -->
-## Latest mean token usage, wall time, and residual
+## Latest mean tokens, wall time, residual
 
 🟩 marks the lowest mean token usage or residual; wall time is not winner-highlighted.
 
@@ -27,10 +27,10 @@ Latest saved result summary; means are across four repetitions per framework.
 
 | Framework | Mean token usage | Mean wall time (ms) | Mean residual (ms) |
 |---|---:|---:|---:|
-| ISh | 🟩 **1,111.2** | 6,390.6 | 11.8 |
-| ISh Blackboard | 1,699.8 | 7,066.7 | 🟩 **10.6** |
-| LangGraph | 1,380.8 | 6,341.6 | 12.6 |
-| Google ADK | 1,144.5 | 7,453.7 | 18.8 |
+| ISh | 🟩 **1,109.5** | 7,443.7 | 🟩 **8.0** |
+| ISh Blackboard | 3,899.0 | 8,083.2 | 9.0 |
+| Google ADK | 1,144.0 | 6,357.9 | 26.4 |
+| LangGraph | 1,367.5 | 7,268.5 | 18.4 |
 
 
 ### How to interpret these means

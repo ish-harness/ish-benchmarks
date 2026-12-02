@@ -1,5 +1,7 @@
 # Independent tool fanout results
 
+> This detailed report summarizes the saved result artifacts in this directory. The suite README repeats selected means rounded to one decimal; it is not a separate run. See the [suite summary](../README.md).
+
 Model: `<BENCHMARK_MODEL>`; repetitions: 4
 
 Correctness gates eligibility. Token, wall-latency, and model-latency winners require a non-overlapping bootstrap 95% mean interval. Framework/tool residual is not CPU-only time.

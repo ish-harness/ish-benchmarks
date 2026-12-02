@@ -1,5 +1,7 @@
 # Tool selection results
 
+> This detailed report summarizes the saved result artifacts in this directory. The suite README repeats selected means rounded to one decimal; it is not a separate run. See the [suite summary](../README.md).
+
 Model: `<BENCHMARK_MODEL>`
 
 Custom live harness comparison; these are not official BFCL scores.
