@@ -16,7 +16,7 @@ uv run --no-sync python run.py
 The benchmark uses no network or persistence, interleaves paired implementations in a seeded randomized order to reduce time-dependent order bias, and writes `results/local-runtime.json` and `results/local-runtime.md`.
 
 <!-- latest-mean-metrics:start -->
-## Latest mean token usage, wall time, and residual
+## Latest mean tokens, wall time, residual
 
 🟩 marks the lowest mean residual; wall time is not winner-highlighted.
 
@@ -24,8 +24,8 @@ Deterministic local replay; no model calls, so token usage is unavailable and me
 
 | Framework | Mean token usage | Mean wall time (ms) | Mean residual (ms) |
 |---|---:|---:|---:|
-| ISh | — | 0.3054 | 🟩 **0.3054** |
-| ISh Blackboard | — | 0.4051 | 0.4051 |
+| ISh | — | 0.3185 | 🟩 **0.3185** |
+| ISh Blackboard | — | 0.4214 | 0.4214 |
 
 
 ### How to interpret these means

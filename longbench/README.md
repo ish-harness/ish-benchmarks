@@ -1,7 +1,7 @@
 # LongBench
 
 <!-- latest-mean-metrics:start -->
-## Latest mean token usage, wall time, and residual
+## Latest mean tokens, wall time, residual
 
 🟩 marks the lowest mean token usage or residual; wall time is not winner-highlighted.
 

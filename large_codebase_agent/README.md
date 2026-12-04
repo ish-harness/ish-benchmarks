@@ -32,7 +32,7 @@ uv run --no-sync python run.py
 ```
 
 <!-- latest-mean-metrics:start -->
-## Latest mean token usage, wall time, and residual
+## Latest mean tokens, wall time, residual
 
 🟩 marks the lowest mean token usage or residual; wall time is not winner-highlighted.
 
@@ -40,11 +40,11 @@ Latest saved result summary; means are across four repetitions per framework.
 
 | Framework | Mean token usage | Mean wall time (ms) | Mean residual (ms) |
 |---|---:|---:|---:|
-| ISh | 🟩 **9,721.8** | 7,121.2 | 🟩 **91.2** |
-| ISh Blackboard | 13,153.5 | 9,024.8 | 93.4 |
-| LangChain ReAct | 11,013.5 | 11,090.4 | 586.9 |
-| DeepAgents | 25,017.8 | 10,438.5 | 244.3 |
-| Google ADK | 10,566.0 | 9,179.1 | 246.2 |
+| ISh | 🟩 **9,235.0** | 8,034.6 | 98.4 |
+| ISh Blackboard | 13,085.8 | 7,991.1 | 108.1 |
+| LangChain ReAct | 10,338.2 | 8,151.9 | 261.2 |
+| DeepAgents | 25,466.2 | 9,943.2 | 181.3 |
+| Google ADK | 10,107.2 | 8,028.6 | 🟩 **95.7** |
 
 
 ### How to interpret these means

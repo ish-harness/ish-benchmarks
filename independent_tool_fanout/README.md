@@ -21,7 +21,7 @@ Configure `AZURE_AI_ENDPOINT`, `AZURE_AI_KEY`, and `AZURE_AI_MODEL` in this modu
 The compatibility identifier `langchain_react` in scripts/results refers to LangChain's current `create_agent` API; it is not a separate official ReAct class.
 
 <!-- latest-mean-metrics:start -->
-## Latest mean token usage, wall time, and residual
+## Latest mean tokens, wall time, residual
 
 🟩 marks the lowest mean token usage or residual; wall time is not winner-highlighted.
 
@@ -29,11 +29,11 @@ Latest saved result summary; means are across four repetitions per framework.
 
 | Framework | Mean token usage | Mean wall time (ms) | Mean residual (ms) |
 |---|---:|---:|---:|
-| ISh | 630.2 | 2,832.9 | 🟩 **157.3** |
-| ISh Blackboard | 742.0 | 2,992.2 | 481.1 |
-| LangChain ReAct | 🟩 **620.0** | 2,686.8 | 165.1 |
-| DeepAgents | 4,508.8 | 3,984.7 | 406.1 |
-| Google ADK | 687.5 | 3,332.1 | 185.2 |
+| ISh | 628.0 | 3,265.3 | 163.2 |
+| ISh Blackboard | 1,480.0 | 3,243.3 | 540.0 |
+| LangChain ReAct | 🟩 **623.2** | 2,874.1 | 178.8 |
+| DeepAgents | 4,510.2 | 2,945.5 | 329.7 |
+| Google ADK | 692.5 | 3,039.3 | 🟩 **140.9** |
 
 
 ### How to interpret these means

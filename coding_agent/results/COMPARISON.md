@@ -1,6 +1,6 @@
 # Live coding benchmark
 
-Model: `configured model`. Repetitions per framework: 4; total runs: 20.
+Model: `<BENCHMARK_MODEL>`. Repetitions per framework: 4; total runs: 20.
 Correctness requires the agent to run the provided tests, preserve the immutable test file, and pass an independent post-run execution of those tests.
 Winner rule: all repetitions must be correct and a metric's bootstrap 95% mean interval must be strictly below every other correctness-eligible framework's interval. Four repetitions provide an initial comparison, not a broad coding benchmark.
 Model latency is summed at each framework adapter boundary. Framework/tool residual is total wall time minus model-call time; it includes tools and scheduling, not only framework CPU work.
