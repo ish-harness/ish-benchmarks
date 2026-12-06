@@ -8,6 +8,8 @@ Inspect, minimally edit, and test a small Python codebase.
 
 `run.py` owns the shared prompts, model settings, fixtures, grading, measurements, and result writing. Each `*_agent.py` file builds that framework’s native agent. Framework coverage: ISH, ISH with Blackboard, LangChain `create_agent`, DeepAgents, and Google ADK.
 
+The ISH adapter uses the Python SDK with the benchmark's custom host-provided tools; the public Rust `ish` task runner is not used and is not a drop-in for this workload's callback contract. A leaderboard or alternate harness integration would need an adapter that preserves these same tasks, tools, and scoring protocol.
+
 Set `ISH_WHEEL` to the platform-compatible wheel built from `sdks/python` (the package named `ish` on PyPI is unrelated), then install dependencies and the wheel:
 
 ```sh
@@ -38,5 +40,5 @@ Latest saved result summary; means are across four repetitions per framework.
 
 ### How to interpret these means
 
-Each value averages four repetitions of the same small code-editing task. Use the correctness and test-pass fields in the result reports to establish whether a run solved the task; token and time means describe resource use, not answer quality. Wall time includes model waits, while residual is wall time minus model-call time and still includes tool work and framework overhead.
+Each value averages four repetitions of the same small code-editing task. Use the correctness and test-pass fields in the result reports to establish whether a run solved the task; token and time means describe resource use, not answer quality. Wall time is timed around the adapter's execution and includes model waits (and any setup performed inside that execution); model time sums reported provider-call latencies. Residual is wall time minus model-call time and includes tool work and framework overhead; it is not pure framework CPU time.
 <!-- latest-mean-metrics:end -->

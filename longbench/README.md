@@ -29,4 +29,15 @@ Run-level means by saved run:
 ### How to interpret these means
 
 The primary table pools 300 task observations from three saved 100-task runs; the following table exposes run-to-run variation. Wall time includes model waits. Residual subtracts model time and includes non-model tool/framework work; it is not pure runtime. Accuracy appears in the individual run scorecards, so lower token use or latency does not imply higher accuracy. Blackboard's pooled residual is sensitive to its high Run 3 value, shown in the run-level table.
+
 <!-- latest-mean-metrics:end -->
+
+Blackboard is designed for shared working data: an application, an agent, and
+multiple subagents can publish and retrieve values or documents without copying
+all shared state into each prompt. It is not a conversation compactor. This
+LongBench adapter runs one agent per task (`context_compaction` is off), so the
+saved runs do not exercise large-team collaboration. Across the three saved
+runs, ISh averaged 55.0% accuracy and 38,343 tokens; ISh Blackboard averaged
+54.7% accuracy and 39,760 tokens (about 3.7% more). These observations show
+similar accuracy and higher token use for Blackboard in this workload; they do
+not support a LongBench benefit claim for Blackboard.
