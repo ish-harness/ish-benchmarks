@@ -1,4 +1,10 @@
-# Benchmark Results Overview
+# ISH Benchmarks — Agent Runtime Evaluation
+
+This repository contains reproducible benchmark suites, methodology, and saved results for **ISH (Isolated State Harness)** and selected agent runtimes. ISH is a Rust-powered runtime for tool-using agents and durable workflows; the [runtime source and six SDKs](https://github.com/ish-harness/ish-harness) are maintained separately.
+
+See the [official ISH documentation](https://ish-harness.github.io/) for runtime concepts, the [six-language example repository](https://github.com/ish-harness/ish-examples) for runnable integrations, and [ISH Code](https://github.com/ish-harness/ish-code) for the Rust coding-agent CLI.
+
+## Benchmark Results Overview
 
 This page consolidates validated mean token usage, mean wall time, and mean residual from saved benchmark results. 🟩 marks the lowest mean token usage or residual within each workload; wall time is not winner-highlighted. Wall and residual values are in milliseconds. Residual is agent/framework time after subtracting model time. See each suite README for sources and measurement details.
 
