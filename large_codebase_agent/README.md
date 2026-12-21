@@ -25,9 +25,8 @@ This is a controlled internal code-editing workload, not an official benchmark l
 ## Running
 
 ```sh
-export ISH_WHEEL=/path/to/target/wheels/ish-0.1.0-cp310-abi3-macosx_11_0_arm64.whl
-uv sync
-uv pip install --python .venv/bin/python "$ISH_WHEEL"
+uv sync --frozen --python 3.13
+uv pip install --python .venv/bin/python ish-harness==0.2.1   # ish is installed separately
 uv run --no-sync python run.py
 ```
 

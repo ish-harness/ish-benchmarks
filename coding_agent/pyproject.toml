@@ -16,6 +16,6 @@ dependencies = [
     "typer>=0.12",
 ]
 
-# ISH is installed separately from the explicit wheel path documented in README.
+# ISH (ish-harness==0.2.1) is installed separately as documented in README.
 [tool.uv]
 package = false

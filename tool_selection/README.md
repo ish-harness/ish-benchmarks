@@ -8,12 +8,11 @@ The three workloads cover multi-tool selection, typed arguments with irrelevant 
 
 The `results/` files contain the latest live four-repetition run for all three workloads using `<BENCHMARK_MODEL>`, including each framework's metrics and the comparison table. The table reports correctness, input/output/total tokens, wall/model/framework latency, ranks, and statistical winners. Regenerate with live API credentials using the command below; the runner intentionally requires live model calls.
 
-Set `ISH_WHEEL` to the platform-compatible wheel built from `sdks/python` (the package named `ish` on PyPI is unrelated), then install dependencies and the wheel:
+ISH is installed separately from PyPI as `ish-harness==0.2.1` (import name `ish`; the pre-release `ish` 0.1.0 must not be installed):
 
 ```sh
-export ISH_WHEEL=/path/to/platform-compatible/ish.whl
-uv sync
-uv pip install --python .venv/bin/python "$ISH_WHEEL"
+uv sync --frozen --python 3.13
+uv pip install --python .venv/bin/python ish-harness==0.2.1
 ```
 
 Configure `AZURE_AI_ENDPOINT`, `AZURE_AI_KEY`, and `AZURE_AI_MODEL` in this module's `.env` or the process environment. To load the repository root `.env` explicitly, run `uv run --no-sync --env-file ../../.env python run.py`; with a module `.env` or exported variables, use `uv run --no-sync python run.py`. The runner uses the model configured through `AZURE_AI_MODEL` or `OPENAI_MODEL_NAME` without pinning a model name. Results are written under `results/`, including per-framework reports and `COMPARISON.md`. Each workload runs four repetitions by default. Tables report means and bootstrap confidence intervals; small samples can correctly produce “no clear winner.”

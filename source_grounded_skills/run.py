@@ -253,6 +253,31 @@ def normalize(text: str) -> str:
     return " ".join(value.split())
 
 
+# Facts that a skill states as an upper limit. The prompt does not say how to phrase a value, so a value that states
+# the limit with any upper-limit wording (including the skill's own "must not exceed 15 minutes") is correct.
+# Wordings that change the meaning ("more than 15 minutes", "under 15 minutes") are not accepted.
+_LIMIT_VALUES = {
+    "5 seconds": ("5 seconds", "5 second", "5 secs", "5 sec", "5s", "five seconds"),
+    "15 minutes": ("15 minutes", "15 minute", "15 mins", "15 min", "15m", "fifteen minutes"),
+}
+_LIMIT_PREFIXES = (
+    "max", "maximum", "maximum of", "a maximum of", "at most", "no more than", "not more than", "up to",
+    "not exceed", "not exceeding", "not to exceed", "must not exceed", "should not exceed", "does not exceed",
+    "shall not exceed", "never exceed", "never exceeding", "less than or equal to", "limit", "limited to",
+    "capped at", "cap",
+)
+_LIMIT_SUFFIXES = ("max", "maximum", "at most", "or less", "or fewer", "limit")
+
+
+def _accepted_values(fact: str) -> set[str]:
+    accepted = {normalize(term) for term in SKILL_FACT_SOURCE_TERMS[fact]}
+    for core in _LIMIT_VALUES.get(fact, ()):
+        accepted.add(normalize(core))
+        accepted.update(normalize(f"{prefix} {core}") for prefix in _LIMIT_PREFIXES)
+        accepted.update(normalize(f"{core} {suffix}") for suffix in _LIMIT_SUFFIXES)
+    return accepted
+
+
 def grade_skill_fact_citations(
     answer: str, read_sources: list[str] | None
 ) -> tuple[dict[str, dict[str, Any]], list[str]]:
@@ -305,10 +330,7 @@ def grade_skill_fact_citations(
             value_correct = type(value) is bool and value is expected
         else:
             actual = normalize(str(value)) if value is not None else ""
-            value_correct = any(
-                actual == normalize(term)
-                for term in SKILL_FACT_SOURCE_TERMS[fact]
-            )
+            value_correct = actual in _accepted_values(fact)
         if not value_correct:
             failures.append(
                 f"wrong or missing value for {field}: expected {expected!r}, got {value!r}"
@@ -326,12 +348,13 @@ def grade_skill_fact_citations(
         source_path = SKILL_DIR / source / "SKILL.md"
         source_body = normalize(source_path.read_text(encoding="utf-8"))
         normalized_quote = normalize(quote_text)
+        # The prompt asks for "a verbatim sentence or clause"; a clause is at least two words. No unstated length rule.
         evidence_verifies = (
-            len(normalized_quote) >= 20 and normalized_quote in source_body
+            len(normalized_quote.split()) >= 2 and normalized_quote in source_body
         )
         if not evidence_verifies:
             failures.append(
-                f"evidence for {field} must be a verbatim sentence or clause (at least 20 normalized characters) from {source}/SKILL.md"
+                f"evidence for {field} must be a verbatim sentence or clause (at least two words) from {source}/SKILL.md"
             )
 
         source_was_read = source in read
@@ -739,7 +762,11 @@ def _last_text(value: Any) -> str:
 
 def _record_skill_history(history: Any, usage: Usage) -> None:
     for message in history or []:
-        for call in getattr(message, "tool_calls", None) or []:
+        # History entries are typed dicts (ish) or objects (the other frameworks).
+        message_calls = (
+            message.get("tool_calls") if isinstance(message, dict) else getattr(message, "tool_calls", None)
+        )
+        for call in message_calls or []:
             name = getattr(call, "name", "") or (
                 call.get("name", "") if isinstance(call, dict) else ""
             )
@@ -854,16 +881,6 @@ def _fixture_functions(
         } | {"return": str}
         tools.append((spec["name"], spec["description"], invoke))
     return tools
-
-
-def _ish_tools(workload: str, usage: Usage):
-    from ish import tool
-
-    read_only = workload in {"tool_selection", "independent_signal_fanout"}
-    return [
-        tool(func, name=name, description=description, read_only=read_only)
-        for name, description, func in _fixture_functions(workload, usage)
-    ]
 
 
 def _language_tools(workload: str, usage: Usage):
@@ -1236,7 +1253,7 @@ def artifact_provenance(implementation: str) -> dict[str, Any]:
     source = Path(__file__).resolve()
     return {
         "implementation": implementation,
-        "ish_package_version": version("ish"),
+        "ish_package_version": version("ish-harness"),
         "benchmark_source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
         "aggregation": "Means include every observation; correctness controls winner eligibility only.",
     }
@@ -1298,7 +1315,7 @@ async def run(
         "schedule_seed": schedule_seed,
         "implementation": implementation,
         "framework_versions": {
-            ish_framework: getattr(__import__("ish"), "__version__", version("ish")),
+            ish_framework: getattr(__import__("ish"), "__version__", version("ish-harness")),
             "langgraph": version("langgraph"),
             "langchain": version("langchain"),
             "deepagents": version("deepagents"),

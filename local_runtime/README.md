@@ -4,12 +4,11 @@ Compare the native ISh runtime with its Blackboard configuration using determini
 
 `run.py` owns the shared prompt, fixtures, correctness contract, timing, aggregation, and result writing. `ish_agent.py` and `ish_blackboard_agent.py` build the compared agents. The Blackboard condition uses the same deterministic replay and controls with an empty context; it measures the additional native configuration cost, not Blackboard retrieval quality.
 
-Set `ISH_WHEEL` to the platform-compatible wheel built from `sdks/python` (the package named `ish` on PyPI is unrelated), then run:
+ISh is installed separately from PyPI as `ish-harness` (import name `ish`), then run:
 
 ```sh
-export ISH_WHEEL=/path/to/platform-compatible/ish.whl
-uv sync
-uv pip install --python .venv/bin/python "$ISH_WHEEL"
+uv sync --frozen
+uv pip install --python .venv/bin/python ish-harness==0.2.1
 uv run --no-sync python run.py
 ```
 

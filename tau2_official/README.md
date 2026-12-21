@@ -21,14 +21,12 @@ blocks calls before they are sent.
 Set `AZURE_AI_ENDPOINT`, `AZURE_AI_KEY`, and `AZURE_AI_MODEL` in the repository
 `.env` or process environment. The runner accepts any configured OpenAI-compatible model. Set
 `TAU2_DATA_DIR` to the `data/` directory from the pinned tau2-bench checkout
-(the released manifest resolver checks its frozen data pins). Set `ISH_WHEEL` to the platform-compatible wheel built from `sdks/python` (the
-package named `ish` on PyPI is unrelated) and install it into this module's
+(the released manifest resolver checks its frozen data pins). Install the published `ish-harness` 0.2.1 package (import name `ish`) into this module's
 environment before running:
 
 ```sh
-export ISH_WHEEL=/path/to/platform-compatible/ish.whl
-uv sync --python 3.12
-uv pip install --python .venv/bin/python "$ISH_WHEEL"
+uv sync --frozen --python 3.12
+uv pip install --python .venv/bin/python ish-harness==0.2.1
 TAU2_DATA_DIR=/path/to/tau2-bench/data uv run --no-sync --python 3.12 --env-file ../../.env python run.py
 ```
 
