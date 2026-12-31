@@ -1,8 +1,8 @@
 {
   "benchmark": "native dependent order workflow",
   "framework": "langgraph",
-  "generated_at": "2026-11-19T17:05:05.221488+00:00",
-  "model": "<BENCHMARK_MODEL>",
+  "generated_at": "2026-12-31T03:33:24.963054+00:00",
+  "model": "gpt-5.6-luna",
   "endpoint_host": "<azure-endpoint>.openai.azure.com",
   "model_options": {
     "reasoning_effort": "medium"
@@ -22,78 +22,8 @@
     {
       "framework": "langgraph",
       "repetition": 1,
-      "trace_path": "<repo-root>/benchmarks/workflow_engines/results/traces/20261119T170341.354567Z-b4d38bf9/langgraph-rep-1.json.gz",
-      "answer": "[{'id': 'rs_0379a0705d200a30016aff2bec84a8819587930eb509a8a9e0', 'summary': [], 'type': 'reasoning', 'content': [], 'encrypted_content': 'gAAAAABq_yvtbK95HlD60PwHzlfsNZ4rSLMekTnzxbE7DWaXraVKhBlbkCMZRPVncZj6phnYZDcXG0Dv2sPGC3YPh_MROkDTVk-AgNnp5oI8s4J7orlw4J09k7m66r2fT5pQB-kmozOm9P3THBNKngrZl5Q8SArYxkuZIaOhos9Y3OLsBwk39HcO8Alt9VlDetsundJmdu3wYekJD6zbdzRVM_cOt8GTcXsSAXdE_B9JiEx9zyXNnqyEopCaoFEboaBkCx51hxmORtG9C5L-umSGg45iAznjs7dFMWKCuB_38_UFZf71Guo4-nZo8bPH-h2RsyHnWKGh3P168pr_GJ6x2xdMkqcBqRQ7DPo4AH2qQhFqiBlOoP01nHq7iU26YIJkh6Pp-ZjELbOkE5QH4KWFFQAwYJcxTbbI1l-89q6hMJuGygctgiSNX0aOEtO2kT8-R33E1GBHT63FAHopygjk7m_KNLvDUuJMIidvKREUzGkmvqPrudShWdoRAMsBz-ny2f6JwoBtK1ej0sGTpJifi-bLiHJkdQ9CwBgAfem0OdOxvNmtk0lXQ36sIaP9aRKRJipX8gRgUhggRTDZNlM07Z7Qcx0JRM6WqcrzgqWhYnN75wAStmwq67g4oKyXk__SLC9rgdiaMLKxV0SN4gbydBCN8OkyBevYGrwUQXCzGH7ICUGqSPRJe_-usDd-CHSFlItb1HZoKOBBEwZSZ3HmWu8izFUJ1o-2Ov_94MBjqSmgpG2PwGnvDIcxPSrNkxk-sPmwK7WOF82CSFfIpK150kQuTzbATSHvILCjbXr-SHBqnqNa_Tk3hVmnuJNWFFFpsJWG7e6FC1syR9pnEJPLQD4f7lNLRr3pjeM3Ao0ixvemKTguRJEdRVea1nnL5LA-w_JOf5pqrmumOUt5A1R2Teff0XRQzw6qkdLPysgVv_jZuHlDrkXmF2FdzNxAUgghqqyJm6RN7IFylglfPZZPPeVTkRg0aA1nC2HxL3H6aW_T3Z9Q-vbtvMFk5tXAE-afv41-34YzhaVm3v3Wa70RihgVrY09xeD85Pap33S3PIhiN1nRSQWACi5FN4ZmwjIYSXhmjP1GNn_xY7QYtEi9dUadA-FEssDSvLQuvmPQPMKwf8Qc9Zhk0wsKxkjI33aHcyon1cI1HM6zSaj3g_kfGrz8vPUninoYCh4EYfZzSqlJd71j-xRpyydUfM9d9NOrXapP8pnVsWkH57mUYa2ZdTtgCnRCDqnvMyRCwFTGBUoB3m7XlfSQl3duSfY7zNbecSTp7JDUaL_chyzhYe6skmFQEGmAPhGYs2ae7pmXh8JA3_lGk-9rkjvSL_k5nroaXAHWGG6iL1FlYELfHzwPOUyQ8prIXHt93J6GBZIyEu-0ueeQ_-H8mhoX0ux5b-YI9HPpsGkYkzARWKTEDJOJV7Y7BvV0wyiBa9cZfqOvQ2C1RZi1uOWjrVejnBZQJ6I7dcZSyAoYzccyyXwSXZAfYa_69GLhebS-dQ8G_WYIORiCers0ZQiPjF3BSUjMc1wecGfz64NhrF4IjZaTc-nUegzrXAcGZwi4GxcRFtG4zDrnVMTunhoohESCfyYbHzNBBmkigGI27NG-0dKcaEKj9fWQKKvgPD1WhT3G_W3ckdttTYBpm6rZKAQlr0lKGeYarNWxIDgQ'}, {'type': 'text', 'text': '- **Internal order ID:** IN-88231  \\n- **Status:** Delayed  \\n- **Destination:** Oslo  \\n- **Carrier:** NordShip  \\n- **Latest scan:** Customs hold  \\n- **Approved resolution policy:** Open a carrier case within 2 hours and send the customer a delay notice.', 'annotations': [], 'id': 'msg_0379a0705d200a30016aff2becabb88195a4457a33c3a35a4e', 'phase': 'final_answer'}]",
-      "correct": true,
-      "missing": [],
-      "tool_calls": [
-        {
-          "name": "lookup_order",
-          "arguments": {
-            "order_reference": "ORD-7314"
-          }
-        },
-        {
-          "name": "lookup_shipment",
-          "arguments": {
-            "internal_order_id": "IN-88231"
-          }
-        },
-        {
-          "name": "lookup_resolution_policy",
-          "arguments": {
-            "status": "Delayed"
-          }
-        }
-      ],
-      "model_calls": 6,
-      "prompt_tokens": 1144,
-      "completion_tokens": 240,
-      "total_tokens": 1384,
-      "wall_ms": 8958.938,
-      "model_latency_ms": 8939.023,
-      "framework_overhead_ms": 19.915
-    },
-    {
-      "framework": "langgraph",
-      "repetition": 2,
-      "trace_path": "<repo-root>/benchmarks/workflow_engines/results/traces/20261119T170402.549610Z-816c81be/langgraph-rep-2.json.gz",
-      "answer": "[{'type': 'text', 'text': '- **Internal order ID:** IN-88231\\n- **Status:** Delayed\\n- **Destination:** Oslo\\n- **Carrier:** NordShip\\n- **Latest scan:** Customs hold\\n- **Approved resolution policy:** Open a carrier case within 2 hours and send the customer a delay notice.', 'annotations': [], 'id': 'msg_0721c94a990b9dac016aff2c020b2c81978bee44d5edc63b1b', 'phase': 'final_answer'}]",
-      "correct": true,
-      "missing": [],
-      "tool_calls": [
-        {
-          "name": "lookup_order",
-          "arguments": {
-            "order_reference": "ORD-7314"
-          }
-        },
-        {
-          "name": "lookup_shipment",
-          "arguments": {
-            "internal_order_id": "IN-88231"
-          }
-        },
-        {
-          "name": "lookup_resolution_policy",
-          "arguments": {
-            "status": "Delayed"
-          }
-        }
-      ],
-      "model_calls": 6,
-      "prompt_tokens": 1119,
-      "completion_tokens": 219,
-      "total_tokens": 1338,
-      "wall_ms": 6626.625,
-      "model_latency_ms": 6607.656,
-      "framework_overhead_ms": 18.97
-    },
-    {
-      "framework": "langgraph",
-      "repetition": 3,
-      "trace_path": "<repo-root>/benchmarks/workflow_engines/results/traces/20261119T170420.381637Z-b05fe843/langgraph-rep-3.json.gz",
-      "answer": "[{'id': 'rs_0cbbf054029fd7e3016aff2c13642881938c70bbfbf350ce98', 'summary': [], 'type': 'reasoning', 'content': [], 'encrypted_content': 'gAAAAABq_ywUY3bn6vVRRq8mujfr5qANeaVNpxD3VCQ6w3G2XfxY8fTgi4vCMraMgx6KKPaxfa-leqWM0p8TZgQEQpPjdwumwviOETcs1ZeiptUKyvnJIaWcjkezgCNTCRlYEkTuTkdFxWpYAzg74ExEA9f0woF8nseongbDfrLEe0Jwk60oJGBevpG04F0dgSWbEDUjT-UUg-a_rmApkJZql3okUQy6drcg0zOSxNiY-XsIMCIpcV68WiR0yegHTLrpA7rwn7cmjaDumD1hzMjWXsVFFsjUSWOKClyTtRJW8uHtevrCP32Sli92vMNrl7pLMErCZJ2LqEp6GYGXS27tHivZeHrvjm81KNh6FZhhze6Ylw-RckXyjhd7VOeng7MLCur7rfrEbbBEZvljvc6UNmStDjaXL3w-htR6la9yVIeQzXdIBOom4gpZ_CrOXCY3fxFhuJaGisg8t2iecxas3r0DYL0K8Mu_-i2w14P-6jqmMiWtCOG-GGEuoUfE7YuhJElLRrtfB17n7cdMc08WblN-FQZeDJSDiq0J_bpwsVRDJs3nvuzrZI9LLNtlar6I8z0J-yhe_8x0qf5pNEEwHAkJ7PghKmC1OMyXw8C5njqgBd5UixOzojbPw6rvNjYZSt25ilQCsQlJO4zO3LLsQrIz3uIb7_pyyLooU1ReQvK2XLO8qIITJIlr9wji77Ok6Arzun2x7x-hvBGegIiukjYFJ71ZyJrQL9IxmTb9k50_h0eafg-TtgV0qbtqWf9iOd4a3o0acnF330QO0HPFY4cu1TU0r4t1bpvoeKDTA1sZhS47TlBJ2nNlsmzEE3Q-23NPqWEfG5L4Hc-_gULxFTKkxb1RlB6_xA18K_okJNa6F7Tbe7-UwGP6AFv2riJ7HBYPWBPWFyJVJjLQSgKkEk11ewwICBV6tMBOoj7AOtYQrK71bALR5DHbS2Xkuw552bwE-dg03UjP7gRURwHRYIfB8qlJGJWu0KM_Qkpn9nUsMQoXo7id1sOxLhxPro810aXo6Kh8xTjT5drJG0BHNeKzd2hrsnu8appwJJH4dnaTPDr78Y2L4HqgR4WGWjaEV88EBWXj0e-0kgE0RLHl6oLhvrYEztTgtRIRsAX-ySpwny-uaxUX1C5gj8NCnn8LE5OOeD-80yGM_z53X8OfRMqAYR-T_E3aciq4I1jbm9F1G-xdJ7jRksIDuGs5akS2gdrLUlARHmzz8tbuBoZyJG3B3oSJNrYcAT-V0-PqZaUKun77YC7oh3zpzOmVzQU3SsNncadTd62U7aJFAKMBjkN-KScdzahfn4dTXhZYWKIF2gdy8FSZStlHwoXe7rAZ9WUwet0d6GD2qLwWVMkhyQMajuFShM3smW1gQe_fiCFi5x9YERyGr6SLh9sBgBef3yjkUQitsX2yujk6EdZ582e2DMxSV2SlqndTUfqNiVWkBbZiT0TcOJQp8j1Pgst-2WO0Z-6uP62thEnqpAvVMrNyZbOunAN2VC-xCL7yRtozWClHsPFTofvUKAZ6rXXMDlqM-s5CKrhipOgRirQubEhco8lWOTvBDSX3zuR-pag5oXKtMQaIxYvgu8k-j4PvQaBfPTw-LlhkxXOVvApqAmnLQ-KAWjvk2mqoJ2gBvORc7uYoEoi3LyX3zHuGF7aeqUSlxDNU'}, {'type': 'text', 'text': '- **Internal order ID:** IN-88231  \\n- **Status:** Delayed  \\n- **Destination:** Oslo  \\n- **Carrier:** NordShip  \\n- **Latest scan:** Customs hold  \\n- **Approved resolution policy:** Open a carrier case within 2 hours and send the customer a delay notice.', 'annotations': [], 'id': 'msg_0cbbf054029fd7e3016aff2c138a6c819382373a2b4883c34b', 'phase': 'final_answer'}]",
+      "trace_path": "<repo-root>/benchmarks/workflow_engines/results/traces/20261231T033204.177185Z-f90ebff0/langgraph-rep-1.json.gz",
+      "answer": "[{'id': 'rs_06174df7705fc758016b35ccb325ac87d1a63b8dcbaad8c939', 'summary': [], 'type': 'reasoning', 'content': [], 'encrypted_content': 'gAAAAABrNcy0LKET6DHpdnVqVm4GpP6wiiKmNarFEoPyH5JUI6J_G2TlCbYOYaOMCqB4cvvDYsUui0iAKkAJ5qdfHARBxRqrbDd_DcrwhU8UZgLWyzl0h7oHWI3kIEBwFkfrtZshWERRCjWCiLzHy_bpvvze3FXRzShbtX7GtNUdM-u-p6D-c_s-5Fs0hlIjanhAbVwz6Q9I3ARmeQRiCvMTwVAlMf1NZeuvr-YnsSb6ncP8o1q12P8SktHDJiK1LNb7bNCOos2XQVZ0Qb8CpejBA6SJSwj7ceDvj0j89rbOK7bo1qZQqADebMVMAZdXe-Tk8UxrbF1EZAl6VDJ7vVoXs2gBcEPm73Jvoaw0o4pAqHjX0vc3TDox0U_L82hgjtfNer85ydEfUcuzOPprIe3PpkCP_lfPelICkvRVqfd_ik8HQ6xWkvcfY8kMAZUXGDVADjY6YDvIV8av86C9YGOaPlqACkMWwQQ8WA9BjnTjtUzEpfDBiYWSe9Q377H0vJQsVsDjULTpe2gmnsU9I2gm-s1m7zp5oAbI6q7LSPfoqVve7sIgpFFY5M7kByoGwcuCQ4ENUzw3renv3CQHOYHqfaMmokzxckPuZyPn11MnfkN4v4YoJOJMGU_674vnAumBWilI6MP8vQtPUPtbUUa_r70TkyBXnu813RwI8CgnKgjZj9NKwgQMiUb7rD4bVkhTGrPNT6yMqPvCbwXShXjWaqeNeD2EZ6qtdHZg5ugvvSF8ejkK3G2r4HtNtJAPGvRgwio-dKmqCyqWgOXFXYL5BQBQZtuhwuKXC0D0R9KIpbE1jTZz71dbXbWiKSO0QVKttDrpm-Ex_yedk0Aam8tPn0epoXkbcmlqsIkHwVkTsXOIxA7uuEjh_XkdaNppZNd-kBNbGFm5NV8JOcl1o0m9rve8oxMrUZ_UwX71k6TjsAgNS8U_skz1NoEBIxQMXNl6ZqGrk9Y4rspk7hRYH2mYzMbienHXm_8ptK7oT54TQVoRGbigL8fGmI6wn17w-l17KD6ywLwiWqm-tSLJI0PMybSAS_dBCx_9cb5EYMoAXIoV7T5McZoH7AuV-dFcghH5iyphcBDQtVoVLFJ1FtL3vmadrOEv_IOdFmQXhIxx-zJrU0kleTDS9Jz5lxAa3PZ3u377qLYbKDfxLDJgsSMsLXQqoraIJ5qbH-I7foW81gO1ZbK4c065QoSBfRq_6cBk1wshItM47jcQl9r25vuXFe7Eki4XgDgIrCm8MyirU3nQZMpiOzrt02kuV-6G0YDUXo5oog9mlrOXCJxU9izW9peu-XRBrbih9q14BBr9fLf1IzC0QGHlblfEOINzZEnAFNdwEuPr8qRZzXsz-_Alpgx1cP1hGlG5QB_16x9E3jzZ2n3GVilXj4hxUE1ggWHhfLWa6dLhknYmSlMJ-LMl2OoSnH9welqX9SpYVWpRMLj94FtgDrvzvO6GoYwMiV_F03OQI9Akf1bPQocFzND_5jFzof_vA7f-y8zfPsiFO4G_0iN-8KA09_Ts3ZtUQAL6wuQ0n1y8U7JXsC4X2tI0HTDTWPr1Vyd8HLc_efEDr8NxLD4hoQvISMi5sWRf0WIaLD9c0X6z0E5xUIltqmW6MKzqCjks8Os2rsV5JozCdOgYMhM2XmO9dcxQKuWblfbAt8Rohphbsbt5LgkapwRdet2MwiVXCTaaQhWv7P24Y98w6RjYzPlh51Vb1kpf9WUqseDUQvu3hl9hwjojhAbPxNGXa5p5oDJ_buPShp6rYL9I5drb67MhCHXzIWNQKHL2kOg9FIGTcMiqHO4yA7FAWummG6K-qLSmfZi-_luNaYsqPKiYguOmTH9wFZUOjh0ROiJzt7lmpcur2LAzqPOIRGMMu11rzKjN4uQqDrKIqxVUA9u3yzk='}, {'type': 'text', 'text': '- **Internal order ID:** IN-88231  \\n- **Status:** Delayed  \\n- **Destination:** Oslo  \\n- **Carrier:** NordShip  \\n- **Latest scan:** Customs hold  \\n- **Approved resolution policy:** Open a carrier case within 2 hours and send the customer a delay notice.', 'annotations': [], 'id': 'msg_06174df7705fc758016b35ccb3507c87d198cc36a9b6fd0233', 'phase': 'final_answer'}]",
       "correct": true,
       "missing": [],
       "tool_calls": [
@@ -118,17 +48,17 @@
       ],
       "model_calls": 6,
       "prompt_tokens": 1150,
-      "completion_tokens": 248,
-      "total_tokens": 1398,
-      "wall_ms": 5823.538,
-      "model_latency_ms": 5805.228,
-      "framework_overhead_ms": 18.31
+      "completion_tokens": 239,
+      "total_tokens": 1389,
+      "wall_ms": 7762.372,
+      "model_latency_ms": 7742.532,
+      "framework_overhead_ms": 19.841
     },
     {
       "framework": "langgraph",
-      "repetition": 4,
-      "trace_path": "<repo-root>/benchmarks/workflow_engines/results/traces/20261119T170456.921769Z-fc33d020/langgraph-rep-4.json.gz",
-      "answer": "[{'type': 'text', 'text': '- **Internal order ID:** IN-88231\\n- **Status:** Delayed\\n- **Destination:** Oslo\\n- **Carrier:** NordShip\\n- **Latest scan:** Customs hold\\n- **Approved resolution policy:** Open a carrier case within 2 hours and send the customer a delay notice.', 'annotations': [], 'id': 'msg_0202c7b1ed9b1c2a016aff2c381e688193bb91b05d45988533', 'phase': 'final_answer'}]",
+      "repetition": 2,
+      "trace_path": "<repo-root>/benchmarks/workflow_engines/results/traces/20261231T033223.173549Z-7052074f/langgraph-rep-2.json.gz",
+      "answer": "[{'type': 'text', 'text': '- **Internal order ID:** IN-88231\\n- **Status:** Delayed\\n- **Destination:** Oslo\\n- **Carrier:** NordShip\\n- **Latest scan:** Customs hold\\n- **Approved resolution policy:** Open a carrier case within 2 hours and send the customer a delay notice.', 'annotations': [], 'id': 'msg_0e62bc6a75ea44ab016b35ccc6964c87d1ab8fbe40c7f6cdf8', 'phase': 'final_answer'}]",
       "correct": true,
       "missing": [],
       "tool_calls": [
@@ -152,21 +82,91 @@
         }
       ],
       "model_calls": 6,
-      "prompt_tokens": 1135,
-      "completion_tokens": 215,
-      "total_tokens": 1350,
-      "wall_ms": 7664.839,
-      "model_latency_ms": 7648.238,
-      "framework_overhead_ms": 16.601
+      "prompt_tokens": 1153,
+      "completion_tokens": 225,
+      "total_tokens": 1378,
+      "wall_ms": 6587.959,
+      "model_latency_ms": 6570.758,
+      "framework_overhead_ms": 17.201
+    },
+    {
+      "framework": "langgraph",
+      "repetition": 3,
+      "trace_path": "<repo-root>/benchmarks/workflow_engines/results/traces/20261231T033247.898774Z-ecc436c2/langgraph-rep-3.json.gz",
+      "answer": "[{'id': 'rs_0e55dc7d524be454016b35ccdf421887d184157a6d15c381ed', 'summary': [], 'type': 'reasoning', 'content': [], 'encrypted_content': 'gAAAAABrNczfq1YGJtQIdiZgSW5V7A21I9VOp27wJZj2tmiSN7EiYpFyXVZjHpq-VVVvssDXw8Dwd-MlSAK58lPXJHpM2CtQoE3W43ZVPkujsznZ-QJOx_nJcDw3ecfPgblWgLr6odQGPA9Ko6kNrCOUg3DiFWmXuK6cDkAZ7uxyMZMxs7FqcGGwTpvmy4Rxe7pxmjHaTPpL0qIBTcUd2YprWifw6W-lcR5tGA93QmEd6jWuIbM1Y8kkmBbcl6UWkSwvCdY_k2irjzinG38urWAuPfxtt1MDb2PmFowFwAykN1v7KftWDK46aNCtXxzMonZ6s6QJlWhUPoQmACiViuRCtICDVqKhj6PihJ7_zpzwaZiLoDRilF270NehPaSM1YY_zwoNIvNJqm_88Ctd0EJvj1lHK9LKPLm46cV567R-FqjOp7SjFHwrV1qzzoqnw7S57VPtMEM_yb2OHmQtDiOy4pOTXnqQbJt5UdURZKFwRmt3gxnsMOWVHvqtafkZRQu0Sksp1FncVt-r6PxOvxn0QNbBJwI3kgXQx6pCqOelIu7YrpzzTdD-C5fdQsGhKuzWIMWw_8RGhrnBe0FcuHgT56DgG_tcnB4gtn8UScCaOy9__00mzrFSmDHJ5_K6hV4HphtU-8g-MdlY8Y06CZlPeQldRyN10f0gYPePZWCPce9l7j253B33nmM1k6dAuV3-EsUIvIOflIy1c4A6bKviiy1LTqySLhbK5MeVK9-gmSnxATCZPSFxTNJbwBZJYR_vDx7oGl9Tm6wykWwIhAxNAEJMAn7iEP6J339p5MUllBkHxQzFi47RkXCU2u5k6w4POt4aoYL7JjbjlOnjx0aMmkVEumfggZxo_TRY6CrCWVRXQjeBBBTExEnt5rjdlsC57jDK_kmMMRGZZLt-E8c6JxCDJpDmS5DHmReYlRgUMbf9yMC5ek-OUlyEIruJkXIbGRYgEPLSukFstTZqoOGxhxS_d0TU6lGiqd2zSHCDtB4zz0dsdnpo5UcGdpKgnX_imdcW1M6-x0xM45j9E33HEG8mfykUG8w-rsScnRPgljK4heUiZd5ycLKI5hNr2OTxV0TM3Qug52peh4g50wrd_LenRAXqu9kPgb7WOOdUZ9BH_DfphiSko1TNQ4FAv6S5WTLUm_i-kfrCFLNTTS_0xSujFzKXVkBcmB8PrcItJgYWf77dO2zkM0VkmoU8h0THLecytFJtLzyKBsyJN-S4QIgVP_ZVSWpgAjiEN0vGB8aOVgq-EX2B_UMXOrJE_hPF5ueVlpNsOZ5vFGWva8eQWlxBPUmuts-ai53omHlg7C4KebL2uyPVo1WUyISqEfj09TjgHK56EyTf8N1UCa09NRwlH1G_KSvBQP9tHF4NVxuWkpnKn4uvR-ex0LBaTEGnii--0HN3WYPNZ6bPvn18zdkg2VpWB5yuot0_VaECUts3EQb9__QUXTUt9_Gv_i7MQXHxVCZmb3PF59FmU7CIPSlqzMuBUoEl0-KqKkXPd7OF4aOkB9GOZzNGyp9D21HcntMj2Xdz5eday99TRzhIy4YN4iqqcGXZySXEZEQgU_5ttvQ4gA6FQaebEPbV9_fqVeB3wTE_sxu9VUNrxPNKDodpMK9VAyD781E8WCG7nkKIoNpQGHsceYpF0_hF4Rs74jWMJt0TtbrTmHNo-IKKgtaTKQqivAoFwCFb7joo-W8Noi97BqQvDl8aRk_QaPUsgYbs0ntAQ4XXo8HVxzZL76OXD1YmzDusFrh5mKm_8bx4-cz_56jAnD72FSqWzkarPS4eOB9xPnpZAIUB4u80GFTtJCFezvK0GoAa-yOyzOwO8Zue-MVmYGo0HOykdwag6CDfBGaeLGF6d6_ulv0-fEeKnQfjwtg-d0fHod-dubJVp-MwbVs='}, {'type': 'text', 'text': '- **Internal order ID:** IN-88231\\n- **Status:** Delayed\\n- **Destination:** Oslo\\n- **Carrier:** NordShip\\n- **Latest scan:** Customs hold\\n- **Approved resolution policy:** Open a carrier case within 2 hours and send the customer a delay notice.', 'annotations': [], 'id': 'msg_0e55dc7d524be454016b35ccdf6a7c87d18e4a9990b4a02ca5', 'phase': 'final_answer'}]",
+      "correct": true,
+      "missing": [],
+      "tool_calls": [
+        {
+          "name": "lookup_order",
+          "arguments": {
+            "order_reference": "ORD-7314"
+          }
+        },
+        {
+          "name": "lookup_shipment",
+          "arguments": {
+            "internal_order_id": "IN-88231"
+          }
+        },
+        {
+          "name": "lookup_resolution_policy",
+          "arguments": {
+            "status": "Delayed"
+          }
+        }
+      ],
+      "model_calls": 6,
+      "prompt_tokens": 1153,
+      "completion_tokens": 243,
+      "total_tokens": 1396,
+      "wall_ms": 9495.818,
+      "model_latency_ms": 9478.875,
+      "framework_overhead_ms": 16.943
+    },
+    {
+      "framework": "langgraph",
+      "repetition": 4,
+      "trace_path": "<repo-root>/benchmarks/workflow_engines/results/traces/20261231T033318.827107Z-01512a8f/langgraph-rep-4.json.gz",
+      "answer": "[{'id': 'rs_080051fd4e537e1a016b35ccfe024087d1a3f6e6206368f070', 'summary': [], 'type': 'reasoning', 'content': [], 'encrypted_content': 'gAAAAABrNcz-8FPtyD-ovGWfeBYtVJ4L9mDaWCGf-vBbqET0Rpus8VG3RMOwH_9Vvj0hTYhstbRYIG6-Lsg1moE_fl_SC4vVSHRF8_oB0jOVB8xCAFjJzPjjraOTE_7s-la3-Jo9ZBCcQDEPhWc93qLX0z2vDGz_NTroVCGriMH6WFfrIOLIU8HW_Ia0AoajMmcMoqn-finJ9CFb3S2oQNJBgmjIpOM4u2D4sL3i027R2n-EhsZOFkoCfJZcSyMf_pTEhtFv2HBPjraomRMhFt8TiuDgBAxveqFROXxsQZ1kwpQsDeQYn0tk-rIxLyRCcnccj3oOEZPhsJYH7f4hestxp9_wmkRFLhtnfdg3TIn109-us0Yf8FAHbYFGQKmygEe-TewKVjMfC_e2zS7gUiN3za-e05gCT2Ba87J6V9e0ITHxFJ8pC6whDikvlCITT407rPLbaR3gXl5_KvKqPWuR8HQOR0Gq-NAslV6Je54YV13EQGWm5X9qIR0escNOMW5t0fMwNJwUbQGH8WF3tpI_uFB-JlRhoRh0KMSiQ25tL1yzSZKp0BqMrB1GUQ6azV3o5VpLOHmW1c4I3CaH6p5f5XxPbKu32Afat6oelT6f829Dyf2n-EjScpSMCRMUJvwWH6WecgsuhzCpYfnA4P5pQsXCoQub1GuMiHGhkEtQvZYDjGRG6_p0lCehun9bYEtlsbVpDuuB1Pf497I9qAhBlZ9KXAKiiDM8VHw588P17U9w_cxb8daZD4VA2YZCA1IGH89K8B4yH4nPAmeMEIPbQIWsmGy8A1BeqJWdHV1IH9PpOQpfszKcGWC-irJGdG5U8jIR5XDJgwT8wPXCQJf8Qh27WzTfwasNMr1-F7TKy8RqMeAHaGqUAQqwNCU6_qqLFxOHghmOmo8ZIthnztyQlqPEn5u3Iq4JTdYyMEOImo3dH3zzcf-e7ezVSnUO4Oyr5U6HxmPD5vnqvT7VvIW-9Uib1zDB0NUB8Oj9JRR2B22gXPstQ514ZYQxEwJQ0jNmMam285keMtsynKXOoRiam1S-EZB9FmO3u9sMcAHJD5MXFR4SHOBlXmLLhBUaVZ5pjFHi3TQU2yyW4a-wAw-ix8D78vqhLNx6TkGIkWc_dANY3lsHfcC6FNvoewzPal1ut_PictFl5SM-kJ9RyW_O9TBFvk9D6X7YZNr_LHN6RsJm132lQHTwUEtKUufbm5uHui46P5n897oKcvX7S-EWIabjE4jR3x-Nt5Wqfun1XNLjoYVEfhyf4j8QG5luFlEh2SB_nB8NOZV-txEaLJtEAXJgN0dKGkUA14NP39hMQXOyOaYVRpgBf-pwIpInU8MAsFe4H-6VrHb6UTmL4mAxgbXtYAUWLI9S2jevxzmLix4lekbPDxw2Yf88hz0rDLt1YHwpw0VNE6piVu1eJ_ym2KhEhGZndtxd3_1Do2KYlQvPN842YkMzT36R6lLbd5DzP2ZtmM1Iee93gl-eavAtpPxZ1mQqv09_hqi64cGEcm13Gc4sajuGKaGJNONkSkYDfLyBnoezlLWH5Ag6HGwxAYTFGRdPM0TNHDPNnwdaS_rQEBWwUGlqonuflUNYl28zFhYX60p6AXarDDQ9lsAcRw3Ss3GdAGo_y8pItgeytBdgH3uHvpin9bH-gOGGRIumZIkI-59nHSrbTQJe2yk2xJOHlStPVkVi-BRYbYJ778XyBpL5DAgD1rkaR7XxYAJdVVLQqpfaKa_tQ0qPIpef9ceX_FltLobqtrGHh1QLrD61po-ErJZUvhyDlj_YxuihnWRsZk3Pr2i1rmar0oTHjjZZS4PgXtj0JS4BW0gjaY5Pqs1EkhDLihXDwtxc5vkUQ7YGkyo1SyF_Lx0rfnhSp6_29TJEgg=='}, {'type': 'text', 'text': '- **Internal order ID:** IN-88231\\n- **Status:** Delayed\\n- **Destination:** Oslo\\n- **Carrier:** NordShip\\n- **Latest scan:** Customs hold\\n- **Approved resolution:** Open a carrier case within 2 hours and send the customer a delay notice.', 'annotations': [], 'id': 'msg_080051fd4e537e1a016b35ccfe2cc087d19a99bfd50ca5f146', 'phase': 'final_answer'}]",
+      "correct": true,
+      "missing": [],
+      "tool_calls": [
+        {
+          "name": "lookup_order",
+          "arguments": {
+            "order_reference": "ORD-7314"
+          }
+        },
+        {
+          "name": "lookup_shipment",
+          "arguments": {
+            "internal_order_id": "IN-88231"
+          }
+        },
+        {
+          "name": "lookup_resolution_policy",
+          "arguments": {
+            "status": "Delayed"
+          }
+        }
+      ],
+      "model_calls": 6,
+      "prompt_tokens": 1133,
+      "completion_tokens": 237,
+      "total_tokens": 1370,
+      "wall_ms": 6494.469,
+      "model_latency_ms": 6477.931,
+      "framework_overhead_ms": 16.538
     }
   ],
   "summary": {
     "runs": 4,
     "correct_runs": 4,
     "correctness_pct": 100.0,
-    "mean_total_tokens": 1367.5,
-    "mean_wall_ms": 7268.485,
-    "mean_model_latency_ms": 7250.036,
-    "mean_framework_overhead_ms": 18.449
+    "mean_total_tokens": 1383.25,
+    "mean_wall_ms": 7585.154,
+    "mean_model_latency_ms": 7567.524,
+    "mean_framework_overhead_ms": 17.631
   }
 }

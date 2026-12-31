@@ -1,7 +1,7 @@
 {
   "benchmark": "ISH live harness comparison",
-  "generated_at": "2026-11-19T17:11:39.455517+00:00",
-  "model": "<BENCHMARK_MODEL>",
+  "generated_at": "2026-12-31T03:46:37.733145+00:00",
+  "model": "gpt-5.6-luna",
   "endpoint_host": "<azure-endpoint>.openai.azure.com",
   "temperature": null,
   "requested_temperature": null,
@@ -10,7 +10,7 @@
   "schedule_seed": 31415926,
   "implementation": "ish",
   "framework_versions": {
-    "ish": "0.1.0",
+    "ish": "0.2.1",
     "langgraph": "1.2.20",
     "langchain": "1.4.9",
     "deepagents": "0.7.34",
@@ -43,8 +43,8 @@
     {
       "framework": "ish_blackboard",
       "workload": "independent_signal_fanout",
-      "trace_path": "<repo-root>/benchmarks/independent_tool_fanout/results/traces/20261119T171045.428705Z-c1bd9ae3/ish_blackboard-independent_signal_fanout.json.gz",
-      "answer": "Payments service health:\n\n- **p99 latency:** 842 ms — **exceeds** the 500 ms limit.\n- **Error rate:** 1.7% — within the 2.0% limit.\n- **Queue depth:** 38 — within the 100 limit.\n\n**Overall:** The service has a p99 latency breach; the other two measurements are within limits.",
+      "trace_path": "<repo-root>/benchmarks/independent_tool_fanout/results/traces/20261231T034544.167199Z-703377fc/ish_blackboard-independent_signal_fanout.json.gz",
+      "answer": "Payments service health:\n\n- **p99 latency:** 842 ms — **exceeds** the 500 ms limit.\n- **Error rate:** 1.7% — within the 2.0% limit.\n- **Queue depth:** 38 — within the 100 limit.\n\n**Assessment:** The service is exceeding its p99 latency limit; the error rate and queue depth are within limits.",
       "correctness": {
         "passed": true,
         "score": 7,
@@ -77,8 +77,8 @@
           },
           "turn": 1,
           "expected_delay_ms": 150,
-          "start_ns": 221582492890916,
-          "end_ns": 221582648762583
+          "start_ns": 2670352942298166,
+          "end_ns": 2670353096223250
         },
         {
           "name": "check_error_rate",
@@ -87,8 +87,8 @@
           },
           "turn": 1,
           "expected_delay_ms": 150,
-          "start_ns": 221582649432916,
-          "end_ns": 221582805578416
+          "start_ns": 2670352942314541,
+          "end_ns": 2670353096308208
         },
         {
           "name": "check_queue_depth",
@@ -97,25 +97,25 @@
           },
           "turn": 1,
           "expected_delay_ms": 150,
-          "start_ns": 221582806064958,
-          "end_ns": 221582965449875
+          "start_ns": 2670352942374875,
+          "end_ns": 2670353096329208
         }
       ],
       "skill_sources": [],
-      "prompt_tokens": 1311,
-      "completion_tokens": 160,
-      "total_tokens": 1471,
-      "wall_ms": 3701.056,
-      "model_latency_ms": 2989.595,
-      "framework_overhead_ms": 711.461,
-      "tool_span_ms": 472.559,
-      "max_tool_concurrency": 1,
-      "all_tool_calls_overlap": false,
+      "prompt_tokens": 1385,
+      "completion_tokens": 163,
+      "total_tokens": 1548,
+      "wall_ms": 2558.041,
+      "model_latency_ms": 2366.005,
+      "framework_overhead_ms": 192.037,
+      "tool_span_ms": 154.031,
+      "max_tool_concurrency": 3,
+      "all_tool_calls_overlap": true,
       "controlled_delay_floor_met": true,
       "tool_call_durations_ms": [
-        155.872,
-        156.145,
-        159.385
+        153.925,
+        153.994,
+        153.954
       ],
       "repetition": 1,
       "execution_order": 2
@@ -123,8 +123,8 @@
     {
       "framework": "ish_blackboard",
       "workload": "independent_signal_fanout",
-      "trace_path": "<repo-root>/benchmarks/independent_tool_fanout/results/traces/20261119T171056.961415Z-e129f07e/ish_blackboard-independent_signal_fanout.json.gz",
-      "answer": "Payments service health:\n\n- **p99 latency:** 842 ms (limit: 500 ms) — **Exceeds limit**\n- **Error rate:** 1.7% (limit: 2.0%) — Within limit\n- **Queue depth:** 38 (limit: 100) — Within limit\n\n**Overall:** Latency is above its limit; the error rate and queue depth are within limits.",
+      "trace_path": "<repo-root>/benchmarks/independent_tool_fanout/results/traces/20261231T034557.911728Z-9159876b/ish_blackboard-independent_signal_fanout.json.gz",
+      "answer": "Payments service health:\n\n- **p99 latency:** 842 ms — **exceeds** the 500 ms limit.\n- **Error rate:** 1.7% — within the 2.0% limit.\n- **Queue depth:** 38 — within the 100 limit.\n\n**Assessment:** The service has a p99 latency issue; the other two measurements are within limits.",
       "correctness": {
         "passed": true,
         "score": 7,
@@ -135,8 +135,8 @@
       "tool_invocations": 3,
       "tool_names": [
         "check_p99_latency",
-        "check_error_rate",
-        "check_queue_depth"
+        "check_queue_depth",
+        "check_error_rate"
       ],
       "tool_arguments": [
         {
@@ -157,18 +157,8 @@
           },
           "turn": 1,
           "expected_delay_ms": 150,
-          "start_ns": 221594577086041,
-          "end_ns": 221594732061916
-        },
-        {
-          "name": "check_error_rate",
-          "arguments": {
-            "service": "payments"
-          },
-          "turn": 1,
-          "expected_delay_ms": 150,
-          "start_ns": 221594734662750,
-          "end_ns": 221594894696666
+          "start_ns": 2670366435468666,
+          "end_ns": 2670366595491333
         },
         {
           "name": "check_queue_depth",
@@ -177,25 +167,35 @@
           },
           "turn": 1,
           "expected_delay_ms": 150,
-          "start_ns": 221594894974416,
-          "end_ns": 221595047635416
+          "start_ns": 2670366435544541,
+          "end_ns": 2670366595535000
+        },
+        {
+          "name": "check_error_rate",
+          "arguments": {
+            "service": "payments"
+          },
+          "turn": 1,
+          "expected_delay_ms": 150,
+          "start_ns": 2670366435485750,
+          "end_ns": 2670366595601791
         }
       ],
       "skill_sources": [],
-      "prompt_tokens": 1311,
-      "completion_tokens": 181,
-      "total_tokens": 1492,
-      "wall_ms": 2961.123,
-      "model_latency_ms": 2483.29,
-      "framework_overhead_ms": 477.833,
-      "tool_span_ms": 470.549,
-      "max_tool_concurrency": 1,
-      "all_tool_calls_overlap": false,
+      "prompt_tokens": 1387,
+      "completion_tokens": 162,
+      "total_tokens": 1549,
+      "wall_ms": 2899.242,
+      "model_latency_ms": 2731.24,
+      "framework_overhead_ms": 168.002,
+      "tool_span_ms": 160.133,
+      "max_tool_concurrency": 3,
+      "all_tool_calls_overlap": true,
       "controlled_delay_floor_met": true,
       "tool_call_durations_ms": [
-        154.976,
-        160.034,
-        152.661
+        160.023,
+        159.99,
+        160.116
       ],
       "repetition": 2,
       "execution_order": 1
@@ -203,8 +203,8 @@
     {
       "framework": "ish_blackboard",
       "workload": "independent_signal_fanout",
-      "trace_path": "<repo-root>/benchmarks/independent_tool_fanout/results/traces/20261119T171122.014967Z-e6d5a8ad/ish_blackboard-independent_signal_fanout.json.gz",
-      "answer": "Payments service health:\n\n- **p99 latency:** 842 ms — **exceeds** the 500 ms limit.\n- **Error rate:** 1.7% — within the 2.0% limit.\n- **Queue depth:** 38 — within the 100 limit.\n\n**Overall:** Degraded due to elevated p99 latency.",
+      "trace_path": "<repo-root>/benchmarks/independent_tool_fanout/results/traces/20261231T034622.398233Z-6e029dec/ish_blackboard-independent_signal_fanout.json.gz",
+      "answer": "Payments service health:\n\n- **p99 latency:** 842 ms (limit: 500 ms) — **Exceeds limit**\n- **Error rate:** 1.7% (limit: 2.0%) — **Within limit**\n- **Queue depth:** 38 (limit: 100) — **Within limit**\n\n**Overall:** The service is exceeding its p99 latency limit; the other two measurements are within limits.",
       "correctness": {
         "passed": true,
         "score": 7,
@@ -214,9 +214,9 @@
       "model_calls": 2,
       "tool_invocations": 3,
       "tool_names": [
+        "check_queue_depth",
         "check_p99_latency",
-        "check_error_rate",
-        "check_queue_depth"
+        "check_error_rate"
       ],
       "tool_arguments": [
         {
@@ -231,14 +231,24 @@
       ],
       "tool_events": [
         {
+          "name": "check_queue_depth",
+          "arguments": {
+            "service": "payments"
+          },
+          "turn": 1,
+          "expected_delay_ms": 150,
+          "start_ns": 2670391138176958,
+          "end_ns": 2670391297152416
+        },
+        {
           "name": "check_p99_latency",
           "arguments": {
             "service": "payments"
           },
           "turn": 1,
           "expected_delay_ms": 150,
-          "start_ns": 221619573383750,
-          "end_ns": 221619733460666
+          "start_ns": 2670391138092083,
+          "end_ns": 2670391298113208
         },
         {
           "name": "check_error_rate",
@@ -247,35 +257,25 @@
           },
           "turn": 1,
           "expected_delay_ms": 150,
-          "start_ns": 221619734283916,
-          "end_ns": 221619888553458
-        },
-        {
-          "name": "check_queue_depth",
-          "arguments": {
-            "service": "payments"
-          },
-          "turn": 1,
-          "expected_delay_ms": 150,
-          "start_ns": 221619889097416,
-          "end_ns": 221620046875625
+          "start_ns": 2670391138107333,
+          "end_ns": 2670391298167291
         }
       ],
       "skill_sources": [],
-      "prompt_tokens": 1311,
-      "completion_tokens": 163,
-      "total_tokens": 1474,
-      "wall_ms": 3029.234,
-      "model_latency_ms": 2550.353,
-      "framework_overhead_ms": 478.882,
-      "tool_span_ms": 473.492,
-      "max_tool_concurrency": 1,
-      "all_tool_calls_overlap": false,
+      "prompt_tokens": 1385,
+      "completion_tokens": 170,
+      "total_tokens": 1555,
+      "wall_ms": 2668.367,
+      "model_latency_ms": 2498.531,
+      "framework_overhead_ms": 169.836,
+      "tool_span_ms": 160.075,
+      "max_tool_concurrency": 3,
+      "all_tool_calls_overlap": true,
       "controlled_delay_floor_met": true,
       "tool_call_durations_ms": [
-        160.077,
-        154.27,
-        157.778
+        158.975,
+        160.021,
+        160.06
       ],
       "repetition": 3,
       "execution_order": 5
@@ -283,8 +283,8 @@
     {
       "framework": "ish_blackboard",
       "workload": "independent_signal_fanout",
-      "trace_path": "<repo-root>/benchmarks/independent_tool_fanout/results/traces/20261119T171134.537754Z-f1b4f1b6/ish_blackboard-independent_signal_fanout.json.gz",
-      "answer": "Payments service health:\n\n- **p99 latency:** 842 ms — **exceeds** the 500 ms limit.\n- **Error rate:** 1.7% — within the 2.0% limit.\n- **Queue depth:** 38 — within the limit of 100.\n\n**Assessment:** The service has a latency violation; error rate and queue depth are healthy.",
+      "trace_path": "<repo-root>/benchmarks/independent_tool_fanout/results/traces/20261231T034632.939775Z-137d9808/ish_blackboard-independent_signal_fanout.json.gz",
+      "answer": "Payments service health:\n\n- **p99 latency:** 842 ms (limit: 500 ms) — **Exceeds limit**\n- **Error rate:** 1.7% (limit: 2.0%) — **Within limit**\n- **Queue depth:** 38 (limit: 100) — **Within limit**\n\n**Overall:** The service has a p99 latency breach; the other two measurements are within limits.",
       "correctness": {
         "passed": true,
         "score": 7,
@@ -294,9 +294,9 @@
       "model_calls": 2,
       "tool_invocations": 3,
       "tool_names": [
-        "check_p99_latency",
         "check_error_rate",
-        "check_queue_depth"
+        "check_queue_depth",
+        "check_p99_latency"
       ],
       "tool_arguments": [
         {
@@ -311,24 +311,14 @@
       ],
       "tool_events": [
         {
-          "name": "check_p99_latency",
-          "arguments": {
-            "service": "payments"
-          },
-          "turn": 1,
-          "expected_delay_ms": 150,
-          "start_ns": 221631850317333,
-          "end_ns": 221632013085291
-        },
-        {
           "name": "check_error_rate",
           "arguments": {
             "service": "payments"
           },
           "turn": 1,
           "expected_delay_ms": 150,
-          "start_ns": 221632014170833,
-          "end_ns": 221632174193666
+          "start_ns": 2670401707118208,
+          "end_ns": 2670401860216875
         },
         {
           "name": "check_queue_depth",
@@ -337,25 +327,35 @@
           },
           "turn": 1,
           "expected_delay_ms": 150,
-          "start_ns": 221632174379875,
-          "end_ns": 221632334422333
+          "start_ns": 2670401707139875,
+          "end_ns": 2670401860271916
+        },
+        {
+          "name": "check_p99_latency",
+          "arguments": {
+            "service": "payments"
+          },
+          "turn": 1,
+          "expected_delay_ms": 150,
+          "start_ns": 2670401707168916,
+          "end_ns": 2670401860322166
         }
       ],
       "skill_sources": [],
-      "prompt_tokens": 1311,
-      "completion_tokens": 172,
-      "total_tokens": 1483,
-      "wall_ms": 3281.742,
-      "model_latency_ms": 2789.989,
-      "framework_overhead_ms": 491.754,
-      "tool_span_ms": 484.105,
-      "max_tool_concurrency": 1,
-      "all_tool_calls_overlap": false,
+      "prompt_tokens": 1389,
+      "completion_tokens": 173,
+      "total_tokens": 1562,
+      "wall_ms": 2561.644,
+      "model_latency_ms": 2396.75,
+      "framework_overhead_ms": 164.894,
+      "tool_span_ms": 153.204,
+      "max_tool_concurrency": 3,
+      "all_tool_calls_overlap": true,
       "controlled_delay_floor_met": true,
       "tool_call_durations_ms": [
-        162.768,
-        160.023,
-        160.042
+        153.099,
+        153.132,
+        153.153
       ],
       "repetition": 4,
       "execution_order": 4
@@ -369,47 +369,47 @@
           "runs": 4,
           "successful_runs": 4,
           "success_rate_pct": 100.0,
-          "mean_total_tokens": 4510.2,
-          "mean_wall_ms": 2945.456,
+          "mean_total_tokens": 4506.5,
+          "mean_wall_ms": 3382.1,
           "mean_model_calls": 2,
           "success_rate_wilson_95_ci_pct": [
             51.0,
             100.0
           ],
           "total_tokens_iqr": [
-            4508.5,
-            4512.25
+            4501.5,
+            4512.0
           ],
           "total_tokens_mean_bootstrap_95_ci": [
-            4508.5,
-            4512.25
+            4502.0,
+            4511.0
           ],
           "wall_ms_iqr": [
-            2560.05,
-            3535.41
+            2799.138,
+            4442.474
           ],
           "wall_ms_mean_bootstrap_95_ci": [
-            2575.108,
-            3467.568
+            2804.129,
+            4437.484
           ],
-          "mean_model_latency_ms": 2615.773,
+          "mean_model_latency_ms": 2807.582,
           "model_latency_ms_mean_bootstrap_95_ci": [
-            2375.955,
-            2874.666
+            2597.708,
+            3122.687
           ],
-          "mean_framework_overhead_ms": 329.683,
+          "mean_framework_overhead_ms": 574.518,
           "framework_overhead_ms_mean_bootstrap_95_ci": [
-            196.673,
-            591.661
+            202.337,
+            1314.797
           ],
-          "mean_tool_span_ms": 158.662,
+          "mean_tool_span_ms": 158.716,
           "tool_span_iqr": [
-            154.967,
-            160.785
+            155.78,
+            160.644
           ],
           "tool_span_mean_bootstrap_95_ci": [
-            155.221,
-            160.771
+            156.074,
+            160.534
           ],
           "mean_max_tool_concurrency": 3,
           "overlap_rate_pct": 100.0,
@@ -421,47 +421,47 @@
           "runs": 4,
           "successful_runs": 4,
           "success_rate_pct": 100.0,
-          "mean_total_tokens": 692.5,
-          "mean_wall_ms": 3039.311,
+          "mean_total_tokens": 687.5,
+          "mean_wall_ms": 3217.66,
           "mean_model_calls": 2,
           "success_rate_wilson_95_ci_pct": [
             51.0,
             100.0
           ],
           "total_tokens_iqr": [
-            689.5,
-            694.0
+            682.5,
+            693.0
           ],
           "total_tokens_mean_bootstrap_95_ci": [
-            689.5,
-            694.0
+            683.0,
+            692.0
           ],
           "wall_ms_iqr": [
-            2764.363,
-            3251.395
+            2463.292,
+            4321.051
           ],
           "wall_ms_mean_bootstrap_95_ci": [
-            2780.753,
-            3235.004
+            2506.636,
+            4277.707
           ],
-          "mean_model_latency_ms": 2898.368,
+          "mean_model_latency_ms": 2716.766,
           "model_latency_ms_mean_bootstrap_95_ci": [
-            2717.106,
-            3079.63
+            2460.912,
+            2889.024
           ],
-          "mean_framework_overhead_ms": 140.943,
+          "mean_framework_overhead_ms": 500.894,
           "framework_overhead_ms_mean_bootstrap_95_ci": [
-            17.052,
-            383.231
+            24.332,
+            1453.347
           ],
-          "mean_tool_span_ms": 471.488,
+          "mean_tool_span_ms": 474.214,
           "tool_span_iqr": [
-            466.391,
-            477.545
+            466.811,
+            480.886
           ],
           "tool_span_mean_bootstrap_95_ci": [
-            466.516,
-            476.461
+            467.706,
+            480.721
           ],
           "mean_max_tool_concurrency": 1,
           "overlap_rate_pct": 0.0,
@@ -473,47 +473,47 @@
           "runs": 4,
           "successful_runs": 4,
           "success_rate_pct": 100.0,
-          "mean_total_tokens": 628,
-          "mean_wall_ms": 3265.34,
+          "mean_total_tokens": 620.8,
+          "mean_wall_ms": 3080.53,
           "mean_model_calls": 2,
           "success_rate_wilson_95_ci_pct": [
             51.0,
             100.0
           ],
           "total_tokens_iqr": [
-            626.5,
-            629.5
+            619.25,
+            622.0
           ],
           "total_tokens_mean_bootstrap_95_ci": [
-            626.5,
-            629.5
+            619.5,
+            622.0
           ],
           "wall_ms_iqr": [
-            2544.313,
-            4407.327
+            2423.875,
+            4251.625
           ],
           "wall_ms_mean_bootstrap_95_ci": [
-            2561.851,
-            4389.789
+            2449.534,
+            4219.007
           ],
-          "mean_model_latency_ms": 3102.133,
+          "mean_model_latency_ms": 2913.03,
           "model_latency_ms_mean_bootstrap_95_ci": [
-            2399.841,
-            4225.44
+            2283.284,
+            4050.322
           ],
-          "mean_framework_overhead_ms": 163.207,
+          "mean_framework_overhead_ms": 167.5,
           "framework_overhead_ms_mean_bootstrap_95_ci": [
-            162.225,
-            164.135
+            166.25,
+            168.75
           ],
-          "mean_tool_span_ms": 158.562,
+          "mean_tool_span_ms": 159.712,
           "tool_span_iqr": [
-            157.072,
-            159.773
+            158.067,
+            160.75
           ],
           "tool_span_mean_bootstrap_95_ci": [
-            157.138,
-            159.707
+            158.076,
+            160.741
           ],
           "mean_max_tool_concurrency": 3,
           "overlap_rate_pct": 100.0,
@@ -525,51 +525,51 @@
           "runs": 4,
           "successful_runs": 4,
           "success_rate_pct": 100.0,
-          "mean_total_tokens": 1480,
-          "mean_wall_ms": 3243.289,
+          "mean_total_tokens": 1553.5,
+          "mean_wall_ms": 2671.823,
           "mean_model_calls": 2,
           "success_rate_wilson_95_ci_pct": [
             51.0,
             100.0
           ],
           "total_tokens_iqr": [
-            1471.75,
-            1489.75
+            1548.25,
+            1560.25
           ],
           "total_tokens_mean_bootstrap_95_ci": [
-            1472.5,
-            1487.5
+            1548.5,
+            1558.75
           ],
           "wall_ms_iqr": [
-            2978.151,
-            3596.227
+            2558.942,
+            2841.523
           ],
           "wall_ms_mean_bootstrap_95_ci": [
-            2995.178,
-            3533.101
+            2559.842,
+            2814.843
           ],
-          "mean_model_latency_ms": 2703.307,
+          "mean_model_latency_ms": 2498.131,
           "model_latency_ms_mean_bootstrap_95_ci": [
-            2516.822,
-            2889.792
+            2381.378,
+            2647.617
           ],
-          "mean_framework_overhead_ms": 539.983,
+          "mean_framework_overhead_ms": 173.692,
           "framework_overhead_ms_mean_bootstrap_95_ci": [
-            478.358,
-            653.316
+            166.13,
+            186.028
           ],
-          "mean_tool_span_ms": 475.176,
+          "mean_tool_span_ms": 156.861,
           "tool_span_iqr": [
-            471.051,
-            481.452
+            153.411,
+            160.118
           ],
           "tool_span_mean_bootstrap_95_ci": [
-            471.285,
-            481.219
+            153.618,
+            160.104
           ],
-          "mean_max_tool_concurrency": 1,
-          "overlap_rate_pct": 0.0,
-          "all_three_overlap_rate_pct": 0.0,
+          "mean_max_tool_concurrency": 3,
+          "overlap_rate_pct": 100.0,
+          "all_three_overlap_rate_pct": 100.0,
           "controlled_delay_floor_met_pct": 100.0
         },
         {
@@ -577,47 +577,47 @@
           "runs": 4,
           "successful_runs": 4,
           "success_rate_pct": 100.0,
-          "mean_total_tokens": 623.2,
-          "mean_wall_ms": 2874.05,
+          "mean_total_tokens": 623.8,
+          "mean_wall_ms": 2914.23,
           "mean_model_calls": 2,
           "success_rate_wilson_95_ci_pct": [
             51.0,
             100.0
           ],
           "total_tokens_iqr": [
-            620.25,
-            625.0
+            620.0,
+            628.25
           ],
           "total_tokens_mean_bootstrap_95_ci": [
-            620.5,
-            625.0
+            620.0,
+            627.5
           ],
           "wall_ms_iqr": [
-            2435.039,
-            3448.207
+            2445.807,
+            3334.797
           ],
           "wall_ms_mean_bootstrap_95_ci": [
-            2477.678,
-            3360.234
+            2489.248,
+            3291.356
           ],
-          "mean_model_latency_ms": 2695.2,
+          "mean_model_latency_ms": 2737.854,
           "model_latency_ms_mean_bootstrap_95_ci": [
-            2297.448,
-            3180.988
+            2311.182,
+            3119.077
           ],
-          "mean_framework_overhead_ms": 178.849,
+          "mean_framework_overhead_ms": 176.376,
           "framework_overhead_ms_mean_bootstrap_95_ci": [
-            176.787,
-            182.292
+            172.278,
+            178.784
           ],
-          "mean_tool_span_ms": 159.036,
+          "mean_tool_span_ms": 157.501,
           "tool_span_iqr": [
-            157.047,
-            160.369
+            152.981,
+            160.32
           ],
           "tool_span_mean_bootstrap_95_ci": [
-            157.15,
-            160.266
+            153.459,
+            160.267
           ],
           "mean_max_tool_concurrency": 3,
           "overlap_rate_pct": 100.0,
@@ -625,15 +625,15 @@
           "controlled_delay_floor_met_pct": 100.0
         }
       ],
-      "winner": "langchain_react",
+      "winner": null,
       "winner_scope": "all_included_frameworks",
       "winner_rule": "Correctness is the eligibility gate (all repetitions must pass); among eligible harnesses, a winner must have a strictly lower bootstrap 95% mean interval for provider-reported tokens. Latency is reported separately and does not rescue a token tie. Fan-out span, controlled-delay validation, overlap rate, and peak concurrency are reported as separate execution metrics. A winner must pass all runs and have a non-overlapping bootstrap 95% mean-interval on the primary metric; overlapping intervals mean no clear winner."
     }
   },
   "artifact_provenance": {
     "implementation": "ish",
-    "ish_package_version": "0.1.0",
-    "benchmark_source_sha256": "d6496a82f9c12ec000faa44e17614f5f5c5683a692990971aeda577ecb1b1992",
+    "ish_package_version": "0.2.1",
+    "benchmark_source_sha256": "29a105479d635beb6f6c1d37e49cc6f86679edb2a6bed5706d0c8ad41c27a4c1",
     "aggregation": "Means include every observation; correctness controls winner eligibility only."
   }
 }

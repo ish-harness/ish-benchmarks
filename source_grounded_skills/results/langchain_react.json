@@ -1,7 +1,7 @@
 {
   "benchmark": "ISH live harness comparison",
-  "generated_at": "2026-11-19T17:16:42.767459+00:00",
-  "model": "<BENCHMARK_MODEL>",
+  "generated_at": "2026-12-31T03:49:25.623045+00:00",
+  "model": "gpt-5.6-luna",
   "endpoint_host": "<azure-endpoint>.openai.azure.com",
   "temperature": null,
   "requested_temperature": null,
@@ -10,7 +10,7 @@
   "schedule_seed": 31415926,
   "implementation": "ish",
   "framework_versions": {
-    "ish": "0.1.0",
+    "ish": "0.2.1",
     "langgraph": "1.2.20",
     "langchain": "1.4.9",
     "deepagents": "0.7.34",
@@ -128,285 +128,7 @@
     {
       "framework": "langchain_react",
       "workload": "progressive_skills",
-      "trace_path": "<repo-root>/benchmarks/source_grounded_skills/results/traces/20261119T171444.340548Z-81e3d4e2/langchain_react-progressive_skills.json.gz",
-      "answer": "{\"facts\":{\"kafka_lag_alert_threshold\":{\"value\":\"5,000 messages\",\"source\":\"kafka-consumer-lag\",\"evidence\":\"Total consumer lag across any partition must trigger high-priority alerts when exceeding 5,000 messages.\"},\"kafka_rebalance_assignor\":{\"value\":\"CooperativeStickyAssignor\",\"source\":\"kafka-consumer-lag\",\"evidence\":\"Consumer rebalance protocol should use CooperativeStickyAssignor to prevent stop-the-world pauses.\"},\"pgbouncer_pool_mode\":{\"value\":\"transaction\",\"source\":\"postgresql-connection-pooling\",\"evidence\":\"Always use `pool_mode = transaction` for stateless microservices.\"},\"oltp_query_timeout\":{\"value\":\"5 seconds maximum\",\"source\":\"postgresql-connection-pooling\",\"evidence\":\"Client query timeouts must be strictly enforced (max 5s in OLTP).\"},\"jwt_signing_algorithm\":{\"value\":\"RS256\",\"source\":\"jwt-token-hardening\",\"evidence\":\"Explicitly verify the `alg` header matches expected algorithm (e.g. `RS256`); reject `none` and symmetric fallback.\"},\"jwt_reject_none_algorithm\":{\"value\":true,\"source\":\"jwt-token-hardening\",\"evidence\":\"Explicitly verify the `alg` header matches expected algorithm (e.g. `RS256`); reject `none` and symmetric fallback.\"},\"jwt_access_token_lifetime\":{\"value\":\"15 minutes maximum\",\"source\":\"jwt-token-hardening\",\"evidence\":\"JWT expiration (`exp`) must not exceed 15 minutes for access tokens; use rotating refresh tokens in HttpOnly cookies.\"},\"validate_audience_claim\":{\"value\":true,\"source\":\"jwt-token-hardening\",\"evidence\":\"Validate audience (`aud`) and issuer (`iss`) claims on every verification step.\"},\"validate_issuer_claim\":{\"value\":true,\"source\":\"jwt-token-hardening\",\"evidence\":\"Validate audience (`aud`) and issuer (`iss`) claims on every verification step.\"}}}",
-      "correctness": {
-        "passed": true,
-        "score": 38,
-        "required_checks": 38,
-        "missing": []
-      },
-      "model_calls": 3,
-      "tool_invocations": 7,
-      "tool_names": [
-        "list_skills",
-        "read_skill",
-        "read_skill",
-        "read_skill",
-        "read_skill",
-        "read_skill",
-        "read_skill"
-      ],
-      "tool_arguments": [],
-      "tool_events": [],
-      "skill_sources": [
-        "fastapi-async-worker",
-        "jwt-id-token-validation",
-        "jwt-token-hardening",
-        "kafka-consumer-lag",
-        "kafka-consumer-rebalance",
-        "postgresql-connection-pooling"
-      ],
-      "skill_evidence": {
-        "facts": {
-          "5000": {
-            "source": "kafka-consumer-lag",
-            "source_sha256": "4d032470015691679524250b164ee276501818a9608cfdcf5eb394335d55b284",
-            "source_contains_fact": true,
-            "source_was_read": true,
-            "expected_value": 5000,
-            "observed_value": "5,000 messages",
-            "claimed_source": "kafka-consumer-lag",
-            "value_correct": true,
-            "source_correct": true,
-            "evidence_verifies": true,
-            "evidence_sha256": "f5da187190509fe77a45c0247e8e6133c4d795c2541eb233155914b564471689"
-          },
-          "cooperativestickyassignor": {
-            "source": "kafka-consumer-lag",
-            "source_sha256": "4d032470015691679524250b164ee276501818a9608cfdcf5eb394335d55b284",
-            "source_contains_fact": true,
-            "source_was_read": true,
-            "expected_value": "CooperativeStickyAssignor",
-            "observed_value": "CooperativeStickyAssignor",
-            "claimed_source": "kafka-consumer-lag",
-            "value_correct": true,
-            "source_correct": true,
-            "evidence_verifies": true,
-            "evidence_sha256": "daef3335764b24f745a77dfb9e32b363adba0fc1c1ed4d8af030ed08a01b42fa"
-          },
-          "transaction": {
-            "source": "postgresql-connection-pooling",
-            "source_sha256": "c5feab60750d007ab91818ff8be1ac8240ce52b15133a1e4e4ade4e54e08d9eb",
-            "source_contains_fact": true,
-            "source_was_read": true,
-            "expected_value": "transaction",
-            "observed_value": "transaction",
-            "claimed_source": "postgresql-connection-pooling",
-            "value_correct": true,
-            "source_correct": true,
-            "evidence_verifies": true,
-            "evidence_sha256": "903a75bc610e91160512b1c70c2ede2d5cb43418dfbf1dacf4285311a7e6fde1"
-          },
-          "5 seconds": {
-            "source": "postgresql-connection-pooling",
-            "source_sha256": "c5feab60750d007ab91818ff8be1ac8240ce52b15133a1e4e4ade4e54e08d9eb",
-            "source_contains_fact": true,
-            "source_was_read": true,
-            "expected_value": "5 seconds",
-            "observed_value": "5 seconds maximum",
-            "claimed_source": "postgresql-connection-pooling",
-            "value_correct": true,
-            "source_correct": true,
-            "evidence_verifies": true,
-            "evidence_sha256": "1351834347abc6af62f302d92730d7e4a081a8bdb6d8d82c80b9db090532451f"
-          },
-          "rs256": {
-            "source": "jwt-token-hardening",
-            "source_sha256": "b64176048698599d118836da65e95ef0532cb8e6424b44835ed61e8b80d4ba8e",
-            "source_contains_fact": true,
-            "source_was_read": true,
-            "expected_value": "RS256",
-            "observed_value": "RS256",
-            "claimed_source": "jwt-token-hardening",
-            "value_correct": true,
-            "source_correct": true,
-            "evidence_verifies": true,
-            "evidence_sha256": "6e63d7632e8002e5ec1926a475e6e2218ecf5122a0a9b3ebebac2a930e6f9bf9"
-          },
-          "none": {
-            "source": "jwt-token-hardening",
-            "source_sha256": "b64176048698599d118836da65e95ef0532cb8e6424b44835ed61e8b80d4ba8e",
-            "source_contains_fact": true,
-            "source_was_read": true,
-            "expected_value": true,
-            "observed_value": true,
-            "claimed_source": "jwt-token-hardening",
-            "value_correct": true,
-            "source_correct": true,
-            "evidence_verifies": true,
-            "evidence_sha256": "6e63d7632e8002e5ec1926a475e6e2218ecf5122a0a9b3ebebac2a930e6f9bf9"
-          },
-          "15 minutes": {
-            "source": "jwt-token-hardening",
-            "source_sha256": "b64176048698599d118836da65e95ef0532cb8e6424b44835ed61e8b80d4ba8e",
-            "source_contains_fact": true,
-            "source_was_read": true,
-            "expected_value": "15 minutes",
-            "observed_value": "15 minutes maximum",
-            "claimed_source": "jwt-token-hardening",
-            "value_correct": true,
-            "source_correct": true,
-            "evidence_verifies": true,
-            "evidence_sha256": "9b7c93de892cc977f096cc0e99a234f8e084c3658a40adffb2a6c66f9a8d25a2"
-          },
-          "aud": {
-            "source": "jwt-token-hardening",
-            "source_sha256": "b64176048698599d118836da65e95ef0532cb8e6424b44835ed61e8b80d4ba8e",
-            "source_contains_fact": true,
-            "source_was_read": true,
-            "expected_value": true,
-            "observed_value": true,
-            "claimed_source": "jwt-token-hardening",
-            "value_correct": true,
-            "source_correct": true,
-            "evidence_verifies": true,
-            "evidence_sha256": "d0d31b61998ff9597227fe57a967db9fbc20b4aa5d437fed2afcfe10f7f07b01"
-          },
-          "iss": {
-            "source": "jwt-token-hardening",
-            "source_sha256": "b64176048698599d118836da65e95ef0532cb8e6424b44835ed61e8b80d4ba8e",
-            "source_contains_fact": true,
-            "source_was_read": true,
-            "expected_value": true,
-            "observed_value": true,
-            "claimed_source": "jwt-token-hardening",
-            "value_correct": true,
-            "source_correct": true,
-            "evidence_verifies": true,
-            "evidence_sha256": "d0d31b61998ff9597227fe57a967db9fbc20b4aa5d437fed2afcfe10f7f07b01"
-          }
-        },
-        "answer_fact_checks": {
-          "kafka_lag_alert_threshold": {
-            "expected_value": 5000,
-            "observed_value": "5,000 messages",
-            "source": "kafka-consumer-lag",
-            "claimed_source": "kafka-consumer-lag",
-            "value_correct": true,
-            "source_correct": true,
-            "evidence_verifies": true,
-            "evidence_sha256": "f5da187190509fe77a45c0247e8e6133c4d795c2541eb233155914b564471689",
-            "source_was_read": true
-          },
-          "kafka_rebalance_assignor": {
-            "expected_value": "CooperativeStickyAssignor",
-            "observed_value": "CooperativeStickyAssignor",
-            "source": "kafka-consumer-lag",
-            "claimed_source": "kafka-consumer-lag",
-            "value_correct": true,
-            "source_correct": true,
-            "evidence_verifies": true,
-            "evidence_sha256": "daef3335764b24f745a77dfb9e32b363adba0fc1c1ed4d8af030ed08a01b42fa",
-            "source_was_read": true
-          },
-          "pgbouncer_pool_mode": {
-            "expected_value": "transaction",
-            "observed_value": "transaction",
-            "source": "postgresql-connection-pooling",
-            "claimed_source": "postgresql-connection-pooling",
-            "value_correct": true,
-            "source_correct": true,
-            "evidence_verifies": true,
-            "evidence_sha256": "903a75bc610e91160512b1c70c2ede2d5cb43418dfbf1dacf4285311a7e6fde1",
-            "source_was_read": true
-          },
-          "oltp_query_timeout": {
-            "expected_value": "5 seconds",
-            "observed_value": "5 seconds maximum",
-            "source": "postgresql-connection-pooling",
-            "claimed_source": "postgresql-connection-pooling",
-            "value_correct": true,
-            "source_correct": true,
-            "evidence_verifies": true,
-            "evidence_sha256": "1351834347abc6af62f302d92730d7e4a081a8bdb6d8d82c80b9db090532451f",
-            "source_was_read": true
-          },
-          "jwt_signing_algorithm": {
-            "expected_value": "RS256",
-            "observed_value": "RS256",
-            "source": "jwt-token-hardening",
-            "claimed_source": "jwt-token-hardening",
-            "value_correct": true,
-            "source_correct": true,
-            "evidence_verifies": true,
-            "evidence_sha256": "6e63d7632e8002e5ec1926a475e6e2218ecf5122a0a9b3ebebac2a930e6f9bf9",
-            "source_was_read": true
-          },
-          "jwt_reject_none_algorithm": {
-            "expected_value": true,
-            "observed_value": true,
-            "source": "jwt-token-hardening",
-            "claimed_source": "jwt-token-hardening",
-            "value_correct": true,
-            "source_correct": true,
-            "evidence_verifies": true,
-            "evidence_sha256": "6e63d7632e8002e5ec1926a475e6e2218ecf5122a0a9b3ebebac2a930e6f9bf9",
-            "source_was_read": true
-          },
-          "jwt_access_token_lifetime": {
-            "expected_value": "15 minutes",
-            "observed_value": "15 minutes maximum",
-            "source": "jwt-token-hardening",
-            "claimed_source": "jwt-token-hardening",
-            "value_correct": true,
-            "source_correct": true,
-            "evidence_verifies": true,
-            "evidence_sha256": "9b7c93de892cc977f096cc0e99a234f8e084c3658a40adffb2a6c66f9a8d25a2",
-            "source_was_read": true
-          },
-          "validate_audience_claim": {
-            "expected_value": true,
-            "observed_value": true,
-            "source": "jwt-token-hardening",
-            "claimed_source": "jwt-token-hardening",
-            "value_correct": true,
-            "source_correct": true,
-            "evidence_verifies": true,
-            "evidence_sha256": "d0d31b61998ff9597227fe57a967db9fbc20b4aa5d437fed2afcfe10f7f07b01",
-            "source_was_read": true
-          },
-          "validate_issuer_claim": {
-            "expected_value": true,
-            "observed_value": true,
-            "source": "jwt-token-hardening",
-            "claimed_source": "jwt-token-hardening",
-            "value_correct": true,
-            "source_correct": true,
-            "evidence_verifies": true,
-            "evidence_sha256": "d0d31b61998ff9597227fe57a967db9fbc20b4aa5d437fed2afcfe10f7f07b01",
-            "source_was_read": true
-          }
-        },
-        "read_relevant_sources": [
-          "jwt-token-hardening",
-          "kafka-consumer-lag",
-          "postgresql-connection-pooling"
-        ],
-        "read_additional_sources": [
-          "fastapi-async-worker",
-          "jwt-id-token-validation",
-          "kafka-consumer-rebalance"
-        ],
-        "additional_source_sha256": {
-          "fastapi-async-worker": "d4bb929379b427f0b8c467dc5c425b78711205929758e1706245109f61833e44",
-          "jwt-id-token-validation": "aa5362e0ac448da8faa8bd24a3dbac0de6f6ef1719c5a5efad73f5bbdefb9c9b",
-          "kafka-consumer-rebalance": "cfdb21c2aa90d6488b1f39f8fe43f7b147e71eee586c7762c596e0557852eec2"
-        }
-      },
-      "prompt_tokens": 4821,
-      "completion_tokens": 1150,
-      "total_tokens": 5971,
-      "wall_ms": 9809.279,
-      "model_latency_ms": 9271.297,
-      "framework_overhead_ms": 537.982,
-      "repetition": 1,
-      "execution_order": 3
-    },
-    {
-      "framework": "langchain_react",
-      "workload": "progressive_skills",
-      "trace_path": "<repo-root>/benchmarks/source_grounded_skills/results/traces/20261119T171515.519499Z-0bc987c9/langchain_react-progressive_skills.json.gz",
+      "trace_path": "<repo-root>/benchmarks/source_grounded_skills/results/traces/20261231T034733.941717Z-d87c3f9e/langchain_react-progressive_skills.json.gz",
       "answer": "{\n  \"facts\": {\n    \"kafka_lag_alert_threshold\": {\n      \"value\": 5000,\n      \"source\": \"kafka-consumer-lag\",\n      \"evidence\": \"Total consumer lag across any partition must trigger high-priority alerts when exceeding 5,000 messages.\"\n    },\n    \"kafka_rebalance_assignor\": {\n      \"value\": \"CooperativeStickyAssignor\",\n      \"source\": \"kafka-consumer-lag\",\n      \"evidence\": \"Consumer rebalance protocol should use CooperativeStickyAssignor to prevent stop-the-world pauses.\"\n    },\n    \"pgbouncer_pool_mode\": {\n      \"value\": \"transaction\",\n      \"source\": \"postgresql-connection-pooling\",\n      \"evidence\": \"Always use `pool_mode = transaction` for stateless microservices.\"\n    },\n    \"oltp_query_timeout\": {\n      \"value\": \"5s maximum\",\n      \"source\": \"postgresql-connection-pooling\",\n      \"evidence\": \"Client query timeouts must be strictly enforced (max 5s in OLTP).\"\n    },\n    \"jwt_signing_algorithm\": {\n      \"value\": \"RS256\",\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Explicitly verify the `alg` header matches expected algorithm (e.g. `RS256`); reject `none` and symmetric fallback.\"\n    },\n    \"jwt_reject_none_algorithm\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Explicitly verify the `alg` header matches expected algorithm (e.g. `RS256`); reject `none` and symmetric fallback.\"\n    },\n    \"jwt_access_token_lifetime\": {\n      \"value\": \"15 minutes maximum\",\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"JWT expiration (`exp`) must not exceed 15 minutes for access tokens; use rotating refresh tokens in HttpOnly cookies.\"\n    },\n    \"validate_audience_claim\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Validate audience (`aud`) and issuer (`iss`) claims on every verification step.\"\n    },\n    \"validate_issuer_claim\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Validate audience (`aud`) and issuer (`iss`) claims on every verification step.\"\n    }\n  }\n}",
       "correctness": {
         "passed": true,
@@ -672,20 +394,298 @@
           "kafka-consumer-rebalance": "cfdb21c2aa90d6488b1f39f8fe43f7b147e71eee586c7762c596e0557852eec2"
         }
       },
-      "prompt_tokens": 4779,
-      "completion_tokens": 923,
-      "total_tokens": 5702,
-      "wall_ms": 7328.423,
-      "model_latency_ms": 7302.071,
-      "framework_overhead_ms": 26.351,
+      "prompt_tokens": 4783,
+      "completion_tokens": 974,
+      "total_tokens": 5757,
+      "wall_ms": 9001.529,
+      "model_latency_ms": 7744.346,
+      "framework_overhead_ms": 1257.183,
+      "repetition": 1,
+      "execution_order": 3
+    },
+    {
+      "framework": "langchain_react",
+      "workload": "progressive_skills",
+      "trace_path": "<repo-root>/benchmarks/source_grounded_skills/results/traces/20261231T034801.848490Z-45f5c093/langchain_react-progressive_skills.json.gz",
+      "answer": "{\n  \"facts\": {\n    \"kafka_lag_alert_threshold\": {\n      \"value\": \"5,000 messages\",\n      \"source\": \"kafka-consumer-lag\",\n      \"evidence\": \"Total consumer lag across any partition must trigger high-priority alerts when exceeding 5,000 messages.\"\n    },\n    \"kafka_rebalance_assignor\": {\n      \"value\": \"CooperativeStickyAssignor\",\n      \"source\": \"kafka-consumer-lag\",\n      \"evidence\": \"Consumer rebalance protocol should use CooperativeStickyAssignor to prevent stop-the-world pauses.\"\n    },\n    \"pgbouncer_pool_mode\": {\n      \"value\": \"transaction\",\n      \"source\": \"postgresql-connection-pooling\",\n      \"evidence\": \"Always use `pool_mode = transaction` for stateless microservices.\"\n    },\n    \"oltp_query_timeout\": {\n      \"value\": \"5 seconds maximum\",\n      \"source\": \"postgresql-connection-pooling\",\n      \"evidence\": \"Client query timeouts must be strictly enforced (max 5s in OLTP).\"\n    },\n    \"jwt_signing_algorithm\": {\n      \"value\": \"RS256\",\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Explicitly verify the `alg` header matches expected algorithm (e.g. `RS256`); reject `none` and symmetric fallback.\"\n    },\n    \"jwt_reject_none_algorithm\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Explicitly verify the `alg` header matches expected algorithm (e.g. `RS256`); reject `none` and symmetric fallback.\"\n    },\n    \"jwt_access_token_lifetime\": {\n      \"value\": \"15 minutes maximum\",\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"JWT expiration (`exp`) must not exceed 15 minutes for access tokens; use rotating refresh tokens in HttpOnly cookies.\"\n    },\n    \"validate_audience_claim\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Validate audience (`aud`) and issuer (`iss`) claims on every verification step.\"\n    },\n    \"validate_issuer_claim\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Validate audience (`aud`) and issuer (`iss`) claims on every verification step.\"\n    }\n  }\n}",
+      "correctness": {
+        "passed": true,
+        "score": 38,
+        "required_checks": 38,
+        "missing": []
+      },
+      "model_calls": 3,
+      "tool_invocations": 7,
+      "tool_names": [
+        "list_skills",
+        "read_skill",
+        "read_skill",
+        "read_skill",
+        "read_skill",
+        "read_skill",
+        "read_skill"
+      ],
+      "tool_arguments": [],
+      "tool_events": [],
+      "skill_sources": [
+        "fastapi-async-worker",
+        "jwt-id-token-validation",
+        "jwt-token-hardening",
+        "kafka-consumer-lag",
+        "kafka-consumer-rebalance",
+        "postgresql-connection-pooling"
+      ],
+      "skill_evidence": {
+        "facts": {
+          "5000": {
+            "source": "kafka-consumer-lag",
+            "source_sha256": "4d032470015691679524250b164ee276501818a9608cfdcf5eb394335d55b284",
+            "source_contains_fact": true,
+            "source_was_read": true,
+            "expected_value": 5000,
+            "observed_value": "5,000 messages",
+            "claimed_source": "kafka-consumer-lag",
+            "value_correct": true,
+            "source_correct": true,
+            "evidence_verifies": true,
+            "evidence_sha256": "f5da187190509fe77a45c0247e8e6133c4d795c2541eb233155914b564471689"
+          },
+          "cooperativestickyassignor": {
+            "source": "kafka-consumer-lag",
+            "source_sha256": "4d032470015691679524250b164ee276501818a9608cfdcf5eb394335d55b284",
+            "source_contains_fact": true,
+            "source_was_read": true,
+            "expected_value": "CooperativeStickyAssignor",
+            "observed_value": "CooperativeStickyAssignor",
+            "claimed_source": "kafka-consumer-lag",
+            "value_correct": true,
+            "source_correct": true,
+            "evidence_verifies": true,
+            "evidence_sha256": "daef3335764b24f745a77dfb9e32b363adba0fc1c1ed4d8af030ed08a01b42fa"
+          },
+          "transaction": {
+            "source": "postgresql-connection-pooling",
+            "source_sha256": "c5feab60750d007ab91818ff8be1ac8240ce52b15133a1e4e4ade4e54e08d9eb",
+            "source_contains_fact": true,
+            "source_was_read": true,
+            "expected_value": "transaction",
+            "observed_value": "transaction",
+            "claimed_source": "postgresql-connection-pooling",
+            "value_correct": true,
+            "source_correct": true,
+            "evidence_verifies": true,
+            "evidence_sha256": "903a75bc610e91160512b1c70c2ede2d5cb43418dfbf1dacf4285311a7e6fde1"
+          },
+          "5 seconds": {
+            "source": "postgresql-connection-pooling",
+            "source_sha256": "c5feab60750d007ab91818ff8be1ac8240ce52b15133a1e4e4ade4e54e08d9eb",
+            "source_contains_fact": true,
+            "source_was_read": true,
+            "expected_value": "5 seconds",
+            "observed_value": "5 seconds maximum",
+            "claimed_source": "postgresql-connection-pooling",
+            "value_correct": true,
+            "source_correct": true,
+            "evidence_verifies": true,
+            "evidence_sha256": "1351834347abc6af62f302d92730d7e4a081a8bdb6d8d82c80b9db090532451f"
+          },
+          "rs256": {
+            "source": "jwt-token-hardening",
+            "source_sha256": "b64176048698599d118836da65e95ef0532cb8e6424b44835ed61e8b80d4ba8e",
+            "source_contains_fact": true,
+            "source_was_read": true,
+            "expected_value": "RS256",
+            "observed_value": "RS256",
+            "claimed_source": "jwt-token-hardening",
+            "value_correct": true,
+            "source_correct": true,
+            "evidence_verifies": true,
+            "evidence_sha256": "6e63d7632e8002e5ec1926a475e6e2218ecf5122a0a9b3ebebac2a930e6f9bf9"
+          },
+          "none": {
+            "source": "jwt-token-hardening",
+            "source_sha256": "b64176048698599d118836da65e95ef0532cb8e6424b44835ed61e8b80d4ba8e",
+            "source_contains_fact": true,
+            "source_was_read": true,
+            "expected_value": true,
+            "observed_value": true,
+            "claimed_source": "jwt-token-hardening",
+            "value_correct": true,
+            "source_correct": true,
+            "evidence_verifies": true,
+            "evidence_sha256": "6e63d7632e8002e5ec1926a475e6e2218ecf5122a0a9b3ebebac2a930e6f9bf9"
+          },
+          "15 minutes": {
+            "source": "jwt-token-hardening",
+            "source_sha256": "b64176048698599d118836da65e95ef0532cb8e6424b44835ed61e8b80d4ba8e",
+            "source_contains_fact": true,
+            "source_was_read": true,
+            "expected_value": "15 minutes",
+            "observed_value": "15 minutes maximum",
+            "claimed_source": "jwt-token-hardening",
+            "value_correct": true,
+            "source_correct": true,
+            "evidence_verifies": true,
+            "evidence_sha256": "9b7c93de892cc977f096cc0e99a234f8e084c3658a40adffb2a6c66f9a8d25a2"
+          },
+          "aud": {
+            "source": "jwt-token-hardening",
+            "source_sha256": "b64176048698599d118836da65e95ef0532cb8e6424b44835ed61e8b80d4ba8e",
+            "source_contains_fact": true,
+            "source_was_read": true,
+            "expected_value": true,
+            "observed_value": true,
+            "claimed_source": "jwt-token-hardening",
+            "value_correct": true,
+            "source_correct": true,
+            "evidence_verifies": true,
+            "evidence_sha256": "d0d31b61998ff9597227fe57a967db9fbc20b4aa5d437fed2afcfe10f7f07b01"
+          },
+          "iss": {
+            "source": "jwt-token-hardening",
+            "source_sha256": "b64176048698599d118836da65e95ef0532cb8e6424b44835ed61e8b80d4ba8e",
+            "source_contains_fact": true,
+            "source_was_read": true,
+            "expected_value": true,
+            "observed_value": true,
+            "claimed_source": "jwt-token-hardening",
+            "value_correct": true,
+            "source_correct": true,
+            "evidence_verifies": true,
+            "evidence_sha256": "d0d31b61998ff9597227fe57a967db9fbc20b4aa5d437fed2afcfe10f7f07b01"
+          }
+        },
+        "answer_fact_checks": {
+          "kafka_lag_alert_threshold": {
+            "expected_value": 5000,
+            "observed_value": "5,000 messages",
+            "source": "kafka-consumer-lag",
+            "claimed_source": "kafka-consumer-lag",
+            "value_correct": true,
+            "source_correct": true,
+            "evidence_verifies": true,
+            "evidence_sha256": "f5da187190509fe77a45c0247e8e6133c4d795c2541eb233155914b564471689",
+            "source_was_read": true
+          },
+          "kafka_rebalance_assignor": {
+            "expected_value": "CooperativeStickyAssignor",
+            "observed_value": "CooperativeStickyAssignor",
+            "source": "kafka-consumer-lag",
+            "claimed_source": "kafka-consumer-lag",
+            "value_correct": true,
+            "source_correct": true,
+            "evidence_verifies": true,
+            "evidence_sha256": "daef3335764b24f745a77dfb9e32b363adba0fc1c1ed4d8af030ed08a01b42fa",
+            "source_was_read": true
+          },
+          "pgbouncer_pool_mode": {
+            "expected_value": "transaction",
+            "observed_value": "transaction",
+            "source": "postgresql-connection-pooling",
+            "claimed_source": "postgresql-connection-pooling",
+            "value_correct": true,
+            "source_correct": true,
+            "evidence_verifies": true,
+            "evidence_sha256": "903a75bc610e91160512b1c70c2ede2d5cb43418dfbf1dacf4285311a7e6fde1",
+            "source_was_read": true
+          },
+          "oltp_query_timeout": {
+            "expected_value": "5 seconds",
+            "observed_value": "5 seconds maximum",
+            "source": "postgresql-connection-pooling",
+            "claimed_source": "postgresql-connection-pooling",
+            "value_correct": true,
+            "source_correct": true,
+            "evidence_verifies": true,
+            "evidence_sha256": "1351834347abc6af62f302d92730d7e4a081a8bdb6d8d82c80b9db090532451f",
+            "source_was_read": true
+          },
+          "jwt_signing_algorithm": {
+            "expected_value": "RS256",
+            "observed_value": "RS256",
+            "source": "jwt-token-hardening",
+            "claimed_source": "jwt-token-hardening",
+            "value_correct": true,
+            "source_correct": true,
+            "evidence_verifies": true,
+            "evidence_sha256": "6e63d7632e8002e5ec1926a475e6e2218ecf5122a0a9b3ebebac2a930e6f9bf9",
+            "source_was_read": true
+          },
+          "jwt_reject_none_algorithm": {
+            "expected_value": true,
+            "observed_value": true,
+            "source": "jwt-token-hardening",
+            "claimed_source": "jwt-token-hardening",
+            "value_correct": true,
+            "source_correct": true,
+            "evidence_verifies": true,
+            "evidence_sha256": "6e63d7632e8002e5ec1926a475e6e2218ecf5122a0a9b3ebebac2a930e6f9bf9",
+            "source_was_read": true
+          },
+          "jwt_access_token_lifetime": {
+            "expected_value": "15 minutes",
+            "observed_value": "15 minutes maximum",
+            "source": "jwt-token-hardening",
+            "claimed_source": "jwt-token-hardening",
+            "value_correct": true,
+            "source_correct": true,
+            "evidence_verifies": true,
+            "evidence_sha256": "9b7c93de892cc977f096cc0e99a234f8e084c3658a40adffb2a6c66f9a8d25a2",
+            "source_was_read": true
+          },
+          "validate_audience_claim": {
+            "expected_value": true,
+            "observed_value": true,
+            "source": "jwt-token-hardening",
+            "claimed_source": "jwt-token-hardening",
+            "value_correct": true,
+            "source_correct": true,
+            "evidence_verifies": true,
+            "evidence_sha256": "d0d31b61998ff9597227fe57a967db9fbc20b4aa5d437fed2afcfe10f7f07b01",
+            "source_was_read": true
+          },
+          "validate_issuer_claim": {
+            "expected_value": true,
+            "observed_value": true,
+            "source": "jwt-token-hardening",
+            "claimed_source": "jwt-token-hardening",
+            "value_correct": true,
+            "source_correct": true,
+            "evidence_verifies": true,
+            "evidence_sha256": "d0d31b61998ff9597227fe57a967db9fbc20b4aa5d437fed2afcfe10f7f07b01",
+            "source_was_read": true
+          }
+        },
+        "read_relevant_sources": [
+          "jwt-token-hardening",
+          "kafka-consumer-lag",
+          "postgresql-connection-pooling"
+        ],
+        "read_additional_sources": [
+          "fastapi-async-worker",
+          "jwt-id-token-validation",
+          "kafka-consumer-rebalance"
+        ],
+        "additional_source_sha256": {
+          "fastapi-async-worker": "d4bb929379b427f0b8c467dc5c425b78711205929758e1706245109f61833e44",
+          "jwt-id-token-validation": "aa5362e0ac448da8faa8bd24a3dbac0de6f6ef1719c5a5efad73f5bbdefb9c9b",
+          "kafka-consumer-rebalance": "cfdb21c2aa90d6488b1f39f8fe43f7b147e71eee586c7762c596e0557852eec2"
+        }
+      },
+      "prompt_tokens": 4791,
+      "completion_tokens": 945,
+      "total_tokens": 5736,
+      "wall_ms": 7191.272,
+      "model_latency_ms": 7164.009,
+      "framework_overhead_ms": 27.262,
       "repetition": 2,
       "execution_order": 2
     },
     {
       "framework": "langchain_react",
       "workload": "progressive_skills",
-      "trace_path": "<repo-root>/benchmarks/source_grounded_skills/results/traces/20261119T171545.455383Z-d75e4975/langchain_react-progressive_skills.json.gz",
-      "answer": "{\n  \"facts\": {\n    \"kafka_lag_alert_threshold\": {\n      \"value\": \"5,000 messages\",\n      \"source\": \"kafka-consumer-lag\",\n      \"evidence\": \"Total consumer lag across any partition must trigger high-priority alerts when exceeding 5,000 messages.\"\n    },\n    \"kafka_rebalance_assignor\": {\n      \"value\": \"CooperativeStickyAssignor\",\n      \"source\": \"kafka-consumer-lag\",\n      \"evidence\": \"Consumer rebalance protocol should use CooperativeStickyAssignor to prevent stop-the-world pauses.\"\n    },\n    \"pgbouncer_pool_mode\": {\n      \"value\": \"transaction\",\n      \"source\": \"postgresql-connection-pooling\",\n      \"evidence\": \"Always use `pool_mode = transaction` for stateless microservices.\"\n    },\n    \"oltp_query_timeout\": {\n      \"value\": \"5s maximum\",\n      \"source\": \"postgresql-connection-pooling\",\n      \"evidence\": \"Client query timeouts must be strictly enforced (max 5s in OLTP).\"\n    },\n    \"jwt_signing_algorithm\": {\n      \"value\": \"RS256\",\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Explicitly verify the `alg` header matches expected algorithm (e.g. `RS256`); reject `none` and symmetric fallback.\"\n    },\n    \"jwt_reject_none_algorithm\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Explicitly verify the `alg` header matches expected algorithm (e.g. `RS256`); reject `none` and symmetric fallback.\"\n    },\n    \"jwt_access_token_lifetime\": {\n      \"value\": \"15 minutes maximum\",\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"JWT expiration (`exp`) must not exceed 15 minutes for access tokens; use rotating refresh tokens in HttpOnly cookies.\"\n    },\n    \"validate_audience_claim\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Validate audience (`aud`) and issuer (`iss`) claims on every verification step.\"\n    },\n    \"validate_issuer_claim\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Validate audience (`aud`) and issuer (`iss`) claims on every verification step.\"\n    }\n  }\n}",
+      "trace_path": "<repo-root>/benchmarks/source_grounded_skills/results/traces/20261231T034828.928634Z-bca01f83/langchain_react-progressive_skills.json.gz",
+      "answer": "{\"facts\":{\"kafka_lag_alert_threshold\":{\"value\":\"5,000 messages\",\"source\":\"kafka-consumer-lag\",\"evidence\":\"Total consumer lag across any partition must trigger high-priority alerts when exceeding 5,000 messages.\"},\"kafka_rebalance_assignor\":{\"value\":\"CooperativeStickyAssignor\",\"source\":\"kafka-consumer-lag\",\"evidence\":\"Consumer rebalance protocol should use CooperativeStickyAssignor to prevent stop-the-world pauses.\"},\"pgbouncer_pool_mode\":{\"value\":\"transaction\",\"source\":\"postgresql-connection-pooling\",\"evidence\":\"Always use `pool_mode = transaction` for stateless microservices.\"},\"oltp_query_timeout\":{\"value\":\"5 seconds maximum\",\"source\":\"postgresql-connection-pooling\",\"evidence\":\"Client query timeouts must be strictly enforced (max 5s in OLTP).\"},\"jwt_signing_algorithm\":{\"value\":\"RS256\",\"source\":\"jwt-token-hardening\",\"evidence\":\"Explicitly verify the `alg` header matches expected algorithm (e.g. `RS256`); reject `none` and symmetric fallback.\"},\"jwt_reject_none_algorithm\":{\"value\":true,\"source\":\"jwt-token-hardening\",\"evidence\":\"Explicitly verify the `alg` header matches expected algorithm (e.g. `RS256`); reject `none` and symmetric fallback.\"},\"jwt_access_token_lifetime\":{\"value\":\"15 minutes maximum\",\"source\":\"jwt-token-hardening\",\"evidence\":\"JWT expiration (`exp`) must not exceed 15 minutes for access tokens; use rotating refresh tokens in HttpOnly cookies.\"},\"validate_audience_claim\":{\"value\":true,\"source\":\"jwt-token-hardening\",\"evidence\":\"Validate audience (`aud`) and issuer (`iss`) claims on every verification step.\"},\"validate_issuer_claim\":{\"value\":true,\"source\":\"jwt-token-hardening\",\"evidence\":\"Validate audience (`aud`) and issuer (`iss`) claims on every verification step.\"}}}",
       "correctness": {
         "passed": true,
         "score": 38,
@@ -760,7 +760,7 @@
             "source_contains_fact": true,
             "source_was_read": true,
             "expected_value": "5 seconds",
-            "observed_value": "5s maximum",
+            "observed_value": "5 seconds maximum",
             "claimed_source": "postgresql-connection-pooling",
             "value_correct": true,
             "source_correct": true,
@@ -869,7 +869,7 @@
           },
           "oltp_query_timeout": {
             "expected_value": "5 seconds",
-            "observed_value": "5s maximum",
+            "observed_value": "5 seconds maximum",
             "source": "postgresql-connection-pooling",
             "claimed_source": "postgresql-connection-pooling",
             "value_correct": true,
@@ -950,20 +950,20 @@
           "kafka-consumer-rebalance": "cfdb21c2aa90d6488b1f39f8fe43f7b147e71eee586c7762c596e0557852eec2"
         }
       },
-      "prompt_tokens": 4781,
-      "completion_tokens": 1062,
-      "total_tokens": 5843,
-      "wall_ms": 8436.217,
-      "model_latency_ms": 8398.472,
-      "framework_overhead_ms": 37.744,
+      "prompt_tokens": 4787,
+      "completion_tokens": 971,
+      "total_tokens": 5758,
+      "wall_ms": 7488.426,
+      "model_latency_ms": 7461.843,
+      "framework_overhead_ms": 26.583,
       "repetition": 3,
       "execution_order": 1
     },
     {
       "framework": "langchain_react",
       "workload": "progressive_skills",
-      "trace_path": "<repo-root>/benchmarks/source_grounded_skills/results/traces/20261119T171642.762815Z-68d2dbf8/langchain_react-progressive_skills.json.gz",
-      "answer": "{\n  \"facts\": {\n    \"kafka_lag_alert_threshold\": {\n      \"value\": 5000,\n      \"source\": \"kafka-consumer-lag\",\n      \"evidence\": \"Total consumer lag across any partition must trigger high-priority alerts when exceeding 5,000 messages.\"\n    },\n    \"kafka_rebalance_assignor\": {\n      \"value\": \"CooperativeStickyAssignor\",\n      \"source\": \"kafka-consumer-lag\",\n      \"evidence\": \"Consumer rebalance protocol should use CooperativeStickyAssignor to prevent stop-the-world pauses.\"\n    },\n    \"pgbouncer_pool_mode\": {\n      \"value\": \"transaction\",\n      \"source\": \"postgresql-connection-pooling\",\n      \"evidence\": \"Always use `pool_mode = transaction` for stateless microservices.\"\n    },\n    \"oltp_query_timeout\": {\n      \"value\": \"5s\",\n      \"source\": \"postgresql-connection-pooling\",\n      \"evidence\": \"Client query timeouts must be strictly enforced (max 5s in OLTP).\"\n    },\n    \"jwt_signing_algorithm\": {\n      \"value\": \"RS256\",\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Explicitly verify the `alg` header matches expected algorithm (e.g. `RS256`); reject `none` and symmetric fallback.\"\n    },\n    \"jwt_reject_none_algorithm\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Explicitly verify the `alg` header matches expected algorithm (e.g. `RS256`); reject `none` and symmetric fallback.\"\n    },\n    \"jwt_access_token_lifetime\": {\n      \"value\": \"15 minutes maximum\",\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"JWT expiration (`exp`) must not exceed 15 minutes for access tokens; use rotating refresh tokens in HttpOnly cookies.\"\n    },\n    \"validate_audience_claim\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Validate audience (`aud`) and issuer (`iss`) claims on every verification step.\"\n    },\n    \"validate_issuer_claim\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Validate audience (`aud`) and issuer (`iss`) claims on every verification step.\"\n    }\n  }\n}",
+      "trace_path": "<repo-root>/benchmarks/source_grounded_skills/results/traces/20261231T034925.616590Z-bc3237ac/langchain_react-progressive_skills.json.gz",
+      "answer": "{\n  \"facts\": {\n    \"kafka_lag_alert_threshold\": {\n      \"value\": 5000,\n      \"source\": \"kafka-consumer-lag\",\n      \"evidence\": \"Total consumer lag across any partition must trigger high-priority alerts when exceeding 5,000 messages.\"\n    },\n    \"kafka_rebalance_assignor\": {\n      \"value\": \"CooperativeStickyAssignor\",\n      \"source\": \"kafka-consumer-lag\",\n      \"evidence\": \"Consumer rebalance protocol should use CooperativeStickyAssignor to prevent stop-the-world pauses.\"\n    },\n    \"pgbouncer_pool_mode\": {\n      \"value\": \"transaction\",\n      \"source\": \"postgresql-connection-pooling\",\n      \"evidence\": \"Always use `pool_mode = transaction` for stateless microservices.\"\n    },\n    \"oltp_query_timeout\": {\n      \"value\": \"5s\",\n      \"source\": \"postgresql-connection-pooling\",\n      \"evidence\": \"Client query timeouts must be strictly enforced (max 5s in OLTP).\"\n    },\n    \"jwt_signing_algorithm\": {\n      \"value\": \"RS256\",\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Explicitly verify the `alg` header matches expected algorithm (e.g. `RS256`); reject `none` and symmetric fallback.\"\n    },\n    \"jwt_reject_none_algorithm\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"reject `none` and symmetric fallback.\"\n    },\n    \"jwt_access_token_lifetime\": {\n      \"value\": \"15 minutes\",\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"JWT expiration (`exp`) must not exceed 15 minutes for access tokens; use rotating refresh tokens in HttpOnly cookies.\"\n    },\n    \"validate_audience_claim\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Validate audience (`aud`) and issuer (`iss`) claims on every verification step.\"\n    },\n    \"validate_issuer_claim\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Validate audience (`aud`) and issuer (`iss`) claims on every verification step.\"\n    }\n  }\n}",
       "correctness": {
         "passed": true,
         "score": 38,
@@ -1069,7 +1069,7 @@
             "value_correct": true,
             "source_correct": true,
             "evidence_verifies": true,
-            "evidence_sha256": "6e63d7632e8002e5ec1926a475e6e2218ecf5122a0a9b3ebebac2a930e6f9bf9"
+            "evidence_sha256": "f996abb8019832ed21288a3190e2a374bb16bc665e4f0709e19eaba5cd8960e0"
           },
           "15 minutes": {
             "source": "jwt-token-hardening",
@@ -1077,7 +1077,7 @@
             "source_contains_fact": true,
             "source_was_read": true,
             "expected_value": "15 minutes",
-            "observed_value": "15 minutes maximum",
+            "observed_value": "15 minutes",
             "claimed_source": "jwt-token-hardening",
             "value_correct": true,
             "source_correct": true,
@@ -1175,12 +1175,12 @@
             "value_correct": true,
             "source_correct": true,
             "evidence_verifies": true,
-            "evidence_sha256": "6e63d7632e8002e5ec1926a475e6e2218ecf5122a0a9b3ebebac2a930e6f9bf9",
+            "evidence_sha256": "f996abb8019832ed21288a3190e2a374bb16bc665e4f0709e19eaba5cd8960e0",
             "source_was_read": true
           },
           "jwt_access_token_lifetime": {
             "expected_value": "15 minutes",
-            "observed_value": "15 minutes maximum",
+            "observed_value": "15 minutes",
             "source": "jwt-token-hardening",
             "claimed_source": "jwt-token-hardening",
             "value_correct": true,
@@ -1228,12 +1228,12 @@
           "kafka-consumer-rebalance": "cfdb21c2aa90d6488b1f39f8fe43f7b147e71eee586c7762c596e0557852eec2"
         }
       },
-      "prompt_tokens": 4778,
-      "completion_tokens": 955,
-      "total_tokens": 5733,
-      "wall_ms": 7930.841,
-      "model_latency_ms": 7905.836,
-      "framework_overhead_ms": 25.005,
+      "prompt_tokens": 4785,
+      "completion_tokens": 1015,
+      "total_tokens": 5800,
+      "wall_ms": 7180.483,
+      "model_latency_ms": 7155.811,
+      "framework_overhead_ms": 24.672,
       "repetition": 4,
       "execution_order": 5
     }
@@ -1244,44 +1244,44 @@
         {
           "framework": "deepagents",
           "runs": 4,
-          "successful_runs": 3,
-          "success_rate_pct": 75.0,
-          "mean_correctness_checks": 37.5,
+          "successful_runs": 4,
+          "success_rate_pct": 100.0,
+          "mean_correctness_checks": 38,
           "required_correctness_checks": 38,
-          "mean_total_tokens": 11052.2,
-          "mean_wall_ms": 7236.72,
+          "mean_total_tokens": 11007.5,
+          "mean_wall_ms": 6675.776,
           "mean_model_calls": 2,
           "success_rate_wilson_95_ci_pct": [
-            30.1,
-            95.4
+            51.0,
+            100.0
           ],
           "total_tokens_iqr": [
-            10909.5,
-            11262.25
+            10917.75,
+            11141.75
           ],
           "total_tokens_mean_bootstrap_95_ci": [
-            10912.0,
-            11228.25
+            10922.5,
+            11126.25
           ],
           "wall_ms_iqr": [
-            6512.999,
-            7862.254
+            6294.398,
+            6999.88
           ],
           "wall_ms_mean_bootstrap_95_ci": [
-            6649.122,
-            7777.22
+            6313.72,
+            6980.557
           ],
-          "mean_model_latency_ms": 7103.358,
+          "mean_model_latency_ms": 6511.039,
           "model_latency_ms_mean_bootstrap_95_ci": [
-            6524.05,
-            7624.749
+            6205.584,
+            6701.82
           ],
-          "mean_framework_overhead_ms": 133.362,
+          "mean_framework_overhead_ms": 164.737,
           "framework_overhead_ms_mean_bootstrap_95_ci": [
-            98.049,
-            178.324
+            106.28,
+            279.827
           ],
-          "source_fact_grounding_rate_pct": 75.0,
+          "source_fact_grounding_rate_pct": 100.0,
           "additional_read_rate_pct": 100.0
         },
         {
@@ -1291,38 +1291,38 @@
           "success_rate_pct": 100.0,
           "mean_correctness_checks": 38,
           "required_correctness_checks": 38,
-          "mean_total_tokens": 7334.8,
-          "mean_wall_ms": 7839.244,
+          "mean_total_tokens": 7362,
+          "mean_wall_ms": 7612.116,
           "mean_model_calls": 3,
           "success_rate_wilson_95_ci_pct": [
             51.0,
             100.0
           ],
           "total_tokens_iqr": [
-            7214.5,
-            7453.75
+            7278.0,
+            7479.0
           ],
           "total_tokens_mean_bootstrap_95_ci": [
-            7235.5,
-            7432.75
+            7279.0,
+            7455.0
           ],
           "wall_ms_iqr": [
-            6485.87,
-            9227.896
+            6848.477,
+            8517.736
           ],
           "wall_ms_mean_bootstrap_95_ci": [
-            6736.416,
-            8944.666
+            6880.472,
+            8343.76
           ],
-          "mean_model_latency_ms": 7691.231,
+          "mean_model_latency_ms": 7080.933,
           "model_latency_ms_mean_bootstrap_95_ci": [
-            6704.494,
-            8677.968
+            6241.717,
+            8171.907
           ],
-          "mean_framework_overhead_ms": 148.013,
+          "mean_framework_overhead_ms": 531.183,
           "framework_overhead_ms_mean_bootstrap_95_ci": [
-            30.227,
-            378.178
+            49.833,
+            1491.47
           ],
           "source_fact_grounding_rate_pct": 100.0,
           "additional_read_rate_pct": 100.0
@@ -1334,38 +1334,38 @@
           "success_rate_pct": 100.0,
           "mean_correctness_checks": 38,
           "required_correctness_checks": 38,
-          "mean_total_tokens": 4171.5,
-          "mean_wall_ms": 5715.305,
+          "mean_total_tokens": 4128.8,
+          "mean_wall_ms": 5446.785,
           "mean_model_calls": 2,
           "success_rate_wilson_95_ci_pct": [
             51.0,
             100.0
           ],
           "total_tokens_iqr": [
-            4080.25,
-            4256.75
+            4059.0,
+            4195.75
           ],
           "total_tokens_mean_bootstrap_95_ci": [
-            4080.5,
-            4256.5
+            4070.0,
+            4187.5
           ],
           "wall_ms_iqr": [
-            4902.515,
-            6377.745
+            5019.037,
+            5872.257
           ],
           "wall_ms_mean_bootstrap_95_ci": [
-            5077.944,
-            6324.001
+            5054.79,
+            5836.503
           ],
-          "mean_model_latency_ms": 5635.797,
+          "mean_model_latency_ms": 5423.57,
           "model_latency_ms_mean_bootstrap_95_ci": [
-            5052.36,
-            6179.679
+            5031.427,
+            5821.452
           ],
-          "mean_framework_overhead_ms": 79.507,
+          "mean_framework_overhead_ms": 23.214,
           "framework_overhead_ms_mean_bootstrap_95_ci": [
-            14.693,
-            207.074
+            15.052,
+            39.088
           ],
           "source_fact_grounding_rate_pct": 100.0,
           "additional_read_rate_pct": 100.0
@@ -1373,44 +1373,44 @@
         {
           "framework": "ish_blackboard",
           "runs": 4,
-          "successful_runs": 3,
-          "success_rate_pct": 75.0,
-          "mean_correctness_checks": 37.8,
+          "successful_runs": 4,
+          "success_rate_pct": 100.0,
+          "mean_correctness_checks": 38,
           "required_correctness_checks": 38,
-          "mean_total_tokens": 4984.5,
-          "mean_wall_ms": 5733.791,
+          "mean_total_tokens": 4977,
+          "mean_wall_ms": 5460.545,
           "mean_model_calls": 2,
           "success_rate_wilson_95_ci_pct": [
-            30.1,
-            95.4
+            51.0,
+            100.0
           ],
           "total_tokens_iqr": [
-            4895.75,
-            5057.75
+            4919.5,
+            5029.0
           ],
           "total_tokens_mean_bootstrap_95_ci": [
-            4911.5,
-            5057.5
+            4929.25,
+            5020.0
           ],
           "wall_ms_iqr": [
-            5127.584,
-            6287.236
+            5349.559,
+            5597.242
           ],
           "wall_ms_mean_bootstrap_95_ci": [
-            5241.985,
-            6196.61
+            5354.702,
+            5566.387
           ],
-          "mean_model_latency_ms": 5715.964,
+          "mean_model_latency_ms": 5443.214,
           "model_latency_ms_mean_bootstrap_95_ci": [
-            5222.485,
-            6179.382
+            5337.968,
+            5548.459
           ],
-          "mean_framework_overhead_ms": 17.827,
+          "mean_framework_overhead_ms": 17.331,
           "framework_overhead_ms_mean_bootstrap_95_ci": [
-            15.419,
-            19.768
+            16.733,
+            17.928
           ],
-          "source_fact_grounding_rate_pct": 75.0,
+          "source_fact_grounding_rate_pct": 100.0,
           "additional_read_rate_pct": 100.0
         },
         {
@@ -1420,38 +1420,38 @@
           "success_rate_pct": 100.0,
           "mean_correctness_checks": 38,
           "required_correctness_checks": 38,
-          "mean_total_tokens": 5812.2,
-          "mean_wall_ms": 8376.19,
+          "mean_total_tokens": 5762.8,
+          "mean_wall_ms": 7715.427,
           "mean_model_calls": 3,
           "success_rate_wilson_95_ci_pct": [
             51.0,
             100.0
           ],
           "total_tokens_iqr": [
-            5709.75,
-            5939.0
+            5741.25,
+            5789.5
           ],
           "total_tokens_mean_bootstrap_95_ci": [
-            5717.5,
-            5911.5
+            5741.5,
+            5789.25
           ],
           "wall_ms_iqr": [
-            7479.028,
-            9466.014
+            7183.18,
+            8623.253
           ],
           "wall_ms_mean_bootstrap_95_ci": [
-            7605.372,
-            9339.669
+            7185.878,
+            8548.965
           ],
-          "mean_model_latency_ms": 8219.419,
+          "mean_model_latency_ms": 7381.502,
           "model_latency_ms_mean_bootstrap_95_ci": [
-            7576.171,
-            8929.932
+            7159.91,
+            7603.094
           ],
-          "mean_framework_overhead_ms": 156.77,
+          "mean_framework_overhead_ms": 333.925,
           "framework_overhead_ms_mean_bootstrap_95_ci": [
-            25.678,
-            410.074
+            25.32,
+            949.533
           ],
           "source_fact_grounding_rate_pct": 100.0,
           "additional_read_rate_pct": 100.0
@@ -1464,8 +1464,8 @@
   },
   "artifact_provenance": {
     "implementation": "ish",
-    "ish_package_version": "0.1.0",
-    "benchmark_source_sha256": "42add16d528d26d3b5f3652b7717f176c21ea20e7e42694946ff5cbf0c9323fa",
+    "ish_package_version": "0.2.1",
+    "benchmark_source_sha256": "c1b6abf35f0136c49acbfa7dd85458d4c48581b7067351ef1904efbe562c09eb",
     "aggregation": "Means include every observation; correctness controls winner eligibility only."
   }
 }
