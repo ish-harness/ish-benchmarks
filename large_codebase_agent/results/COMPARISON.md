@@ -1,6 +1,6 @@
 # Large Codebase Coding Agent Benchmark
 
-Model: `gpt-5.6-luna`. Repetitions per framework: 4; Total runs: 20.
+Model: `<BENCHMARK_MODEL>`. Repetitions per framework: 4; Total runs: 20.
 Task: Multi-file repository (5 modules) with domain models, configuration constants, storage, and unit tests.
 Experimental Parity: Identical prompt, identical tools, identical model, zero hardcoding, zero asymmetric hints.
 
@@ -14,7 +14,7 @@ Experimental Parity: Identical prompt, identical tools, identical model, zero ha
 
 ## Performance Winners
 
-- **Token Efficiency Winner**: **ish**
-- **Wall Latency Winner**: **ish**
-- **Harness Overhead Winner**: **ish**
+- **Token Efficiency Winner**: **No clear winner** (lowest observed mean: ish)
+- **Wall Latency Winner**: **No clear winner** (lowest observed mean: ish)
+- **Harness Overhead Winner**: **No clear winner** (lowest observed mean: ish)
 

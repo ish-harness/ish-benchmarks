@@ -1,6 +1,6 @@
 {
   "benchmark": "live coding task",
-  "model": "gpt-5.6-luna",
+  "model": "<BENCHMARK_MODEL>",
   "endpoint_host": "<azure-endpoint>.openai.azure.com",
   "temperature": null,
   "reasoning_effort": "medium",

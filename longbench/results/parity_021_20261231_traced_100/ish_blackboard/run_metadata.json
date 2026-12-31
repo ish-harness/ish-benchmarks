@@ -110,7 +110,7 @@
   "frameworks": [
     "ish_blackboard"
   ],
-  "model_name": "gpt-5.6-luna",
+  "model_name": "<BENCHMARK_MODEL>",
   "max_model_calls": 20,
   "temperature": "omitted",
   "sampling_seed": null,
@@ -122,9 +122,10 @@
     "ish_blackboard": 100
   },
   "trace_records_written": {
-    "ish_blackboard": 2
+    "ish_blackboard": 102
   },
-  "trace_complete": false,
+  "trace_complete": true,
+  "trace_note": "Counts taken from the local trace file: 102 records for 100 tasks; two rate-limited tasks were rerun.",
   "started_at_unix": 1798743845.115711,
   "execution_order_ids": [
     "670aac92bb02136c067d218a",

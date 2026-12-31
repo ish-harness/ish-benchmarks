@@ -1,6 +1,6 @@
 {
   "benchmark": "large_codebase_agent",
-  "model": "gpt-5.6-luna",
+  "model": "<BENCHMARK_MODEL>",
   "endpoint": "<azure-endpoint>.openai.azure.com",
   "repetitions": 4,
   "results": [

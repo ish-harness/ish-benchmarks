@@ -17,14 +17,14 @@ The benchmark uses no network or persistence, interleaves paired implementations
 <!-- latest-mean-metrics:start -->
 ## Latest mean tokens, wall time, residual
 
-🟩 marks the lowest mean residual; wall time is not winner-highlighted.
+🟩 marks a supported winner only: all runs correct and a 95% bootstrap interval for the mean strictly below every other all-correct framework. No mark means no clear winner.
 
 Deterministic local replay; no model calls, so token usage is unavailable and mean wall time equals measured residual. The displayed ISh and Blackboard means are from the saved 200-repetition run.
 
 | Framework | Mean token usage | Mean wall time (ms) | Mean residual (ms) |
 |---|---:|---:|---:|
-| ISh | — | 0.3185 | 🟩 **0.3185** |
-| ISh Blackboard | — | 0.4214 | 0.4214 |
+| ISh | — | 2.5080 | 🟩 **2.5080** |
+| ISh Blackboard | — | 4.2790 | 4.2790 |
 
 
 ### How to interpret these means

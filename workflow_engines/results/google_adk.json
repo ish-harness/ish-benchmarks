@@ -2,7 +2,7 @@
   "benchmark": "native dependent order workflow",
   "framework": "google_adk",
   "generated_at": "2026-12-31T03:33:24.963618+00:00",
-  "model": "gpt-5.6-luna",
+  "model": "<BENCHMARK_MODEL>",
   "endpoint_host": "<azure-endpoint>.openai.azure.com",
   "model_options": {
     "reasoning_effort": "medium"

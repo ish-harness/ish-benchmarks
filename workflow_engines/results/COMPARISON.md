@@ -1,6 +1,6 @@
 # Native workflow comparison
 
-Model: `gpt-5.6-luna`; repetitions: 4 per framework.
+Model: `<BENCHMARK_MODEL>`; repetitions: 4 per framework.
 Correctness gates eligibility. Ranks are descriptive mean ordering; a winner requires all repetitions to pass and a strictly separated bootstrap 95% mean interval.
 Wall time includes model latency and orchestration. Framework overhead is the wall-minus-model residual, not CPU-only time.
 

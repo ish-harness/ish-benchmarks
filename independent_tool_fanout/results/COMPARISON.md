@@ -1,6 +1,6 @@
 # Independent tool fanout results
 
-Model: `gpt-5.6-luna`; repetitions: 4
+Model: `<BENCHMARK_MODEL>`; repetitions: 4
 
 Correctness gates eligibility. Token, wall-latency, and model-latency winners require a non-overlapping bootstrap 95% mean interval. Framework/tool residual is not CPU-only time.
 

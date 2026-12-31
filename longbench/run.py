@@ -247,12 +247,13 @@ async def run_task_framework(
             [search_document, read_document_lines],
             context_data=trace_context,
         )
-    trace_capture["benchmark_tool_events"] = to_jsonable(retrieval_telemetry["events"])
-    trace_capture.setdefault("result", {})["runner_outcome"] = {
-        "content": content,
-        "error": error_msg,
-        "target": target,
-    }
+    if trace_capture is not None:
+        trace_capture["benchmark_tool_events"] = to_jsonable(retrieval_telemetry["events"])
+        trace_capture.setdefault("result", {})["runner_outcome"] = {
+            "content": content,
+            "error": error_msg,
+            "target": target,
+        }
 
     row = {
         "task_id": task["_id"],

@@ -564,7 +564,7 @@ def run_one(framework: str, endpoint: str, key: str, model: str) -> dict[str, An
         "inference_model": model,
         "agent_user_judge_models_match_configured_model": True,
         "official_default_models_overridden": True,
-        "model_api_route": "OpenAI-compatible Chat Completions for all frameworks, τ² user and judge",
+        "model_api_route": "OpenAI-compatible Responses API for every framework agent; Chat Completions (LiteLLM) for the τ² user and judges",
         "classification": "official task and evaluator sample using the configured model; not leaderboard score",
         "simulation_path": str(config.save_to),
         "run_id": run_id,
@@ -721,7 +721,13 @@ def write_results_summary(manifest: dict[str, Any]) -> None:
             f"{sum(item.get('agent_turn_wall_ms', [])):.1f} | {ranks['agent_wall'].get(item['framework'], '—')} | {sum(item.get('agent_model_latency_ms', [])):.1f} | {ranks['agent_model'].get(item['framework'], '—')} | "
             f"{item.get('agent_python_or_runtime_ms', 0):.1f} | {ranks['agent_runtime'].get(item['framework'], '—')} | {item.get('total_estimated_spend_usd', 0):.6f} |"
         )
-    lines.extend(["", "## Sample winners", ""])
+    # Runs recorded without per-request metering (ADK before it was metered) left the agent's own
+    # tokens out of the estimated spend and the spend cap.
+    unmetered = [item["framework"] for item in manifest["results"]
+                 if item.get("official_reward") is not None and not item.get("framework_model_requests")]
+    if unmetered:
+        lines.extend(["", f"Spend caveat: the saved estimated spend for `{', '.join(unmetered)}` (and the sample total) excludes the agent's own tokens; its model requests were not metered in this recorded run, so it shows 0 requests. It covers the τ² user and judge calls only. The agent token columns are complete."])
+    lines.extend(["", "## Best observed values (one task; not winners)", ""])
     if not results:
         lines.append("No scored framework runs yet.")
     else:
@@ -750,7 +756,7 @@ def write_results_summary(manifest: dict[str, Any]) -> None:
         "",
         f"Provenance: τ²-bench commit `{TAU2_COMMIT}`, released preset `text-v1`, `en/retail`, configured model `{manifest['model']}`, official τ² simulator and scorer. The official half-duplex runner receives one action per adapter response; each adapter uses its framework-native tool loop and τ²'s same agent instruction.",
         f"Spend cap: ${MAX_ESTIMATED_USD:.2f}. Estimated rates: ${INPUT_USD_PER_M:.2f}/M input and ${OUTPUT_USD_PER_M:.2f}/M output; not provider billing. This sample's estimated spend: ${campaign_spend:.6f}.",
-        "Parity limits: all frameworks use the same τ² tool schemas, Azure Responses API, medium reasoning effort, stateless `store=false`, no explicit temperature, 12 model calls per agent turn, 1,024 output tokens per call, zero retries, and a 180-second timeout. Function tools execute locally. DeepAgents native internal tools remain enabled and are not counted as τ² domain actions; they are part of the framework behavior under evaluation. There is no framework-specific total-token or cost cap; the $5 estimated-spend cap is shared by the campaign.",
+        "Parity limits: all frameworks use the same τ² tool schemas; every framework agent uses the Azure Responses API (the τ² user and judges use Chat Completions), with medium reasoning effort, stateless `store=false`, no explicit temperature, 12 model calls per agent turn, 1,024 output tokens per call, zero retries, and a 180-second timeout. Function tools execute locally. DeepAgents native internal tools remain enabled and are not counted as τ² domain actions; they are part of the framework behavior under evaluation. There is no framework-specific total-token or cost cap; the $5 estimated-spend cap is shared by the campaign.",
         "Run-specific τ² artifacts are written under framework/run_id directories; the campaign-level latest manifest is updated on each run.",
         "The sample is too small for a statistically supported framework winner.",
         "",

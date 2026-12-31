@@ -1,6 +1,6 @@
 # Source-grounded skills results
 
-Model: `gpt-5.6-luna`; repetitions: 4
+Model: `<BENCHMARK_MODEL>`; repetitions: 4
 
 Correctness requires the expected fact, source attribution, quoted evidence, and telemetry confirming the supporting skill was read. Adjacent skill reads are recorded separately and do not invalidate an otherwise supported answer. Token winner requires a non-overlapping bootstrap 95% mean interval.
 

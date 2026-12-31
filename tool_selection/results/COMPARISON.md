@@ -1,6 +1,6 @@
 # Tool selection results
 
-Model: `gpt-5.6-luna`
+Model: `<BENCHMARK_MODEL>`
 
 Custom live harness comparison; these are not official BFCL scores.
 

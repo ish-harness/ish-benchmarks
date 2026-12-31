@@ -235,6 +235,7 @@ async def _drive(suite: str, framework: str, endpoint: str, out: Path) -> Any:
         return await run.run_once(framework, endpoint, key, model, 1)
     if suite == "longbench":
         task = {
+            "_id": "stub-task",
             "context": "\n".join(f"Line {i}: the stub document mentions item {i}." for i in range(1, 41)),
             "question": "Which item is mentioned on line 7?",
             "choice_A": "item 7", "choice_B": "item 8", "choice_C": "item 9", "choice_D": "item 10",

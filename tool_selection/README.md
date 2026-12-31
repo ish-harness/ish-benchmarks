@@ -22,7 +22,7 @@ The compatibility identifier `langchain_react` in scripts/results refers to Lang
 <!-- latest-mean-metrics:start -->
 ## Latest mean tokens, wall time, residual
 
-🟩 marks the lowest mean token usage or residual; wall time is not winner-highlighted.
+🟩 marks a supported winner only: all runs correct and a 95% bootstrap interval for the mean strictly below every other all-correct framework. No mark means no clear winner.
 
 Latest live run; means are across four repetitions per framework and workload.
 
@@ -30,31 +30,31 @@ Latest live run; means are across four repetitions per framework and workload.
 
 | Framework | Mean token usage | Mean wall time (ms) | Mean residual (ms) |
 |---|---:|---:|---:|
-| ISh | 🟩 **813.5** | 3,867.7 | 🟩 **5.2** |
-| ISh Blackboard | 1,667.5 | 3,131.5 | 82.7 |
-| LangChain ReAct | 820.5 | 2,955.8 | 19.8 |
-| DeepAgents | 4,705.5 | 3,649.4 | 151.0 |
-| Google ADK | 916.5 | 3,025.5 | 313.4 |
+| ISh | 821.0 | 2,028.4 | 🟩 **8.6** |
+| ISh Blackboard | 1,744.2 | 2,427.8 | 17.3 |
+| LangChain ReAct | 823.8 | 2,317.7 | 19.1 |
+| DeepAgents | 4,704.5 | 3,145.0 | 423.0 |
+| Google ADK | 918.2 | 3,378.4 | 789.0 |
 
 ### Irrelevant Typed Argument
 
 | Framework | Mean token usage | Mean wall time (ms) | Mean residual (ms) |
 |---|---:|---:|---:|
-| ISh | 🟩 **597.5** | 2,491.2 | 🟩 **5.3** |
-| ISh Blackboard | 1,451.8 | 2,249.7 | 5.8 |
-| LangChain ReAct | 603.5 | 2,059.8 | 20.3 |
-| DeepAgents | 4,480.5 | 2,622.5 | 42.1 |
-| Google ADK | 705.5 | 3,028.3 | 15.1 |
+| ISh | 605.5 | 2,204.6 | 7.4 |
+| ISh Blackboard | 1,518.5 | 2,039.2 | 8.9 |
+| LangChain ReAct | 🟩 **596.0** | 2,375.9 | 17.7 |
+| DeepAgents | 4,482.5 | 2,271.7 | 47.5 |
+| Google ADK | 703.5 | 2,396.8 | 24.6 |
 
 ### Multi-turn Inventory Action
 
 | Framework | Mean token usage | Mean wall time (ms) | Mean residual (ms) |
 |---|---:|---:|---:|
-| ISh | 🟩 **4,605.2** | 11,365.5 | 🟩 **12.4** |
-| ISh Blackboard | 7,650.0 | 9,148.1 | 13.2 |
-| LangChain ReAct | 4,614.5 | 11,294.6 | 51.1 |
-| DeepAgents | 18,061.5 | 9,651.3 | 95.5 |
-| Google ADK | 4,678.5 | 10,314.5 | 46.0 |
+| ISh | 4,915.5 | 9,647.6 | 27.4 |
+| ISh Blackboard | 8,110.2 | 8,411.1 | 31.6 |
+| LangChain ReAct | 4,639.8 | 8,485.1 | 43.5 |
+| DeepAgents | 18,079.8 | 10,693.6 | 124.7 |
+| Google ADK | 4,713.5 | 8,817.1 | 70.3 |
 
 
 ### How to interpret these means

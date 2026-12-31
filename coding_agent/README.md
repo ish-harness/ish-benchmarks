@@ -24,17 +24,17 @@ The compatibility identifier `langchain_react` in scripts/results refers to Lang
 <!-- latest-mean-metrics:start -->
 ## Latest mean tokens, wall time, residual
 
-🟩 marks the lowest mean token usage or residual; wall time is not winner-highlighted.
+🟩 marks a supported winner only: all runs correct and a 95% bootstrap interval for the mean strictly below every other all-correct framework. No mark means no clear winner.
 
 Latest saved result summary; means are across four repetitions per framework.
 
 | Framework | Mean token usage | Mean wall time (ms) | Mean residual (ms) |
 |---|---:|---:|---:|
-| ISh | 1,812.2 | 6,901.4 | 107.5 |
-| ISh Blackboard | 4,284.0 | 8,913.0 | 🟩 **35.7** |
-| LangChain ReAct | 2,134.0 | 8,447.4 | 343.0 |
-| DeepAgents | 9,292.0 | 6,247.2 | 106.4 |
-| Google ADK | 🟩 **1,530.8** | 7,903.4 | 139.7 |
+| ISh | 1,957.8 | 5,602.2 | 47.6 |
+| ISh Blackboard | 4,136.2 | 5,117.1 | 42.3 |
+| LangChain ReAct | 2,168.0 | 8,061.4 | 831.0 |
+| DeepAgents | 10,034.2 | 6,383.9 | 141.1 |
+| Google ADK | 1,916.8 | 7,743.1 | 573.2 |
 
 
 ### How to interpret these means

@@ -80,7 +80,7 @@
     "communicate_scoring": {
       "scorer": "semantic",
       "judge": {
-        "model": "openai/gpt-5.6-luna",
+        "model": "openai/<BENCHMARK_MODEL>",
         "model_args": {
           "api_base": "https://<azure-endpoint>.openai.azure.com/openai/v1",
           "reasoning_effort": "medium",
@@ -161,7 +161,7 @@
         "communicate_scoring": {
           "scorer": "semantic",
           "judge": {
-            "model": "openai/gpt-5.6-luna",
+            "model": "openai/<BENCHMARK_MODEL>",
             "model_args": {
               "api_base": "https://<azure-endpoint>.openai.azure.com/openai/v1",
               "reasoning_effort": "medium",
@@ -171,7 +171,7 @@
             "prompt_version": "communicate-semantic-v1"
           }
         },
-        "llm_user": "openai/gpt-5.6-luna",
+        "llm_user": "openai/<BENCHMARK_MODEL>",
         "llm_args_user": {
           "api_base": "https://<azure-endpoint>.openai.azure.com/openai/v1",
           "reasoning_effort": "medium",
@@ -192,13 +192,13 @@
         "auto_resume": true,
         "auto_review": false,
         "review_mode": "full",
-        "review_model": "openai/gpt-5.6-luna",
+        "review_model": "openai/<BENCHMARK_MODEL>",
         "hallucination_retries": 3,
         "is_remote": false,
         "retrieval_config": null,
         "retrieval_config_kwargs": null,
         "agent": "ish_tau2_ish",
-        "llm_agent": "openai/gpt-5.6-luna",
+        "llm_agent": "openai/<BENCHMARK_MODEL>",
         "llm_args_agent": {
           "api_base": "https://<azure-endpoint>.openai.azure.com/openai/v1",
           "reasoning_effort": "medium",
@@ -222,7 +222,7 @@
     "max_errors": 5,
     "user_info": {
       "implementation": "user_simulator",
-      "llm": "openai/gpt-5.6-luna",
+      "llm": "openai/<BENCHMARK_MODEL>",
       "llm_args": {
         "api_base": "https://<azure-endpoint>.openai.azure.com/openai/v1",
         "reasoning_effort": "medium",
@@ -235,7 +235,7 @@
     },
     "agent_info": {
       "implementation": "ish_tau2_ish",
-      "llm": "openai/gpt-5.6-luna",
+      "llm": "openai/<BENCHMARK_MODEL>",
       "llm_args": {
         "api_base": "https://<azure-endpoint>.openai.azure.com/openai/v1",
         "reasoning_effort": "medium",
@@ -610,7 +610,7 @@
           "raw_data": {
             "id": "chatcmpl-F11T3OXCdQQhbiBn99U6uWo7BjTXa",
             "created": 1798689013,
-            "model": "gpt-5.6-luna-2026-07-09",
+            "model": "<BENCHMARK_MODEL>",
             "object": "chat.completion",
             "system_fingerprint": null,
             "choices": [
@@ -759,7 +759,7 @@
           "raw_data": {
             "id": "chatcmpl-F11T54Zv4zXxUQty78sjdlvmsgPeX",
             "created": 1798689015,
-            "model": "gpt-5.6-luna-2026-07-09",
+            "model": "<BENCHMARK_MODEL>",
             "object": "chat.completion",
             "system_fingerprint": null,
             "choices": [
@@ -1125,7 +1125,7 @@
           "raw_data": {
             "id": "chatcmpl-F11TFNAfV6wZZMjvLmPJl2SaM7tKF",
             "created": 1798689025,
-            "model": "gpt-5.6-luna-2026-07-09",
+            "model": "<BENCHMARK_MODEL>",
             "object": "chat.completion",
             "system_fingerprint": null,
             "choices": [
@@ -1274,7 +1274,7 @@
           "raw_data": {
             "id": "chatcmpl-F11TIIN9pMze4PQmDhwG6oa6dG7F4",
             "created": 1798689028,
-            "model": "gpt-5.6-luna-2026-07-09",
+            "model": "<BENCHMARK_MODEL>",
             "object": "chat.completion",
             "system_fingerprint": null,
             "choices": [
@@ -1473,7 +1473,7 @@
           "raw_data": {
             "id": "chatcmpl-F11TMQWaZbaFJJFaaD427x4O4tWFf",
             "created": 1798689032,
-            "model": "gpt-5.6-luna-2026-07-09",
+            "model": "<BENCHMARK_MODEL>",
             "object": "chat.completion",
             "system_fingerprint": null,
             "choices": [
