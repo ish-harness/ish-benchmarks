@@ -110,7 +110,7 @@
   "frameworks": [
     "ish_blackboard"
   ],
-  "model_name": "<BENCHMARK_MODEL>",
+  "model_name": "gpt-5.6-luna",
   "max_model_calls": 20,
   "temperature": "omitted",
   "sampling_seed": null,
@@ -122,10 +122,10 @@
     "ish_blackboard": 100
   },
   "trace_records_written": {
-    "ish_blackboard": 100
+    "ish_blackboard": 2
   },
-  "trace_complete": true,
-  "started_at_unix": 1798737676.229147,
+  "trace_complete": false,
+  "started_at_unix": 1798743845.115711,
   "execution_order_ids": [
     "670aac92bb02136c067d218a",
     "67286634bb02136c067d91f0",
@@ -229,5 +229,5 @@
     "66f618f1bb02136c067c16f9"
   ],
   "completed_attempts": 100,
-  "updated_at_unix": 1798738932.762932
+  "updated_at_unix": 1798743883.290275
 }

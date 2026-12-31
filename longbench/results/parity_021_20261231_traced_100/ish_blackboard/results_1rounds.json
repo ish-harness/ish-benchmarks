@@ -1437,32 +1437,6 @@
     "round": 1
   },
   {
-    "task_id": "66f2a255821e116aacb2a20b",
-    "domain": "Long In-context Learning",
-    "sub_domain": "New language translation",
-    "framework": "ish_blackboard",
-    "target": "D",
-    "correct": false,
-    "total_tokens": 0,
-    "reasoning_tokens": 0,
-    "model_calls": 0,
-    "tool_calls": 0,
-    "wall_ms": 13003.608583007008,
-    "model_ms": 0.0,
-    "overhead_ms": 13003.608583007008,
-    "error": "Model response error: Provider stream error: rate_limit_exceeded Your requests to <BENCHMARK_MODEL> for <BENCHMARK_MODEL> in eastus have exceeded token rate limit.",
-    "answer_preview": "ERROR: ModelFailureError: Model response error: Provider stream error: rate_limit_exceeded Your requests to <BENCHMARK_MODEL> for <BENCHMARK_MODEL> in eastus have exceede",
-    "full_answer": "ERROR: ModelFailureError: Model response error: Provider stream error: rate_limit_exceeded Your requests to <BENCHMARK_MODEL> for <BENCHMARK_MODEL> in eastus have exceeded token rate limit.",
-    "blackboard_telemetry": {},
-    "benchmark_tool_telemetry": {
-      "calls": {},
-      "returned_characters": {},
-      "search_no_hits": 0
-    },
-    "completion_reason": "error",
-    "round": 1
-  },
-  {
     "task_id": "66f50109821e116aacb31f16",
     "domain": "Multi-Document QA",
     "sub_domain": "Governmental",
@@ -3422,32 +3396,6 @@
     "round": 1
   },
   {
-    "task_id": "670fbae0bb02136c067d2c79",
-    "domain": "Single-Document QA",
-    "sub_domain": "Detective",
-    "framework": "ish_blackboard",
-    "target": "A",
-    "correct": false,
-    "total_tokens": 0,
-    "reasoning_tokens": 0,
-    "model_calls": 0,
-    "tool_calls": 0,
-    "wall_ms": 45023.4608752653,
-    "model_ms": 0.0,
-    "overhead_ms": 45023.4608752653,
-    "error": "Model response error: Provider stream error: rate_limit_exceeded Your requests to <BENCHMARK_MODEL> for <BENCHMARK_MODEL> in eastus have exceeded token rate limit.",
-    "answer_preview": "ERROR: ModelFailureError: Model response error: Provider stream error: rate_limit_exceeded Your requests to <BENCHMARK_MODEL> for <BENCHMARK_MODEL> in eastus have exceede",
-    "full_answer": "ERROR: ModelFailureError: Model response error: Provider stream error: rate_limit_exceeded Your requests to <BENCHMARK_MODEL> for <BENCHMARK_MODEL> in eastus have exceeded token rate limit.",
-    "blackboard_telemetry": {},
-    "benchmark_tool_telemetry": {
-      "calls": {},
-      "returned_characters": {},
-      "search_no_hits": 0
-    },
-    "completion_reason": "error",
-    "round": 1
-  },
-  {
     "task_id": "6725d977bb02136c067d8373",
     "domain": "Long In-context Learning",
     "sub_domain": "Many-shot learning",
@@ -4105,6 +4053,80 @@
         "read_document_lines": 13396
       },
       "search_no_hits": 1
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f2a255821e116aacb2a20b",
+    "domain": "Long In-context Learning",
+    "sub_domain": "New language translation",
+    "framework": "ish_blackboard",
+    "target": "D",
+    "correct": true,
+    "total_tokens": 42294,
+    "reasoning_tokens": 436,
+    "model_calls": 5,
+    "tool_calls": 10,
+    "wall_ms": 10031.71429084614,
+    "model_ms": 9677.505834,
+    "overhead_ms": 354.2084568461396,
+    "error": "",
+    "answer_preview": "\u6587\u6863\u4e2d\u8bcd\u4e49\u663e\u793a\uff1a`ceiq` \u662f\u201c\u6700\u201d\uff0c`muengh` \u662f\u201c\u5e0c\u671b/\u76fc\u671b\u201d\uff0c`gyoengqbeixnuengx` \u662f\u201c\u4e61\u4eb2\u201d\uff0c`donq` \u662f\u201c\u4e00\u987f\u201d\uff0c`imq` \u662f\u201c\u9971\u201d\uff0c`baezlaeng` \u662f\u201c\u4ee5\u540e\u201d\uff0c`caiqlij` \u662f\u201c\u5e76\u4e14\u201d\uff0c`seizseiz` \u662f\u201c\u7ecf\u5e38\u201d\u3002\u56e0\u6b64\u53e5\u610f\u662f\u201c\u6211\u5f88\u671f\u76fc\u7684\u4e00\u4ef6\u4e8b\u662f\u4ec0\u4e48\u5462\uff0c\u5c31\u662f",
+    "full_answer": "\u6587\u6863\u4e2d\u8bcd\u4e49\u663e\u793a\uff1a`ceiq` \u662f\u201c\u6700\u201d\uff0c`muengh` \u662f\u201c\u5e0c\u671b/\u76fc\u671b\u201d\uff0c`gyoengqbeixnuengx` \u662f\u201c\u4e61\u4eb2\u201d\uff0c`donq` \u662f\u201c\u4e00\u987f\u201d\uff0c`imq` \u662f\u201c\u9971\u201d\uff0c`baezlaeng` \u662f\u201c\u4ee5\u540e\u201d\uff0c`caiqlij` \u662f\u201c\u5e76\u4e14\u201d\uff0c`seizseiz` \u662f\u201c\u7ecf\u5e38\u201d\u3002\u56e0\u6b64\u53e5\u610f\u662f\u201c\u6211\u5f88\u671f\u76fc\u7684\u4e00\u4ef6\u4e8b\u662f\u4ec0\u4e48\u5462\uff0c\u5c31\u662f\u8ba9\u4e61\u4eb2\u4eec\u9971\u9910\u4e00\u987f\u8089\uff0c\u5e76\u4e14\u4eca\u540e\u80fd\u591f\u7ecf\u5e38\u5403\u8089\u201d\uff0c\u4e0e D \u6700\u543b\u5408\u3002The correct answer is (D).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 4008,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 48419,
+      "search_calls": 9,
+      "search_no_hits": 0,
+      "source_characters": 2531634
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {},
+      "returned_characters": {},
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "670fbae0bb02136c067d2c79",
+    "domain": "Single-Document QA",
+    "sub_domain": "Detective",
+    "framework": "ish_blackboard",
+    "target": "A",
+    "correct": true,
+    "total_tokens": 370246,
+    "reasoning_tokens": 822,
+    "model_calls": 10,
+    "tool_calls": 17,
+    "wall_ms": 23728.535582777113,
+    "model_ms": 23648.811167,
+    "overhead_ms": 79.72441577711288,
+    "error": "",
+    "answer_preview": "The correct answer is (A).",
+    "full_answer": "The correct answer is (A).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 1783,
+      "inspect_calls": 0,
+      "read_calls": 12,
+      "returned_characters": 64365,
+      "search_calls": 3,
+      "search_no_hits": 0,
+      "source_characters": 435687
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {},
+      "returned_characters": {},
+      "search_no_hits": 0
     },
     "completion_reason": "completed",
     "round": 1
