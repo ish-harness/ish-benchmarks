@@ -11,44 +11,44 @@ Repetitions: 4
       {
         "framework": "deepagents",
         "runs": 4,
-        "successful_runs": 3,
-        "success_rate_pct": 75.0,
-        "mean_correctness_checks": 37.5,
+        "successful_runs": 4,
+        "success_rate_pct": 100.0,
+        "mean_correctness_checks": 38,
         "required_correctness_checks": 38,
-        "mean_total_tokens": 11052.2,
-        "mean_wall_ms": 7236.72,
+        "mean_total_tokens": 11007.5,
+        "mean_wall_ms": 6675.776,
         "mean_model_calls": 2,
         "success_rate_wilson_95_ci_pct": [
-          30.1,
-          95.4
+          51.0,
+          100.0
         ],
         "total_tokens_iqr": [
-          10909.5,
-          11262.25
+          10917.75,
+          11141.75
         ],
         "total_tokens_mean_bootstrap_95_ci": [
-          10912.0,
-          11228.25
+          10922.5,
+          11126.25
         ],
         "wall_ms_iqr": [
-          6512.999,
-          7862.254
+          6294.398,
+          6999.88
         ],
         "wall_ms_mean_bootstrap_95_ci": [
-          6649.122,
-          7777.22
+          6313.72,
+          6980.557
         ],
-        "mean_model_latency_ms": 7103.358,
+        "mean_model_latency_ms": 6511.039,
         "model_latency_ms_mean_bootstrap_95_ci": [
-          6524.05,
-          7624.749
+          6205.584,
+          6701.82
         ],
-        "mean_framework_overhead_ms": 133.362,
+        "mean_framework_overhead_ms": 164.737,
         "framework_overhead_ms_mean_bootstrap_95_ci": [
-          98.049,
-          178.324
+          106.28,
+          279.827
         ],
-        "source_fact_grounding_rate_pct": 75.0,
+        "source_fact_grounding_rate_pct": 100.0,
         "additional_read_rate_pct": 100.0
       },
       {
@@ -58,38 +58,38 @@ Repetitions: 4
         "success_rate_pct": 100.0,
         "mean_correctness_checks": 38,
         "required_correctness_checks": 38,
-        "mean_total_tokens": 7334.8,
-        "mean_wall_ms": 7839.244,
+        "mean_total_tokens": 7362,
+        "mean_wall_ms": 7612.116,
         "mean_model_calls": 3,
         "success_rate_wilson_95_ci_pct": [
           51.0,
           100.0
         ],
         "total_tokens_iqr": [
-          7214.5,
-          7453.75
+          7278.0,
+          7479.0
         ],
         "total_tokens_mean_bootstrap_95_ci": [
-          7235.5,
-          7432.75
+          7279.0,
+          7455.0
         ],
         "wall_ms_iqr": [
-          6485.87,
-          9227.896
+          6848.477,
+          8517.736
         ],
         "wall_ms_mean_bootstrap_95_ci": [
-          6736.416,
-          8944.666
+          6880.472,
+          8343.76
         ],
-        "mean_model_latency_ms": 7691.231,
+        "mean_model_latency_ms": 7080.933,
         "model_latency_ms_mean_bootstrap_95_ci": [
-          6704.494,
-          8677.968
+          6241.717,
+          8171.907
         ],
-        "mean_framework_overhead_ms": 148.013,
+        "mean_framework_overhead_ms": 531.183,
         "framework_overhead_ms_mean_bootstrap_95_ci": [
-          30.227,
-          378.178
+          49.833,
+          1491.47
         ],
         "source_fact_grounding_rate_pct": 100.0,
         "additional_read_rate_pct": 100.0
@@ -101,38 +101,38 @@ Repetitions: 4
         "success_rate_pct": 100.0,
         "mean_correctness_checks": 38,
         "required_correctness_checks": 38,
-        "mean_total_tokens": 4171.5,
-        "mean_wall_ms": 5715.305,
+        "mean_total_tokens": 4128.8,
+        "mean_wall_ms": 5446.785,
         "mean_model_calls": 2,
         "success_rate_wilson_95_ci_pct": [
           51.0,
           100.0
         ],
         "total_tokens_iqr": [
-          4080.25,
-          4256.75
+          4059.0,
+          4195.75
         ],
         "total_tokens_mean_bootstrap_95_ci": [
-          4080.5,
-          4256.5
+          4070.0,
+          4187.5
         ],
         "wall_ms_iqr": [
-          4902.515,
-          6377.745
+          5019.037,
+          5872.257
         ],
         "wall_ms_mean_bootstrap_95_ci": [
-          5077.944,
-          6324.001
+          5054.79,
+          5836.503
         ],
-        "mean_model_latency_ms": 5635.797,
+        "mean_model_latency_ms": 5423.57,
         "model_latency_ms_mean_bootstrap_95_ci": [
-          5052.36,
-          6179.679
+          5031.427,
+          5821.452
         ],
-        "mean_framework_overhead_ms": 79.507,
+        "mean_framework_overhead_ms": 23.214,
         "framework_overhead_ms_mean_bootstrap_95_ci": [
-          14.693,
-          207.074
+          15.052,
+          39.088
         ],
         "source_fact_grounding_rate_pct": 100.0,
         "additional_read_rate_pct": 100.0
@@ -140,44 +140,44 @@ Repetitions: 4
       {
         "framework": "ish_blackboard",
         "runs": 4,
-        "successful_runs": 3,
-        "success_rate_pct": 75.0,
-        "mean_correctness_checks": 37.8,
+        "successful_runs": 4,
+        "success_rate_pct": 100.0,
+        "mean_correctness_checks": 38,
         "required_correctness_checks": 38,
-        "mean_total_tokens": 4984.5,
-        "mean_wall_ms": 5733.791,
+        "mean_total_tokens": 4977,
+        "mean_wall_ms": 5460.545,
         "mean_model_calls": 2,
         "success_rate_wilson_95_ci_pct": [
-          30.1,
-          95.4
+          51.0,
+          100.0
         ],
         "total_tokens_iqr": [
-          4895.75,
-          5057.75
+          4919.5,
+          5029.0
         ],
         "total_tokens_mean_bootstrap_95_ci": [
-          4911.5,
-          5057.5
+          4929.25,
+          5020.0
         ],
         "wall_ms_iqr": [
-          5127.584,
-          6287.236
+          5349.559,
+          5597.242
         ],
         "wall_ms_mean_bootstrap_95_ci": [
-          5241.985,
-          6196.61
+          5354.702,
+          5566.387
         ],
-        "mean_model_latency_ms": 5715.964,
+        "mean_model_latency_ms": 5443.214,
         "model_latency_ms_mean_bootstrap_95_ci": [
-          5222.485,
-          6179.382
+          5337.968,
+          5548.459
         ],
-        "mean_framework_overhead_ms": 17.827,
+        "mean_framework_overhead_ms": 17.331,
         "framework_overhead_ms_mean_bootstrap_95_ci": [
-          15.419,
-          19.768
+          16.733,
+          17.928
         ],
-        "source_fact_grounding_rate_pct": 75.0,
+        "source_fact_grounding_rate_pct": 100.0,
         "additional_read_rate_pct": 100.0
       },
       {
@@ -187,38 +187,38 @@ Repetitions: 4
         "success_rate_pct": 100.0,
         "mean_correctness_checks": 38,
         "required_correctness_checks": 38,
-        "mean_total_tokens": 5812.2,
-        "mean_wall_ms": 8376.19,
+        "mean_total_tokens": 5762.8,
+        "mean_wall_ms": 7715.427,
         "mean_model_calls": 3,
         "success_rate_wilson_95_ci_pct": [
           51.0,
           100.0
         ],
         "total_tokens_iqr": [
-          5709.75,
-          5939.0
+          5741.25,
+          5789.5
         ],
         "total_tokens_mean_bootstrap_95_ci": [
-          5717.5,
-          5911.5
+          5741.5,
+          5789.25
         ],
         "wall_ms_iqr": [
-          7479.028,
-          9466.014
+          7183.18,
+          8623.253
         ],
         "wall_ms_mean_bootstrap_95_ci": [
-          7605.372,
-          9339.669
+          7185.878,
+          8548.965
         ],
-        "mean_model_latency_ms": 8219.419,
+        "mean_model_latency_ms": 7381.502,
         "model_latency_ms_mean_bootstrap_95_ci": [
-          7576.171,
-          8929.932
+          7159.91,
+          7603.094
         ],
-        "mean_framework_overhead_ms": 156.77,
+        "mean_framework_overhead_ms": 333.925,
         "framework_overhead_ms_mean_bootstrap_95_ci": [
-          25.678,
-          410.074
+          25.32,
+          949.533
         ],
         "source_fact_grounding_rate_pct": 100.0,
         "additional_read_rate_pct": 100.0

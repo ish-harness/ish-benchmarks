@@ -25,26 +25,25 @@ This is a controlled internal code-editing workload, not an official benchmark l
 ## Running
 
 ```sh
-export ISH_WHEEL=/path/to/target/wheels/ish-0.1.0-cp310-abi3-macosx_11_0_arm64.whl
-uv sync
-uv pip install --python .venv/bin/python "$ISH_WHEEL"
+uv sync --frozen --python 3.13
+uv pip install --python .venv/bin/python ish-harness==0.2.1   # ish is installed separately
 uv run --no-sync python run.py
 ```
 
 <!-- latest-mean-metrics:start -->
 ## Latest mean tokens, wall time, residual
 
-🟩 marks the lowest mean token usage or residual; wall time is not winner-highlighted.
+🟩 marks a supported winner only: all runs correct and a 95% bootstrap interval for the mean strictly below every other all-correct framework. No mark means no clear winner.
 
 Latest saved result summary; means are across four repetitions per framework.
 
 | Framework | Mean token usage | Mean wall time (ms) | Mean residual (ms) |
 |---|---:|---:|---:|
-| ISh | 🟩 **9,235.0** | 8,034.6 | 98.4 |
-| ISh Blackboard | 13,085.8 | 7,991.1 | 108.1 |
-| LangChain ReAct | 10,338.2 | 8,151.9 | 261.2 |
-| DeepAgents | 25,466.2 | 9,943.2 | 181.3 |
-| Google ADK | 10,107.2 | 8,028.6 | 🟩 **95.7** |
+| ISh | 10,179.5 | 6,595.7 | 111.4 |
+| ISh Blackboard | 14,568.0 | 9,020.5 | 111.6 |
+| LangChain ReAct | 11,905.8 | 8,703.8 | 898.5 |
+| DeepAgents | 26,184.8 | 10,821.9 | 220.6 |
+| Google ADK | 10,971.0 | 7,735.4 | 593.0 |
 
 
 ### How to interpret these means

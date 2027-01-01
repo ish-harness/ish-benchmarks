@@ -4,12 +4,11 @@ Compare the native ISh runtime with its Blackboard configuration using determini
 
 `run.py` owns the shared prompt, fixtures, correctness contract, timing, aggregation, and result writing. `ish_agent.py` and `ish_blackboard_agent.py` build the compared agents. The Blackboard condition uses the same deterministic replay and controls with an empty context; it measures the additional native configuration cost, not Blackboard retrieval quality.
 
-Set `ISH_WHEEL` to the platform-compatible wheel built from `sdks/python` (the package named `ish` on PyPI is unrelated), then run:
+ISh is installed separately from PyPI as `ish-harness` (import name `ish`), then run:
 
 ```sh
-export ISH_WHEEL=/path/to/platform-compatible/ish.whl
-uv sync
-uv pip install --python .venv/bin/python "$ISH_WHEEL"
+uv sync --frozen
+uv pip install --python .venv/bin/python ish-harness==0.2.1
 uv run --no-sync python run.py
 ```
 
@@ -18,14 +17,14 @@ The benchmark uses no network or persistence, interleaves paired implementations
 <!-- latest-mean-metrics:start -->
 ## Latest mean tokens, wall time, residual
 
-🟩 marks the lowest mean residual; wall time is not winner-highlighted.
+🟩 marks a supported winner only: all runs correct and a 95% bootstrap interval for the mean strictly below every other all-correct framework. No mark means no clear winner.
 
 Deterministic local replay; no model calls, so token usage is unavailable and mean wall time equals measured residual. The displayed ISh and Blackboard means are from the saved 200-repetition run.
 
 | Framework | Mean token usage | Mean wall time (ms) | Mean residual (ms) |
 |---|---:|---:|---:|
-| ISh | — | 0.3185 | 🟩 **0.3185** |
-| ISh Blackboard | — | 0.4214 | 0.4214 |
+| ISh | — | 2.5080 | 🟩 **2.5080** |
+| ISh Blackboard | — | 4.2790 | 4.2790 |
 
 
 ### How to interpret these means

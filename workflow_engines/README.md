@@ -8,12 +8,11 @@ Compare native dependency workflows with identical task prompts and fixtures.
 
 All workflows use the same model endpoint, medium reasoning effort, omitted temperature, 1,024-token output ceiling, zero retries, 180-second request timeout, and nine-call ceiling per workflow. The workflow structures remain framework-native; stage task text is supplied as user input and each adapter receives the exact shared system instruction.
 
-Set `ISH_WHEEL` to the platform-compatible wheel built from `sdks/python` (the package named `ish` on PyPI is unrelated), then install dependencies and the wheel:
+ISH is installed separately from PyPI as `ish-harness==0.2.1` (import name `ish`; the pre-release `ish` 0.1.0 must not be installed):
 
 ```sh
-export ISH_WHEEL=/path/to/platform-compatible/ish.whl
-uv sync
-uv pip install --python .venv/bin/python "$ISH_WHEEL"
+uv sync --frozen --python 3.13
+uv pip install --python .venv/bin/python ish-harness==0.2.1
 ```
 
 Configure `AZURE_AI_ENDPOINT`, `AZURE_AI_KEY`, and `AZURE_AI_MODEL` in this module's `.env` or the process environment. To load the repository root `.env` explicitly, run `uv run --no-sync --env-file ../../.env python run.py`; with a module `.env` or exported variables, use `uv run --no-sync python run.py`. Results are written under `results/`.
@@ -21,16 +20,16 @@ Configure `AZURE_AI_ENDPOINT`, `AZURE_AI_KEY`, and `AZURE_AI_MODEL` in this modu
 <!-- latest-mean-metrics:start -->
 ## Latest mean tokens, wall time, residual
 
-🟩 marks the lowest mean token usage or residual; wall time is not winner-highlighted.
+🟩 marks a supported winner only: all runs correct and a 95% bootstrap interval for the mean strictly below every other all-correct framework. No mark means no clear winner.
 
 Latest saved result summary; means are across four repetitions per framework.
 
 | Framework | Mean token usage | Mean wall time (ms) | Mean residual (ms) |
 |---|---:|---:|---:|
-| ISh | 🟩 **1,109.5** | 7,443.7 | 🟩 **8.0** |
-| ISh Blackboard | 3,899.0 | 8,083.2 | 9.0 |
-| Google ADK | 1,144.0 | 6,357.9 | 26.4 |
-| LangGraph | 1,367.5 | 7,268.5 | 18.4 |
+| ISh | 🟩 **1,128.8** | 6,151.1 | 25.6 |
+| ISh Blackboard | 4,132.8 | 6,968.2 | 23.9 |
+| Google ADK | 1,145.2 | 6,473.4 | 83.0 |
+| LangGraph | 1,383.2 | 7,585.2 | 17.6 |
 
 
 ### How to interpret these means

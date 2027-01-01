@@ -1,0 +1,4134 @@
+[
+  {
+    "task_id": "670aac92bb02136c067d218a",
+    "domain": "Single-Document QA",
+    "sub_domain": "Detective",
+    "framework": "ish_blackboard",
+    "target": "D",
+    "correct": false,
+    "total_tokens": 79628,
+    "reasoning_tokens": 317,
+    "model_calls": 7,
+    "tool_calls": 8,
+    "wall_ms": 10085.116874892265,
+    "model_ms": 9927.029249,
+    "overhead_ms": 158.08762589226535,
+    "error": "",
+    "answer_preview": "Becca DiNuzio and Greg Barney live in a third-floor apartment, explicitly described as \u201ca third-floor unit.\u201d The correct answer is (C).",
+    "full_answer": "Becca DiNuzio and Greg Barney live in a third-floor apartment, explicitly described as \u201ca third-floor unit.\u201d The correct answer is (C).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 370,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 561248
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 7,
+        "read_document_lines": 1
+      },
+      "returned_characters": {
+        "search_document": 62965,
+        "read_document_lines": 20201
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "67286634bb02136c067d91f0",
+    "domain": "Long In-context Learning",
+    "sub_domain": "Many-shot learning",
+    "framework": "ish_blackboard",
+    "target": "D",
+    "correct": true,
+    "total_tokens": 200267,
+    "reasoning_tokens": 1764,
+    "model_calls": 14,
+    "tool_calls": 15,
+    "wall_ms": 31312.069416977465,
+    "model_ms": 31211.544999,
+    "overhead_ms": 100.5244179774636,
+    "error": "",
+    "answer_preview": "The correct answer is (D).",
+    "full_answer": "The correct answer is (D).",
+    "blackboard_telemetry": {
+      "format": "json",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 1599,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 627099
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 14
+      },
+      "returned_characters": {
+        "search_document": 95135
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f40b9c821e116aacb30a99",
+    "domain": "Multi-Document QA",
+    "sub_domain": "Financial",
+    "framework": "ish_blackboard",
+    "target": "C",
+    "correct": false,
+    "total_tokens": 33719,
+    "reasoning_tokens": 243,
+    "model_calls": 4,
+    "tool_calls": 12,
+    "wall_ms": 9508.682707790285,
+    "model_ms": 9037.233124,
+    "overhead_ms": 471.44958379028503,
+    "error": "",
+    "answer_preview": "The reports state that Blackstone\u2019s Total Assets Under Management increased from $974.7 billion at the beginning of 2023 (the 2022 year-end balance) to $1.0 tri",
+    "full_answer": "The reports state that Blackstone\u2019s Total Assets Under Management increased from $974.7 billion at the beginning of 2023 (the 2022 year-end balance) to $1.0 trillion at the end of 2023. Thus, the claim in B that total assets decreased is false. The other statements are supported by the reports, including the impact of interest rates, geopolitical conditions, and fair-value changes on fees and performance revenues.\n\nThe correct answer is (B).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 4875,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 1949665
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 4,
+        "read_document_lines": 8
+      },
+      "returned_characters": {
+        "search_document": 23359,
+        "read_document_lines": 41773
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66ec2df6821e116aacb1bb7b",
+    "domain": "Long In-context Learning",
+    "sub_domain": "User guide QA",
+    "framework": "ish_blackboard",
+    "target": "C",
+    "correct": false,
+    "total_tokens": 9879,
+    "reasoning_tokens": 27,
+    "model_calls": 4,
+    "tool_calls": 9,
+    "wall_ms": 5192.423542030156,
+    "model_ms": 5121.513791,
+    "overhead_ms": 70.90975103015535,
+    "error": "",
+    "answer_preview": "The manual states that the WAYPOINT fields let you cycle through created waypoints; the left field shows the selected waypoint, the right field shows the total ",
+    "full_answer": "The manual states that the WAYPOINT fields let you cycle through created waypoints; the left field shows the selected waypoint, the right field shows the total number, and the selected waypoint is highlighted in yellow on the map. Therefore, the correct answer is (C).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 3019,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 463484
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 5,
+        "read_document_lines": 4
+      },
+      "returned_characters": {
+        "search_document": 9255,
+        "read_document_lines": 5064
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f920d8bb02136c067c4b81",
+    "domain": "Single-Document QA",
+    "sub_domain": "Literary",
+    "framework": "ish_blackboard",
+    "target": "C",
+    "correct": true,
+    "total_tokens": 16787,
+    "reasoning_tokens": 72,
+    "model_calls": 3,
+    "tool_calls": 5,
+    "wall_ms": 4549.885333981365,
+    "model_ms": 4501.203292,
+    "overhead_ms": 48.68204198136482,
+    "error": "",
+    "answer_preview": "The frequent cholera outbreaks parallel the symptoms and devastating effects of love, portraying love as dangerous and uncontrollable. The correct answer is (C)",
+    "full_answer": "The frequent cholera outbreaks parallel the symptoms and devastating effects of love, portraying love as dangerous and uncontrollable. The correct answer is (C).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 301,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 6180,
+      "search_calls": 1,
+      "search_no_hits": 0,
+      "source_characters": 382774
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 1,
+        "read_document_lines": 3
+      },
+      "returned_characters": {
+        "search_document": 8995,
+        "read_document_lines": 40983
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66eefe85821e116aacb228dc",
+    "domain": "Multi-Document QA",
+    "sub_domain": "Academic",
+    "framework": "ish_blackboard",
+    "target": "A",
+    "correct": true,
+    "total_tokens": 87891,
+    "reasoning_tokens": 497,
+    "model_calls": 7,
+    "tool_calls": 15,
+    "wall_ms": 12973.837167024612,
+    "model_ms": 12935.186501,
+    "overhead_ms": 38.65066602461229,
+    "error": "",
+    "answer_preview": "The incorrect statement is A. The first article uses culling to remove visually unimportant grass blades and dynamic tessellation for level of detail, whereas t",
+    "full_answer": "The incorrect statement is A. The first article uses culling to remove visually unimportant grass blades and dynamic tessellation for level of detail, whereas the second article identifies LOD and culling as future optimization work rather than using an LOD algorithm in its current method.\n\nThe correct answer is (A).",
+    "blackboard_telemetry": {
+      "format": "markdown",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 77,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 8995,
+      "search_calls": 1,
+      "search_no_hits": 0,
+      "source_characters": 118549
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 9,
+        "read_document_lines": 3
+      },
+      "returned_characters": {
+        "search_document": 75715,
+        "read_document_lines": 12871
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "670fbb78bb02136c067d2cd3",
+    "domain": "Single-Document QA",
+    "sub_domain": "Detective",
+    "framework": "ish_blackboard",
+    "target": "B",
+    "correct": false,
+    "total_tokens": 139343,
+    "reasoning_tokens": 529,
+    "model_calls": 9,
+    "tool_calls": 20,
+    "wall_ms": 16595.615915954113,
+    "model_ms": 16435.737126,
+    "overhead_ms": 159.87878995411302,
+    "error": "",
+    "answer_preview": "The evidence points to Taku Koyama: he supplied Kyouko with the nighttime password, the death message appears to identify him, and he had the access and opportu",
+    "full_answer": "The evidence points to Taku Koyama: he supplied Kyouko with the nighttime password, the death message appears to identify him, and he had the access and opportunity to enter the library later and silence Kyouko as a witness. Uehashi and Kuwajima are treated as suspicious but effectively excluded, while Miyoko lacks comparable evidence.\n\nThe correct answer is (C).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 1680,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 425156
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 12,
+        "read_document_lines": 8
+      },
+      "returned_characters": {
+        "search_document": 21697,
+        "read_document_lines": 71404
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66ebd5125a08c7b9b35e0616",
+    "domain": "Single-Document QA",
+    "sub_domain": "Legal",
+    "framework": "ish_blackboard",
+    "target": "C",
+    "correct": false,
+    "total_tokens": 37281,
+    "reasoning_tokens": 196,
+    "model_calls": 6,
+    "tool_calls": 9,
+    "wall_ms": 8616.711791604757,
+    "model_ms": 8574.370334000001,
+    "overhead_ms": 42.341457604756215,
+    "error": "",
+    "answer_preview": "The article argues that a lawyer is a \u201climited-purpose friend\u201d whose role is to adopt the client\u2019s legal interests as their own, thereby protecting the client\u2019s",
+    "full_answer": "The article argues that a lawyer is a \u201climited-purpose friend\u201d whose role is to adopt the client\u2019s legal interests as their own, thereby protecting the client\u2019s autonomy within the law. This friendship analogy provides the moral foundation for professional loyalty and answers criticisms of lawyers\u2019 ethics.\n\nThe correct answer is (A).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 358,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 2678,
+      "search_calls": 2,
+      "search_no_hits": 0,
+      "source_characters": 85956
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "read_document_lines": 7
+      },
+      "returned_characters": {
+        "read_document_lines": 39002
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66fcf8dfbb02136c067c92cc",
+    "domain": "Long In-context Learning",
+    "sub_domain": "New language translation",
+    "framework": "ish_blackboard",
+    "target": "C",
+    "correct": true,
+    "total_tokens": 24856,
+    "reasoning_tokens": 492,
+    "model_calls": 5,
+    "tool_calls": 10,
+    "wall_ms": 10862.198291812092,
+    "model_ms": 10667.486292,
+    "overhead_ms": 194.71199981209247,
+    "error": "",
+    "answer_preview": "`an` means \u201cI,\u201d `mat` is the 3sg object \u201chim,\u201d `sirie` means \u201corder,\u201d and `met` means \u201cthat\u201d in object position. Thus, the sentence means: \u201cI ordered him to get",
+    "full_answer": "`an` means \u201cI,\u201d `mat` is the 3sg object \u201chim,\u201d `sirie` means \u201corder,\u201d and `met` means \u201cthat\u201d in object position. Thus, the sentence means: \u201cI ordered him to get that; then he got something else.\u201d\n\nThe correct answer is (C).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 4751,
+      "inspect_calls": 0,
+      "read_calls": 2,
+      "returned_characters": 27016,
+      "search_calls": 18,
+      "search_no_hits": 1,
+      "source_characters": 1000530
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {},
+      "returned_characters": {},
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f14c70821e116aacb271ee",
+    "domain": "Multi-Document QA",
+    "sub_domain": "Academic",
+    "framework": "ish_blackboard",
+    "target": "C",
+    "correct": false,
+    "total_tokens": 19964,
+    "reasoning_tokens": 331,
+    "model_calls": 4,
+    "tool_calls": 11,
+    "wall_ms": 7419.596707914025,
+    "model_ms": 7385.1957090000005,
+    "overhead_ms": 34.40099891402406,
+    "error": "",
+    "answer_preview": "DAIR-V2X consists of real-world measurements from vehicle and infrastructure sensors and explicitly addresses temporal asynchrony caused by asynchronous trigger",
+    "full_answer": "DAIR-V2X consists of real-world measurements from vehicle and infrastructure sensors and explicitly addresses temporal asynchrony caused by asynchronous triggering and transmission delays. V2X-Sim is simulated and provides well-synchronized sensor streams. Thus, the correct choice is B.\n\nThe correct answer is (B).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 494,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 86592
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 7,
+        "read_document_lines": 4
+      },
+      "returned_characters": {
+        "search_document": 7073,
+        "read_document_lines": 24642
+      },
+      "search_no_hits": 3
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f36490821e116aacb2cc22",
+    "domain": "Single-Document QA",
+    "sub_domain": "Financial",
+    "framework": "ish_blackboard",
+    "target": "D",
+    "correct": false,
+    "total_tokens": 42146,
+    "reasoning_tokens": 795,
+    "model_calls": 10,
+    "tool_calls": 9,
+    "wall_ms": 16213.879666756839,
+    "model_ms": 16180.051209000001,
+    "overhead_ms": 33.82845775683745,
+    "error": "",
+    "answer_preview": "The report describes establishing specialized courts, including intellectual property, financial, and Internet courts, while accelerating the construction of in",
+    "full_answer": "The report describes establishing specialized courts, including intellectual property, financial, and Internet courts, while accelerating the construction of intelligent courts. The correct answer is (B).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 725,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 11314,
+      "search_calls": 5,
+      "search_no_hits": 0,
+      "source_characters": 163356
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "read_document_lines": 3
+      },
+      "returned_characters": {
+        "read_document_lines": 14549
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "672464aebb02136c067d73e6",
+    "domain": "Single-Document QA",
+    "sub_domain": "Event ordering",
+    "framework": "ish_blackboard",
+    "target": "D",
+    "correct": true,
+    "total_tokens": 30982,
+    "reasoning_tokens": 464,
+    "model_calls": 4,
+    "tool_calls": 9,
+    "wall_ms": 8222.863375209272,
+    "model_ms": 8148.79146,
+    "overhead_ms": 74.07191520927154,
+    "error": "",
+    "answer_preview": "The sequence is:  2. Greta declines the variety show. 4. She reminisces about Helen\u2019s support at the Seattle performance. 3. Ben confronts her about the engagem",
+    "full_answer": "The sequence is:\n\n2. Greta declines the variety show.\n4. She reminisces about Helen\u2019s support at the Seattle performance.\n3. Ben confronts her about the engagement article.\n1. Ben leaves the cruise at an Alaskan port to be with his daughter.\n\nThe correct answer is (D).",
+    "blackboard_telemetry": {
+      "format": "json",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 279,
+      "inspect_calls": 1,
+      "read_calls": 0,
+      "returned_characters": 22720,
+      "search_calls": 4,
+      "search_no_hits": 0,
+      "source_characters": 479543
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 4
+      },
+      "returned_characters": {
+        "search_document": 28829
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66faafd9bb02136c067c74a8",
+    "domain": "Long In-context Learning",
+    "sub_domain": "User guide QA",
+    "framework": "ish_blackboard",
+    "target": "B",
+    "correct": false,
+    "total_tokens": 50083,
+    "reasoning_tokens": 399,
+    "model_calls": 5,
+    "tool_calls": 10,
+    "wall_ms": 10737.982416059822,
+    "model_ms": 10002.474375,
+    "overhead_ms": 735.5080410598221,
+    "error": "",
+    "answer_preview": "The amount was understated by 2,700 yuan (3,000 \u2212 300), so the accountant should record an additional 2,700 yuan using the supplementary registration method.  T",
+    "full_answer": "The amount was understated by 2,700 yuan (3,000 \u2212 300), so the accountant should record an additional 2,700 yuan using the supplementary registration method.\n\nThe correct answer is (C).",
+    "blackboard_telemetry": {
+      "format": "markdown",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 1567,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 2435888
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 10
+      },
+      "returned_characters": {
+        "search_document": 81071
+      },
+      "search_no_hits": 1
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "67040276bb02136c067cd8ae",
+    "domain": "Single-Document QA",
+    "sub_domain": "Legal",
+    "framework": "ish_blackboard",
+    "target": "B",
+    "correct": false,
+    "total_tokens": 9820,
+    "reasoning_tokens": 144,
+    "model_calls": 3,
+    "tool_calls": 7,
+    "wall_ms": 6395.067124627531,
+    "model_ms": 6369.625,
+    "overhead_ms": 25.442124627530575,
+    "error": "",
+    "answer_preview": "The document supports a contextual and interpretive reconciliation rather than an outright abolition of the Qur\u2019\u0101nic framework. It distinguishes fixed ritual pr",
+    "full_answer": "The document supports a contextual and interpretive reconciliation rather than an outright abolition of the Qur\u2019\u0101nic framework. It distinguishes fixed ritual provisions from human-relational matters, where *ijtih\u0101d*, *qiy\u0101s*, consensus, juristic preference, and public welfare may permit reinterpretation according to changing social conditions. It specifically recognizes that women may now act as household providers and make substantial economic contributions, challenging patriarchal assumptions underlying the traditional allocation of responsibilities.\n\nAccordingly, feminist perspectives could inform a nuanced interpretation in which legal remedies\u2014such as *hibah* (voluntary gifts) during a parent\u2019s lifetime or an additional inheritance share where a male heir has failed to fulfil his support obligations\u2014are applied in light of the heirs\u2019 actual socio-economic circumstances. This approach preserves Islamic legal objectives while addressing substantive inequality.\n\nSuch reconciliation could encourage legal reforms, judicial discretion, and supplementary provisions that support women who assume provider roles. Socially, it would challenge the assumption that men are always economic providers and women are dependent recipients, while educational programs and public discussion could help transform patriarchal attitudes. The approach is therefore gradual, contextual, and attentive to Malaysia\u2019s multicultural and Islamic legal setting, rather than demanding a complete rejection of established law.\n\nThe correct answer is (D).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 227,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 56031
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 3,
+        "read_document_lines": 4
+      },
+      "returned_characters": {
+        "search_document": 4186,
+        "read_document_lines": 19937
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66eae4de5a08c7b9b35dd12d",
+    "domain": "Single-Document QA",
+    "sub_domain": "Academic",
+    "framework": "ish_blackboard",
+    "target": "C",
+    "correct": true,
+    "total_tokens": 10599,
+    "reasoning_tokens": 203,
+    "model_calls": 3,
+    "tool_calls": 8,
+    "wall_ms": 5895.279833115637,
+    "model_ms": 5871.821792,
+    "overhead_ms": 23.45804111563757,
+    "error": "",
+    "answer_preview": "The essay mentions segmenting and labeling objects with SoM, handling high-level long-horizon instructions, and generating 6-DoF poses with higher success than ",
+    "full_answer": "The essay mentions segmenting and labeling objects with SoM, handling high-level long-horizon instructions, and generating 6-DoF poses with higher success than VoxPoser. However, it identifies accurate 3D grounding and continuous coordinate outputs as limitations of current VLMs, not an achieved ability.\n\nThe correct answer is (C).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 294,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 57668
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 4,
+        "read_document_lines": 4
+      },
+      "returned_characters": {
+        "search_document": 5139,
+        "read_document_lines": 22416
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "671b99e5bb02136c067d583d",
+    "domain": "Long-dialogue History Understanding",
+    "sub_domain": "Dialogue history QA",
+    "framework": "ish_blackboard",
+    "target": "C",
+    "correct": false,
+    "total_tokens": 9245,
+    "reasoning_tokens": 72,
+    "model_calls": 3,
+    "tool_calls": 4,
+    "wall_ms": 4221.475707832724,
+    "model_ms": 4154.850749,
+    "overhead_ms": 66.62495883272368,
+    "error": "",
+    "answer_preview": "The document says business casual to formal attire is usually appropriate for a master's graduation ceremony, making business casual the most likely choice. The",
+    "full_answer": "The document says business casual to formal attire is usually appropriate for a master's graduation ceremony, making business casual the most likely choice. The correct answer is (B).",
+    "blackboard_telemetry": {
+      "format": "json",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 1207,
+      "inspect_calls": 1,
+      "read_calls": 0,
+      "returned_characters": 782,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 549961
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {},
+      "returned_characters": {},
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66ec3aff821e116aacb1c52e",
+    "domain": "Single-Document QA",
+    "sub_domain": "Literary",
+    "framework": "ish_blackboard",
+    "target": "D",
+    "correct": true,
+    "total_tokens": 158263,
+    "reasoning_tokens": 1643,
+    "model_calls": 10,
+    "tool_calls": 20,
+    "wall_ms": 23044.78208394721,
+    "model_ms": 22957.471336,
+    "overhead_ms": 87.3107479472128,
+    "error": "",
+    "answer_preview": "The document explains that the Daubreuils learned of Renauld\u2019s plan and acted to exploit it. Bella Duveen\u2019s confession was not genuine, and Mrs. Renauld did gri",
+    "full_answer": "The document explains that the Daubreuils learned of Renauld\u2019s plan and acted to exploit it. Bella Duveen\u2019s confession was not genuine, and Mrs. Renauld did grieve deeply for her husband. Therefore, the true statement is D.\n\nThe correct answer is (D).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 1558,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 329526
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 10,
+        "read_document_lines": 10
+      },
+      "returned_characters": {
+        "search_document": 16393,
+        "read_document_lines": 64712
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f3f46f821e116aacb2ff5d",
+    "domain": "Multi-Document QA",
+    "sub_domain": "Governmental",
+    "framework": "ish_blackboard",
+    "target": "B",
+    "correct": true,
+    "total_tokens": 24690,
+    "reasoning_tokens": 726,
+    "model_calls": 4,
+    "tool_calls": 12,
+    "wall_ms": 11224.936708807945,
+    "model_ms": 11050.000457999999,
+    "overhead_ms": 174.93625080794664,
+    "error": "",
+    "answer_preview": "The EIPA establishes direct criminal accountability: entities violating the Act or its regulations may face fines of up to $250,000, imprisonment, or both, with",
+    "full_answer": "The EIPA establishes direct criminal accountability: entities violating the Act or its regulations may face fines of up to $250,000, imprisonment, or both, with indictable offences carrying imprisonment of up to ten years (s. 19). It also requires customs officers to verify compliance before permitting imports, exports, or transfers (s. 24) and applies customs enforcement powers such as detention and seizure (s. 25).\n\nBy contrast, Customs and Trade Regulations generally support cross-border trade administration and may provide exemptions or special treatment in specified circumstances, including arrangements connected to international trade. Thus, the EIPA prioritizes deterrence and enforcement for sensitive goods, while the customs framework places greater emphasis on facilitating legitimate trade without eliminating accountability.\n\nThe correct answer is (B).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 4275,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 880670
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 7,
+        "read_document_lines": 5
+      },
+      "returned_characters": {
+        "search_document": 10463,
+        "read_document_lines": 23717
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f2a4e3821e116aacb2a49b",
+    "domain": "Long In-context Learning",
+    "sub_domain": "New language translation",
+    "framework": "ish_blackboard",
+    "target": "B",
+    "correct": true,
+    "total_tokens": 78137,
+    "reasoning_tokens": 321,
+    "model_calls": 6,
+    "tool_calls": 12,
+    "wall_ms": 13714.553417172283,
+    "model_ms": 13030.401,
+    "overhead_ms": 684.1524171722831,
+    "error": "",
+    "answer_preview": "\u8bcd\u5178\u8bc1\u636e\u8868\u660e\uff1a  - **sien** = \u5148\uff0c**youq** = \u4f4f/\u5728\uff0c**hekdiemq** = \u5ba2\u5e97/\u5ba2\u6808\uff1b - **seizdoeng** = \u51ac\u5929\uff0c**maqhuz** = \u9887/\u76f8\u5f53\uff0c**nyungz** = \u868a\u5b50\uff1b - **lij** = \u4ecd\u7136\uff0c**doeklaeng** = \u540e\u6765\uff0c**denz** ",
+    "full_answer": "\u8bcd\u5178\u8bc1\u636e\u8868\u660e\uff1a\n\n- **sien** = \u5148\uff0c**youq** = \u4f4f/\u5728\uff0c**hekdiemq** = \u5ba2\u5e97/\u5ba2\u6808\uff1b\n- **seizdoeng** = \u51ac\u5929\uff0c**maqhuz** = \u9887/\u76f8\u5f53\uff0c**nyungz** = \u868a\u5b50\uff1b\n- **lij** = \u4ecd\u7136\uff0c**doeklaeng** = \u540e\u6765\uff0c**denz** = \u68c9\u88ab\uff1b\n- **daengx ndang** = \u5168\u8eab\uff0c**naj** = \u8138\uff0c**song congh** = \u4e24\u4e2a\u6d1e\uff0c**heiq** = \u547c\u5438\u3002\n\n\u56e0\u6b64\uff0c\u6700\u7b26\u5408\u539f\u53e5\u7684\u662f B\u3002  \nThe correct answer is (B).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 4008,
+      "inspect_calls": 1,
+      "read_calls": 0,
+      "returned_characters": 63513,
+      "search_calls": 40,
+      "search_no_hits": 7,
+      "source_characters": 2531634
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {},
+      "returned_characters": {},
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "6703933bbb02136c067ccd78",
+    "domain": "Single-Document QA",
+    "sub_domain": "Literary",
+    "framework": "ish_blackboard",
+    "target": "B",
+    "correct": true,
+    "total_tokens": 6236,
+    "reasoning_tokens": 124,
+    "model_calls": 3,
+    "tool_calls": 4,
+    "wall_ms": 3999.473957810551,
+    "model_ms": 3966.494084,
+    "overhead_ms": 32.979873810551,
+    "error": "",
+    "answer_preview": "Ellen marries Mr. O\u2019Hara after learning that the man she loved, Philippe, had died. Heartbroken, she decides to marry Gerald rather than return to her family or",
+    "full_answer": "Ellen marries Mr. O\u2019Hara after learning that the man she loved, Philippe, had died. Heartbroken, she decides to marry Gerald rather than return to her family or enter a convent.\n\nThe correct answer is (B).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 755,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 124095
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 3,
+        "read_document_lines": 1
+      },
+      "returned_characters": {
+        "search_document": 3772,
+        "read_document_lines": 6028
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f659a8bb02136c067c1d68",
+    "domain": "Long Structured Data Understanding",
+    "sub_domain": "Table QA",
+    "framework": "ish_blackboard",
+    "target": "A",
+    "correct": false,
+    "total_tokens": 42354,
+    "reasoning_tokens": 851,
+    "model_calls": 5,
+    "tool_calls": 10,
+    "wall_ms": 10486.91612528637,
+    "model_ms": 10419.996875,
+    "overhead_ms": 66.91925028636979,
+    "error": "",
+    "answer_preview": "The document identifies \u201cAsset Purchases\u201d in connection with bank lending and security holdings, and asset purchases are a direct monetary-policy implementation",
+    "full_answer": "The document identifies \u201cAsset Purchases\u201d in connection with bank lending and security holdings, and asset purchases are a direct monetary-policy implementation operation. The correct answer is (D).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 783,
+      "inspect_calls": 1,
+      "read_calls": 0,
+      "returned_characters": 577,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 513588
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 9
+      },
+      "returned_characters": {
+        "search_document": 44848
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f55d66821e116aacb33734",
+    "domain": "Single-Document QA",
+    "sub_domain": "Academic",
+    "framework": "ish_blackboard",
+    "target": "D",
+    "correct": false,
+    "total_tokens": 24862,
+    "reasoning_tokens": 799,
+    "model_calls": 6,
+    "tool_calls": 11,
+    "wall_ms": 13752.297415863723,
+    "model_ms": 13703.4905,
+    "overhead_ms": 48.80691586372268,
+    "error": "",
+    "answer_preview": "The article describes a randomized field experiment using 20 otherwise identical Airbnb guest accounts, differing only by names signaling race and gender. Hosts",
+    "full_answer": "The article describes a randomized field experiment using 20 otherwise identical Airbnb guest accounts, differing only by names signaling race and gender. Hosts were randomly assigned accounts, and inquiries concerned weekends approximately eight weeks in the future for listings shown as available (lines 362\u2013373). Although the article tested five cities\u2014not ten\u2014the core experimental-method description corresponds to Choice B. The other choices misstate the use of Mechanical Turk, the response-category analysis, or the purpose of collecting past reviews.\n\nThe correct answer is (B).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 418,
+      "inspect_calls": 0,
+      "read_calls": 4,
+      "returned_characters": 26556,
+      "search_calls": 6,
+      "search_no_hits": 0,
+      "source_characters": 66137
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {},
+      "returned_characters": {},
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "67237d8ebb02136c067d6c06",
+    "domain": "Long Structured Data Understanding",
+    "sub_domain": "Knowledge graph reasoning",
+    "framework": "ish_blackboard",
+    "target": "C",
+    "correct": true,
+    "total_tokens": 22897,
+    "reasoning_tokens": 49,
+    "model_calls": 2,
+    "tool_calls": 2,
+    "wall_ms": 3077.8353326022625,
+    "model_ms": 2776.735584,
+    "overhead_ms": 301.0997486022625,
+    "error": "",
+    "answer_preview": "The document identifies Q179424 as County Donegal with licence plate code DL, and Q181862 as County Clare with ISO 3166-2 code IE-CE. Therefore, both apply.  Th",
+    "full_answer": "The document identifies Q179424 as County Donegal with licence plate code DL, and Q181862 as County Clare with ISO 3166-2 code IE-CE. Therefore, both apply.\n\nThe correct answer is (C).",
+    "blackboard_telemetry": {
+      "format": "json",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 984,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 8995,
+      "search_calls": 1,
+      "search_no_hits": 0,
+      "source_characters": 1528126
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {},
+      "returned_characters": {},
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66fb6d71bb02136c067c7c34",
+    "domain": "Multi-Document QA",
+    "sub_domain": "Legal",
+    "framework": "ish_blackboard",
+    "target": "B",
+    "correct": true,
+    "total_tokens": 7241,
+    "reasoning_tokens": 219,
+    "model_calls": 5,
+    "tool_calls": 5,
+    "wall_ms": 6775.033582933247,
+    "model_ms": 6751.377126,
+    "overhead_ms": 23.656456933246773,
+    "error": "",
+    "answer_preview": "The correct answer is (B).",
+    "full_answer": "The correct answer is (B).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 656,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 4040,
+      "search_calls": 3,
+      "search_no_hits": 0,
+      "source_characters": 122781
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 1,
+        "read_document_lines": 1
+      },
+      "returned_characters": {
+        "search_document": 109,
+        "read_document_lines": 3494
+      },
+      "search_no_hits": 1
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f599ef821e116aacb34099",
+    "domain": "Multi-Document QA",
+    "sub_domain": "Academic",
+    "framework": "ish_blackboard",
+    "target": "B",
+    "correct": false,
+    "total_tokens": 31433,
+    "reasoning_tokens": 289,
+    "model_calls": 3,
+    "tool_calls": 8,
+    "wall_ms": 8600.382416974753,
+    "model_ms": 8562.764874,
+    "overhead_ms": 37.61754297475272,
+    "error": "",
+    "answer_preview": "The document states that ETHOS-based testing prompts the model to classify text with \u201cYes\u201d or \u201cNo,\u201d specifically asking whether a passage is sexist or racist. T",
+    "full_answer": "The document states that ETHOS-based testing prompts the model to classify text with \u201cYes\u201d or \u201cNo,\u201d specifically asking whether a passage is sexist or racist. The other choices mischaracterize the testing formats or bias categories: CrowS-Pairs uses paired sentences, and ETHOS\u2019s selected evaluation focuses on racist and sexist statements rather than all three listed areas.\n\nThe correct answer is (C).",
+    "blackboard_telemetry": {
+      "format": "markdown",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 109,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 166136
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 8
+      },
+      "returned_characters": {
+        "search_document": 59566
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66fbab85bb02136c067c81dc",
+    "domain": "Multi-Document QA",
+    "sub_domain": "Multi-news",
+    "framework": "ish_blackboard",
+    "target": "C",
+    "correct": false,
+    "total_tokens": 45212,
+    "reasoning_tokens": 231,
+    "model_calls": 4,
+    "tool_calls": 6,
+    "wall_ms": 8550.301041919738,
+    "model_ms": 8524.926792,
+    "overhead_ms": 25.37424991973785,
+    "error": "",
+    "answer_preview": "The correct answer is (D).",
+    "full_answer": "The correct answer is (D).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 47,
+      "inspect_calls": 1,
+      "read_calls": 0,
+      "returned_characters": 9563,
+      "search_calls": 1,
+      "search_no_hits": 0,
+      "source_characters": 61556
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {},
+      "returned_characters": {},
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f3c1ab821e116aacb2ead1",
+    "domain": "Multi-Document QA",
+    "sub_domain": "Governmental",
+    "framework": "ish_blackboard",
+    "target": "D",
+    "correct": true,
+    "total_tokens": 15547,
+    "reasoning_tokens": 211,
+    "model_calls": 4,
+    "tool_calls": 10,
+    "wall_ms": 6398.596917279065,
+    "model_ms": 6353.922916,
+    "overhead_ms": 44.674001279064214,
+    "error": "",
+    "answer_preview": "The document states that the $1.53 billion in FY 2021 was approximately 2.7 times the amount spent in **FY 2018**, not FY 2019. The other statements align with ",
+    "full_answer": "The document states that the $1.53 billion in FY 2021 was approximately 2.7 times the amount spent in **FY 2018**, not FY 2019. The other statements align with the materials.\n\nThe correct answer is (D).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 1435,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 210092
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 6,
+        "read_document_lines": 4
+      },
+      "returned_characters": {
+        "search_document": 8332,
+        "read_document_lines": 10491
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "6704a83dbb02136c067cde1b",
+    "domain": "Single-Document QA",
+    "sub_domain": "Literary",
+    "framework": "ish_blackboard",
+    "target": "B",
+    "correct": false,
+    "total_tokens": 18926,
+    "reasoning_tokens": 131,
+    "model_calls": 4,
+    "tool_calls": 6,
+    "wall_ms": 6116.879208944738,
+    "model_ms": 6099.467667,
+    "overhead_ms": 17.41154194473802,
+    "error": "",
+    "answer_preview": "The document presents literacy as socially situated, culturally diverse, and shaped by power relations. Literacy as social practice examines how identities and ",
+    "full_answer": "The document presents literacy as socially situated, culturally diverse, and shaped by power relations. Literacy as social practice examines how identities and practices develop in social contexts; multiliteracies expands literacy beyond print to visual, digital, spatial, and other modes; and critical literacy foregrounds power, empowerment, agency, and identity. Thus, the potential tension identified in D\u2014between multiliteracies\u2019 inclusive attention to communication modes and critical literacy\u2019s insistence on examining privilege and access\u2014is the most accurate.\n\nThe correct answer is (D).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 259,
+      "inspect_calls": 0,
+      "read_calls": 5,
+      "returned_characters": 32985,
+      "search_calls": 1,
+      "search_no_hits": 0,
+      "source_characters": 65646
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {},
+      "returned_characters": {},
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f40e44821e116aacb30b45",
+    "domain": "Long In-context Learning",
+    "sub_domain": "User guide QA",
+    "framework": "ish_blackboard",
+    "target": "C",
+    "correct": true,
+    "total_tokens": 23524,
+    "reasoning_tokens": 230,
+    "model_calls": 3,
+    "tool_calls": 7,
+    "wall_ms": 6502.408375032246,
+    "model_ms": 5487.466499,
+    "overhead_ms": 1014.941876032246,
+    "error": "",
+    "answer_preview": "The documentation states that `iparm[20] = 2` prevents the solve step from automatically performing iterative refinement, and `iparm[7] = 0` limits the number o",
+    "full_answer": "The documentation states that `iparm[20] = 2` prevents the solve step from automatically performing iterative refinement, and `iparm[7] = 0` limits the number of refinement steps to zero. This matches choice C (`mtype = -2`, `phase = 23`).\n\nThe correct answer is (C).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 4987,
+      "inspect_calls": 0,
+      "read_calls": 1,
+      "returned_characters": 12487,
+      "search_calls": 1,
+      "search_no_hits": 0,
+      "source_characters": 5250288
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 5
+      },
+      "returned_characters": {
+        "search_document": 43380
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66fea153bb02136c067ca3e7",
+    "domain": "Single-Document QA",
+    "sub_domain": "Legal",
+    "framework": "ish_blackboard",
+    "target": "D",
+    "correct": false,
+    "total_tokens": 27967,
+    "reasoning_tokens": 239,
+    "model_calls": 6,
+    "tool_calls": 17,
+    "wall_ms": 10702.10124971345,
+    "model_ms": 10648.157207,
+    "overhead_ms": 53.94404271345047,
+    "error": "",
+    "answer_preview": "The GDPR applies to the recording and storage of voice data because recording and storage constitute \u201cprocessing\u201d of personal data. Such processing must have a ",
+    "full_answer": "The GDPR applies to the recording and storage of voice data because recording and storage constitute \u201cprocessing\u201d of personal data. Such processing must have a lawful basis, comply with data minimisation and storage limitation, and use appropriate safeguards. Address-book matching similarly involves processing personal data and may require notice, a lawful basis, consent, and safeguards for any overseas transfer.\n\nBy contrast, providing software interfaces to support different phone models, online channels, and PCs is a technical compatibility measure and does not itself involve processing personal data. Therefore, it is the measure that generally does not require additional GDPR-focused business modification.\n\nThe correct answer is (B).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 1043,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 201717
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 11,
+        "read_document_lines": 6
+      },
+      "returned_characters": {
+        "search_document": 14694,
+        "read_document_lines": 11592
+      },
+      "search_no_hits": 3
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "670cf52abb02136c067d2728",
+    "domain": "Single-Document QA",
+    "sub_domain": "Detective",
+    "framework": "ish_blackboard",
+    "target": "A",
+    "correct": false,
+    "total_tokens": 283627,
+    "reasoning_tokens": 745,
+    "model_calls": 7,
+    "tool_calls": 11,
+    "wall_ms": 17030.12379212305,
+    "model_ms": 16859.271082,
+    "overhead_ms": 170.8527101230502,
+    "error": "",
+    "answer_preview": "The evidence points to Lisa Treherne: she had a strong jealousy-based motive, resented Cecily, and had a connection to Stefan that could explain the framing. St",
+    "full_answer": "The evidence points to Lisa Treherne: she had a strong jealousy-based motive, resented Cecily, and had a connection to Stefan that could explain the framing. Stefan\u2019s conviction was based on suspiciously weak evidence, while Cecily\u2019s discovery in Conway\u2019s novel indicated that the real killer was someone close to her.\n\nThe correct answer is (D).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 553,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 35651,
+      "search_calls": 4,
+      "search_no_hits": 0,
+      "source_characters": 830776
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {},
+      "returned_characters": {},
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "6725d92bbb02136c067d833c",
+    "domain": "Long In-context Learning",
+    "sub_domain": "Many-shot learning",
+    "framework": "ish_blackboard",
+    "target": "D",
+    "correct": true,
+    "total_tokens": 83526,
+    "reasoning_tokens": 1435,
+    "model_calls": 9,
+    "tool_calls": 20,
+    "wall_ms": 22250.502249691635,
+    "model_ms": 22185.257667,
+    "overhead_ms": 65.2445826916337,
+    "error": "",
+    "answer_preview": "The correct answer is (D).",
+    "full_answer": "The correct answer is (D).",
+    "blackboard_telemetry": {
+      "format": "json",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 4224,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 19252,
+      "search_calls": 6,
+      "search_no_hits": 0,
+      "source_characters": 496131
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 1
+      },
+      "returned_characters": {
+        "search_document": 2676
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "670fb813bb02136c067d2bec",
+    "domain": "Single-Document QA",
+    "sub_domain": "Detective",
+    "framework": "ish_blackboard",
+    "target": "D",
+    "correct": true,
+    "total_tokens": 66153,
+    "reasoning_tokens": 185,
+    "model_calls": 5,
+    "tool_calls": 13,
+    "wall_ms": 7987.385124899447,
+    "model_ms": 7931.70204,
+    "overhead_ms": 55.68308489944684,
+    "error": "",
+    "answer_preview": "The murderer hid beneath the cart\u2019s plastic covering and was pushed away with the drama club\u2019s two-wheeled cart, avoiding the rain. The correct answer is (D).",
+    "full_answer": "The murderer hid beneath the cart\u2019s plastic covering and was pushed away with the drama club\u2019s two-wheeled cart, avoiding the rain. The correct answer is (D).",
+    "blackboard_telemetry": {
+      "format": "markdown",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 215,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 8995,
+      "search_calls": 1,
+      "search_no_hits": 0,
+      "source_characters": 332556
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 12
+      },
+      "returned_characters": {
+        "search_document": 85339
+      },
+      "search_no_hits": 2
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f40501821e116aacb307e8",
+    "domain": "Long In-context Learning",
+    "sub_domain": "New language translation",
+    "framework": "ish_blackboard",
+    "target": "B",
+    "correct": true,
+    "total_tokens": 6623,
+    "reasoning_tokens": 104,
+    "model_calls": 3,
+    "tool_calls": 6,
+    "wall_ms": 4841.1585837602615,
+    "model_ms": 4722.220958,
+    "overhead_ms": 118.93762576026165,
+    "error": "",
+    "answer_preview": "The document glosses **ter-nan=i** as \u201ctea-consume,\u201d **wis** as \u201cyesterday,\u201d and **misis** as \u201cmiss.\u201d It gives the complete translation as: \u201cThen we finished dr",
+    "full_answer": "The document glosses **ter-nan=i** as \u201ctea-consume,\u201d **wis** as \u201cyesterday,\u201d and **misis** as \u201cmiss.\u201d It gives the complete translation as: \u201cThen we finished drinking tea, me and a guest, miss, yesterday morning.\u201d\n\nThe correct answer is (B).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 4905,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 968844
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 3,
+        "read_document_lines": 3
+      },
+      "returned_characters": {
+        "search_document": 3517,
+        "read_document_lines": 4420
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f8d4b3bb02136c067c45c2",
+    "domain": "Single-Document QA",
+    "sub_domain": "Financial",
+    "framework": "ish_blackboard",
+    "target": "B",
+    "correct": false,
+    "total_tokens": 26216,
+    "reasoning_tokens": 262,
+    "model_calls": 5,
+    "tool_calls": 17,
+    "wall_ms": 9305.273917037994,
+    "model_ms": 9235.38646,
+    "overhead_ms": 69.88745703799395,
+    "error": "",
+    "answer_preview": "The document supports a policy mix that combines carbon pricing, private-sector finance, concessional or blended finance, and social protection. Carbon-pricing ",
+    "full_answer": "The document supports a policy mix that combines carbon pricing, private-sector finance, concessional or blended finance, and social protection. Carbon-pricing revenues can create fiscal space while compensating low-income households, and blended finance can combine concessional funds with private commercial capital to reduce renewable-project risks. Sustainability-linked bonds also provide flexible financing tied to measurable environmental outcomes. Retaining domestic fossil-fuel subsidies temporarily and funding retraining and social welfare would reduce the risk of abrupt price increases, unemployment, and political resistance.\n\nThis makes **D** the best balance. Option A risks excessive fiscal and political disruption, B delays necessary reform and preserves inefficient subsidies too long, and C removes subsidies too abruptly to ensure social stability.\n\nThe correct answer is (D).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 2574,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 391714
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 9,
+        "read_document_lines": 8
+      },
+      "returned_characters": {
+        "search_document": 16006,
+        "read_document_lines": 15533
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f50109821e116aacb31f16",
+    "domain": "Multi-Document QA",
+    "sub_domain": "Governmental",
+    "framework": "ish_blackboard",
+    "target": "B",
+    "correct": false,
+    "total_tokens": 9646,
+    "reasoning_tokens": 185,
+    "model_calls": 4,
+    "tool_calls": 5,
+    "wall_ms": 8402.118624653667,
+    "model_ms": 8298.083209,
+    "overhead_ms": 104.03541565366686,
+    "error": "",
+    "answer_preview": "The documents state that the House meets at 11 a.m. on Legislative Day 107, 9 a.m. on calendar day 118, and 10 a.m. on Wednesday, September 25, 2024. The correc",
+    "full_answer": "The documents state that the House meets at 11 a.m. on Legislative Day 107, 9 a.m. on calendar day 118, and 10 a.m. on Wednesday, September 25, 2024. The correct answer is (C).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 4593,
+      "inspect_calls": 0,
+      "read_calls": 4,
+      "returned_characters": 10007,
+      "search_calls": 1,
+      "search_no_hits": 0,
+      "source_characters": 758267
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {},
+      "returned_characters": {},
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f3d738821e116aacb2f446",
+    "domain": "Single-Document QA",
+    "sub_domain": "Financial",
+    "framework": "ish_blackboard",
+    "target": "D",
+    "correct": true,
+    "total_tokens": 15789,
+    "reasoning_tokens": 218,
+    "model_calls": 4,
+    "tool_calls": 8,
+    "wall_ms": 7959.339667111635,
+    "model_ms": 7895.379583,
+    "overhead_ms": 63.9600841116353,
+    "error": "",
+    "answer_preview": "The report identifies local-currency financing as central to reducing EMDE borrowing costs and currency-related debt risks. It notes that hard-currency DFI lend",
+    "full_answer": "The report identifies local-currency financing as central to reducing EMDE borrowing costs and currency-related debt risks. It notes that hard-currency DFI lending and high hedging costs can make projects unaffordable and threaten debt sustainability (lines 902\u2013911). Conversely, domestic financial institutions lending in local currency are less exposed to external shocks, while local-currency guarantees have already mobilized institutional investors in EMDEs (lines 1510\u20131536).\n\nTherefore, **D** best addresses all three objectives:\n\n- Reduces currency mismatch and systemic debt risks.\n- Mobilizes domestic institutional capital rather than relying mainly on constrained DFIs or public borrowing.\n- Uses concessional finance strategically for currency hedging and early-stage de-risking.\n- Supports the large increase in private investment required for EMDEs to align with the NZE Scenario and quadruple clean-energy investment by 2030.\n\nOption A relies on hard-currency lending, which the report identifies as a key source of high costs and debt vulnerability. Options B and C could help, but risk adding sovereign or donor fiscal burdens and are less directly focused on building resilient local financial markets.\n\nThe correct answer is (D).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 2151,
+      "inspect_calls": 0,
+      "read_calls": 5,
+      "returned_characters": 24379,
+      "search_calls": 3,
+      "search_no_hits": 0,
+      "source_characters": 316318
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {},
+      "returned_characters": {},
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66fa208bbb02136c067c5fc1",
+    "domain": "Code Repository Understanding",
+    "sub_domain": "Code repo QA",
+    "framework": "ish_blackboard",
+    "target": "B",
+    "correct": true,
+    "total_tokens": 27189,
+    "reasoning_tokens": 171,
+    "model_calls": 4,
+    "tool_calls": 5,
+    "wall_ms": 6316.502708941698,
+    "model_ms": 6150.953833,
+    "overhead_ms": 165.5488759416985,
+    "error": "",
+    "answer_preview": "The `diff` function recognizes `h`, `method`, and `direction` as keyword arguments. The correct answer is (B).",
+    "full_answer": "The `diff` function recognizes `h`, `method`, and `direction` as keyword arguments. The correct answer is (B).",
+    "blackboard_telemetry": {
+      "format": "code",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 1818,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 1932425
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 4,
+        "read_document_lines": 1
+      },
+      "returned_characters": {
+        "search_document": 30784,
+        "read_document_lines": 4329
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66fcffd9bb02136c067c94c5",
+    "domain": "Long In-context Learning",
+    "sub_domain": "New language translation",
+    "framework": "ish_blackboard",
+    "target": "D",
+    "correct": true,
+    "total_tokens": 28687,
+    "reasoning_tokens": 412,
+    "model_calls": 5,
+    "tool_calls": 20,
+    "wall_ms": 9170.575958210975,
+    "model_ms": 9043.93525,
+    "overhead_ms": 126.64070821097448,
+    "error": "",
+    "answer_preview": "The sentence means \u201cFaisal\u2019s mother gets angry at him for a little thing like that\u201d: *emun* means \u201cmother,\u201d *bolon* means \u201clittle,\u201d *mindi* means \u201clike that,\u201d a",
+    "full_answer": "The sentence means \u201cFaisal\u2019s mother gets angry at him for a little thing like that\u201d: *emun* means \u201cmother,\u201d *bolon* means \u201clittle,\u201d *mindi* means \u201clike that,\u201d and *kademor* means \u201cangry.\u201d\n\nThe correct answer is (D).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 4751,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 1000567
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 18,
+        "read_document_lines": 2
+      },
+      "returned_characters": {
+        "search_document": 24519,
+        "read_document_lines": 9215
+      },
+      "search_no_hits": 3
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66ec0c4c821e116aacb1994a",
+    "domain": "Multi-Document QA",
+    "sub_domain": "Academic",
+    "framework": "ish_blackboard",
+    "target": "D",
+    "correct": false,
+    "total_tokens": 49758,
+    "reasoning_tokens": 396,
+    "model_calls": 4,
+    "tool_calls": 12,
+    "wall_ms": 7878.969458863139,
+    "model_ms": 7830.464916,
+    "overhead_ms": 48.50454286313925,
+    "error": "",
+    "answer_preview": "The document states that VPT uses labeled contractor data to train an inverse dynamics model, which then labels large amounts of unlabeled Internet video for tr",
+    "full_answer": "The document states that VPT uses labeled contractor data to train an inverse dynamics model, which then labels large amounts of unlabeled Internet video for training the behavioral prior. Voyager instead uses executable code as its action space, not mouse-and-keyboard action prediction. Therefore, the correct statement is A.\n\nThe correct answer is (A).",
+    "blackboard_telemetry": {
+      "format": "markdown",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 162,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 244743
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 11,
+        "read_document_lines": 1
+      },
+      "returned_characters": {
+        "search_document": 74052,
+        "read_document_lines": 12887
+      },
+      "search_no_hits": 2
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66fa50acbb02136c067c6827",
+    "domain": "Code Repository Understanding",
+    "sub_domain": "Code repo QA",
+    "framework": "ish_blackboard",
+    "target": "B",
+    "correct": false,
+    "total_tokens": 159936,
+    "reasoning_tokens": 165,
+    "model_calls": 3,
+    "tool_calls": 4,
+    "wall_ms": 5254.089541267604,
+    "model_ms": 5195.228291,
+    "overhead_ms": 58.86125026760328,
+    "error": "",
+    "answer_preview": "The document shows that the model explicitly handles time delays/asynchrony through relative temporal encoding and spatial alignment through STTF and correction",
+    "full_answer": "The document shows that the model explicitly handles time delays/asynchrony through relative temporal encoding and spatial alignment through STTF and correction matrices. It also models heterogeneous agents (vehicle-to-vehicle and vehicle-to-infrastructure) via heterogeneous attention. Therefore, it addresses both temporal and spatial alignment under time asynchrony and sensor/agent heterogeneity.\n\nThe correct answer is (C).",
+    "blackboard_telemetry": {
+      "format": "code",
+      "full_read_calls": 1,
+      "full_read_characters": 327523,
+      "indexed_passages": 329,
+      "inspect_calls": 0,
+      "read_calls": 1,
+      "returned_characters": 327523,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 327523
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 3
+      },
+      "returned_characters": {
+        "search_document": 19353
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "67285e1dbb02136c067d901b",
+    "domain": "Long Structured Data Understanding",
+    "sub_domain": "Knowledge graph reasoning",
+    "framework": "ish_blackboard",
+    "target": "A",
+    "correct": true,
+    "total_tokens": 136824,
+    "reasoning_tokens": 196,
+    "model_calls": 3,
+    "tool_calls": 8,
+    "wall_ms": 6185.923915822059,
+    "model_ms": 6087.069041000001,
+    "overhead_ms": 98.85487482205826,
+    "error": "",
+    "answer_preview": "The correct answer is (A).",
+    "full_answer": "The correct answer is (A).",
+    "blackboard_telemetry": {
+      "format": "json",
+      "full_read_calls": 1,
+      "full_read_characters": 419455,
+      "indexed_passages": 13310,
+      "inspect_calls": 0,
+      "read_calls": 1,
+      "returned_characters": 419455,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 419455
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 6,
+        "read_document_lines": 1
+      },
+      "returned_characters": {
+        "search_document": 3231,
+        "read_document_lines": 4029
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f61d7dbb02136c067c1802",
+    "domain": "Multi-Document QA",
+    "sub_domain": "Financial",
+    "framework": "ish_blackboard",
+    "target": "D",
+    "correct": true,
+    "total_tokens": 26354,
+    "reasoning_tokens": 548,
+    "model_calls": 6,
+    "tool_calls": 14,
+    "wall_ms": 12050.248499959707,
+    "model_ms": 11932.900793,
+    "overhead_ms": 117.34770695970656,
+    "error": "",
+    "answer_preview": "The latest outlook gives a 2024 EBIT target of \u20ac620\u2013670 million. Using the lower target:  - H2 2023 EBIT = \u20ac621.6m \u2212 \u20ac290.9m = \u20ac330.7m - Required H2 2024 EBIT =",
+    "full_answer": "The latest outlook gives a 2024 EBIT target of \u20ac620\u2013670 million. Using the lower target:\n\n- H2 2023 EBIT = \u20ac621.6m \u2212 \u20ac290.9m = \u20ac330.7m\n- Required H2 2024 EBIT = \u20ac620m \u2212 \u20ac276.2m = \u20ac343.8m\n- Increase = (\u20ac343.8m \u2212 \u20ac330.7m) / \u20ac330.7m \u2248 4%\n\nThe correct answer is (D).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 4874,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 1050812
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 6,
+        "read_document_lines": 8
+      },
+      "returned_characters": {
+        "search_document": 9017,
+        "read_document_lines": 14475
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66ed1556821e116aacb1ea14",
+    "domain": "Single-Document QA",
+    "sub_domain": "Academic",
+    "framework": "ish_blackboard",
+    "target": "A",
+    "correct": false,
+    "total_tokens": 25508,
+    "reasoning_tokens": 126,
+    "model_calls": 3,
+    "tool_calls": 6,
+    "wall_ms": 4563.607749994844,
+    "model_ms": 4540.439208,
+    "overhead_ms": 23.168541994844418,
+    "error": "",
+    "answer_preview": "The article introduces four data types: aligned unlabeled, unaligned unlabeled, aligned labeled, and unaligned labeled data. During pre-training, FedHSSL uses u",
+    "full_answer": "The article introduces four data types: aligned unlabeled, unaligned unlabeled, aligned labeled, and unaligned labeled data. During pre-training, FedHSSL uses unaligned unlabeled samples from each party and aligned unlabeled samples shared across parties; aligned labeled data is reserved for fine-tuning.\n\nThe correct answer is (C).",
+    "blackboard_telemetry": {
+      "format": "markdown",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 49,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 72671
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 6
+      },
+      "returned_characters": {
+        "search_document": 53970
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f8c9febb02136c067c4511",
+    "domain": "Multi-Document QA",
+    "sub_domain": "Governmental",
+    "framework": "ish_blackboard",
+    "target": "C",
+    "correct": false,
+    "total_tokens": 10978,
+    "reasoning_tokens": 268,
+    "model_calls": 3,
+    "tool_calls": 8,
+    "wall_ms": 5812.640083953738,
+    "model_ms": 5701.347584,
+    "overhead_ms": 111.29249995373812,
+    "error": "",
+    "answer_preview": "The correct answer is (D).",
+    "full_answer": "The correct answer is (D).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 4164,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 1083074
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 4,
+        "read_document_lines": 4
+      },
+      "returned_characters": {
+        "search_document": 9520,
+        "read_document_lines": 13194
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66ecfdbd821e116aacb1e3f7",
+    "domain": "Single-Document QA",
+    "sub_domain": "Literary",
+    "framework": "ish_blackboard",
+    "target": "C",
+    "correct": false,
+    "total_tokens": 5306,
+    "reasoning_tokens": 26,
+    "model_calls": 3,
+    "tool_calls": 5,
+    "wall_ms": 3700.5783328786492,
+    "model_ms": 3615.618792,
+    "overhead_ms": 84.95954087864902,
+    "error": "",
+    "answer_preview": "The correct answer is (B).",
+    "full_answer": "The correct answer is (B).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 3569,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 694284
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 4,
+        "read_document_lines": 1
+      },
+      "returned_characters": {
+        "search_document": 7828,
+        "read_document_lines": 2179
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "670fbf5abb02136c067d2d9c",
+    "domain": "Single-Document QA",
+    "sub_domain": "Detective",
+    "framework": "ish_blackboard",
+    "target": "A",
+    "correct": false,
+    "total_tokens": 85646,
+    "reasoning_tokens": 367,
+    "model_calls": 7,
+    "tool_calls": 20,
+    "wall_ms": 11877.353082876652,
+    "model_ms": 11786.361667,
+    "overhead_ms": 90.99141587665326,
+    "error": "",
+    "answer_preview": "The killer used the box cutter in the bathroom to cut the adhesive tape covering the cracked mirror, as shown by the broken blade tip embedded in the tape. The ",
+    "full_answer": "The killer used the box cutter in the bathroom to cut the adhesive tape covering the cracked mirror, as shown by the broken blade tip embedded in the tape. The other options lack supporting evidence: the carpet was wiped, but not cut, and there is no indication that hair was cut.\n\nThe correct answer is (B).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 1680,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 425156
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 13,
+        "read_document_lines": 7
+      },
+      "returned_characters": {
+        "search_document": 25165,
+        "read_document_lines": 61884
+      },
+      "search_no_hits": 2
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f39aa7821e116aacb2da76",
+    "domain": "Single-Document QA",
+    "sub_domain": "Financial",
+    "framework": "ish_blackboard",
+    "target": "B",
+    "correct": false,
+    "total_tokens": 7108,
+    "reasoning_tokens": 212,
+    "model_calls": 3,
+    "tool_calls": 4,
+    "wall_ms": 5265.619582962245,
+    "model_ms": 5249.220875,
+    "overhead_ms": 16.39870796224477,
+    "error": "",
+    "answer_preview": "U.S. consumers had lower average tickets, purchased less branded merchandise and packaged coffee, and reacted differently to the caf\u00e9\u2019s modern design. While Col",
+    "full_answer": "U.S. consumers had lower average tickets, purchased less branded merchandise and packaged coffee, and reacted differently to the caf\u00e9\u2019s modern design. While Colombian consumers viewed Juan Valdez as a national symbol, U.S. consumers associated it with the traditional coffee farmer and expected visual cues such as mountains, greenery, and the donkey. Procafecol therefore considered adapting the ambiance and branding to local expectations while preserving the Colombian coffee-grower heritage.\n\nThe correct answer is (D).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 297,
+      "inspect_calls": 0,
+      "read_calls": 1,
+      "returned_characters": 14450,
+      "search_calls": 3,
+      "search_no_hits": 0,
+      "source_characters": 68087
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {},
+      "returned_characters": {},
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "6701cda0bb02136c067cb6eb",
+    "domain": "Multi-Document QA",
+    "sub_domain": "Multi-news",
+    "framework": "ish_blackboard",
+    "target": "A",
+    "correct": false,
+    "total_tokens": 9991,
+    "reasoning_tokens": 105,
+    "model_calls": 3,
+    "tool_calls": 7,
+    "wall_ms": 4541.468541603535,
+    "model_ms": 4520.055792,
+    "overhead_ms": 21.412749603535303,
+    "error": "",
+    "answer_preview": "Harris sought a second debate to improve her position after polls suggested she had outperformed Trump in the first debate. Trump rejected it, saying it was \u201cto",
+    "full_answer": "Harris sought a second debate to improve her position after polls suggested she had outperformed Trump in the first debate. Trump rejected it, saying it was \u201ctoo late\u201d because early voting had already started, and claiming Harris wanted another debate because she was \u201closing badly.\u201d\n\nThe correct answer is (C).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 388,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 68269
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 4,
+        "read_document_lines": 3
+      },
+      "returned_characters": {
+        "search_document": 6506,
+        "read_document_lines": 12443
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66fa3843bb02136c067c655d",
+    "domain": "Code Repository Understanding",
+    "sub_domain": "Code repo QA",
+    "framework": "ish_blackboard",
+    "target": "D",
+    "correct": true,
+    "total_tokens": 131880,
+    "reasoning_tokens": 503,
+    "model_calls": 8,
+    "tool_calls": 16,
+    "wall_ms": 14641.97920775041,
+    "model_ms": 14323.923835,
+    "overhead_ms": 318.05537275041024,
+    "error": "",
+    "answer_preview": "The framework supports:  - **A:** The dataset format uses `query`, `response`, and `images`; GLM-4V fine-tuning tests use a custom multimodal dataset path. - **",
+    "full_answer": "The framework supports:\n\n- **A:** The dataset format uses `query`, `response`, and `images`; GLM-4V fine-tuning tests use a custom multimodal dataset path.\n- **B:** `num_train_epochs` and `learning_rate` are valid training arguments.\n- **C:** The framework reads `CUDA_VISIBLE_DEVICES`, `NNODES`, `NODE_RANK`, `MASTER_ADDR`, and `NPROC_PER_NODE` for distributed training.\n- **D:** GLM-4V-9B is multimodal and does not declare vLLM support. The framework\u2019s backend logic instead selects LMDeploy for supported multimodal models, so using `infer_backend vllm` is unsupported and can fail.\n\nThe correct answer is (D).",
+    "blackboard_telemetry": {
+      "format": "code",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 2145,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 4173726
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 16
+      },
+      "returned_characters": {
+        "search_document": 105323
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f2adaf821e116aacb2aca9",
+    "domain": "Multi-Document QA",
+    "sub_domain": "Academic",
+    "framework": "ish_blackboard",
+    "target": "B",
+    "correct": false,
+    "total_tokens": 33980,
+    "reasoning_tokens": 311,
+    "model_calls": 5,
+    "tool_calls": 13,
+    "wall_ms": 9053.094500210136,
+    "model_ms": 8939.50475,
+    "overhead_ms": 113.58975021013612,
+    "error": "",
+    "answer_preview": "The documents emphasize that grounded theory depends on openness, emergence, constant comparison, and theoretical sensitivity, while mixed methods introduces st",
+    "full_answer": "The documents emphasize that grounded theory depends on openness, emergence, constant comparison, and theoretical sensitivity, while mixed methods introduces structured coding, quantitative variables, and potentially deductive frameworks. The key challenge is not an inevitable compromise, but maintaining grounded theory\u2019s flexibility while integrating more predefined structures without prematurely closing off theoretical possibilities. This makes **C** the most nuanced choice.\n\nThe correct answer is (C).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 4247,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 891797
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 8,
+        "read_document_lines": 5
+      },
+      "returned_characters": {
+        "search_document": 12940,
+        "read_document_lines": 30373
+      },
+      "search_no_hits": 1
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f1dac1821e116aacb27df1",
+    "domain": "Code Repository Understanding",
+    "sub_domain": "Code repo QA",
+    "framework": "ish_blackboard",
+    "target": "A",
+    "correct": true,
+    "total_tokens": 41635,
+    "reasoning_tokens": 145,
+    "model_calls": 5,
+    "tool_calls": 12,
+    "wall_ms": 8713.993665762246,
+    "model_ms": 8561.780126,
+    "overhead_ms": 152.213539762246,
+    "error": "",
+    "answer_preview": "The `from_kv_blocks` signature uses `_DEFAULT_SPARSE_BLOCK_SIZE` when `BLOCK_SIZE` is not provided. The enum value for a score modification function is `_Modifi",
+    "full_answer": "The `from_kv_blocks` signature uses `_DEFAULT_SPARSE_BLOCK_SIZE` when `BLOCK_SIZE` is not provided. The enum value for a score modification function is `_ModificationType.SCORE_MOD`.\n\nThe correct answer is (A).",
+    "blackboard_telemetry": {
+      "format": "code",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 1287,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 1599163
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 9,
+        "read_document_lines": 3
+      },
+      "returned_characters": {
+        "search_document": 42429,
+        "read_document_lines": 14287
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66ebd55f5a08c7b9b35e0698",
+    "domain": "Single-Document QA",
+    "sub_domain": "Literary",
+    "framework": "ish_blackboard",
+    "target": "A",
+    "correct": true,
+    "total_tokens": 4249,
+    "reasoning_tokens": 94,
+    "model_calls": 3,
+    "tool_calls": 2,
+    "wall_ms": 3536.121833603829,
+    "model_ms": 3393.217542,
+    "overhead_ms": 142.90429160382928,
+    "error": "",
+    "answer_preview": "The correct answer is (A).",
+    "full_answer": "The correct answer is (A).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 4311,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 1241929
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 1,
+        "read_document_lines": 1
+      },
+      "returned_characters": {
+        "search_document": 2692,
+        "read_document_lines": 2072
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66ebed525a08c7b9b35e1cb4",
+    "domain": "Single-Document QA",
+    "sub_domain": "Academic",
+    "framework": "ish_blackboard",
+    "target": "B",
+    "correct": false,
+    "total_tokens": 4223,
+    "reasoning_tokens": 54,
+    "model_calls": 3,
+    "tool_calls": 2,
+    "wall_ms": 3329.271040856838,
+    "model_ms": 3311.824416,
+    "overhead_ms": 17.446624856838298,
+    "error": "",
+    "answer_preview": "Miller\u2019s implied premise is that reading cannot be done for someone else; each reader must independently read and bear witness to that reading. The correct answ",
+    "full_answer": "Miller\u2019s implied premise is that reading cannot be done for someone else; each reader must independently read and bear witness to that reading. The correct answer is (A).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 386,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 98930
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 1,
+        "read_document_lines": 1
+      },
+      "returned_characters": {
+        "search_document": 2554,
+        "read_document_lines": 2738
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66fcf2f2bb02136c067c9169",
+    "domain": "Multi-Document QA",
+    "sub_domain": "Multi-news",
+    "framework": "ish_blackboard",
+    "target": "B",
+    "correct": true,
+    "total_tokens": 27814,
+    "reasoning_tokens": 198,
+    "model_calls": 4,
+    "tool_calls": 6,
+    "wall_ms": 11738.442374859005,
+    "model_ms": 11716.480333,
+    "overhead_ms": 21.962041859005694,
+    "error": "",
+    "answer_preview": "The document states that nearly four in five people in Africa still cook with polluting fuels using open fires or traditional stoves, while globally nearly one ",
+    "full_answer": "The document states that nearly four in five people in Africa still cook with polluting fuels using open fires or traditional stoves, while globally nearly one in three people do so. This supports the comparison in **B**. Carbon markets have not yet benefited African countries at scale, weakening A; and the investment figures in C are not exclusively a government burden. D includes unsupported or inaccurate details.\n\nThe correct answer is (B).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 438,
+      "inspect_calls": 1,
+      "read_calls": 0,
+      "returned_characters": 577,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 111866
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 3,
+        "read_document_lines": 1
+      },
+      "returned_characters": {
+        "search_document": 5470,
+        "read_document_lines": 2013
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66ec56dd821e116aacb1cd0e",
+    "domain": "Code Repository Understanding",
+    "sub_domain": "Code repo QA",
+    "framework": "ish_blackboard",
+    "target": "C",
+    "correct": true,
+    "total_tokens": 37741,
+    "reasoning_tokens": 283,
+    "model_calls": 5,
+    "tool_calls": 13,
+    "wall_ms": 9641.010332852602,
+    "model_ms": 9373.545751,
+    "overhead_ms": 267.46458185260235,
+    "error": "",
+    "answer_preview": "The error is **C**. The `release` method runs when the entire task worker process ends, not after each test case. Therefore, restarting or exiting the AVD there",
+    "full_answer": "The error is **C**. The `release` method runs when the entire task worker process ends, not after each test case. Therefore, restarting or exiting the AVD there would not isolate individual test cases; AVD cleanup/restart should occur within the per-case execution flow.\n\nThe framework allows custom `Task` subclasses and task names (A), resource checks and waiting in `start_sample` (B), and JSON-serializable results from `calculate_overall` (D).\n\nThe correct answer is (C).",
+    "blackboard_telemetry": {
+      "format": "code",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 1814,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 4247788
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 12,
+        "read_document_lines": 1
+      },
+      "returned_characters": {
+        "search_document": 40883,
+        "read_document_lines": 5312
+      },
+      "search_no_hits": 3
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "67239fd9bb02136c067d6ff7",
+    "domain": "Single-Document QA",
+    "sub_domain": "Event ordering",
+    "framework": "ish_blackboard",
+    "target": "A",
+    "correct": true,
+    "total_tokens": 44138,
+    "reasoning_tokens": 244,
+    "model_calls": 4,
+    "tool_calls": 9,
+    "wall_ms": 6935.489915776998,
+    "model_ms": 6804.264709,
+    "overhead_ms": 131.22520677699777,
+    "error": "",
+    "answer_preview": "The narratives occur in this order: 4, 1, 2, and 3. The planning comes first, followed by the car ride, Paige\u2019s makeover, and finally the author\u2019s acknowledgmen",
+    "full_answer": "The narratives occur in this order: 4, 1, 2, and 3. The planning comes first, followed by the car ride, Paige\u2019s makeover, and finally the author\u2019s acknowledgments.\n\nThe correct answer is (A).",
+    "blackboard_telemetry": {
+      "format": "json",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 309,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 516593
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 9
+      },
+      "returned_characters": {
+        "search_document": 73805
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "67286698bb02136c067d9223",
+    "domain": "Long In-context Learning",
+    "sub_domain": "Many-shot learning",
+    "framework": "ish_blackboard",
+    "target": "C",
+    "correct": true,
+    "total_tokens": 103803,
+    "reasoning_tokens": 504,
+    "model_calls": 7,
+    "tool_calls": 10,
+    "wall_ms": 12684.962707571685,
+    "model_ms": 12626.10904,
+    "overhead_ms": 58.853667571685946,
+    "error": "",
+    "answer_preview": "The correct answer is (C).",
+    "full_answer": "The correct answer is (C).",
+    "blackboard_telemetry": {
+      "format": "json",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 1599,
+      "inspect_calls": 1,
+      "read_calls": 0,
+      "returned_characters": 31973,
+      "search_calls": 5,
+      "search_no_hits": 0,
+      "source_characters": 627099
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {},
+      "returned_characters": {},
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f78ecfbb02136c067c2f12",
+    "domain": "Multi-Document QA",
+    "sub_domain": "Multi-news",
+    "framework": "ish_blackboard",
+    "target": "B",
+    "correct": false,
+    "total_tokens": 10566,
+    "reasoning_tokens": 52,
+    "model_calls": 4,
+    "tool_calls": 8,
+    "wall_ms": 5423.021540977061,
+    "model_ms": 5397.189542,
+    "overhead_ms": 25.83199897706072,
+    "error": "",
+    "answer_preview": "The United States opposes escalation and believes that diplomacy is the only way to make the Israel-Lebanon border safe enough for civilians to return. The corr",
+    "full_answer": "The United States opposes escalation and believes that diplomacy is the only way to make the Israel-Lebanon border safe enough for civilians to return. The correct answer is (C).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 328,
+      "inspect_calls": 1,
+      "read_calls": 0,
+      "returned_characters": 582,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 64696
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 4,
+        "read_document_lines": 3
+      },
+      "returned_characters": {
+        "search_document": 5546,
+        "read_document_lines": 18185
+      },
+      "search_no_hits": 1
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "67062a63bb02136c067cf5ac",
+    "domain": "Long Structured Data Understanding",
+    "sub_domain": "Table QA",
+    "framework": "ish_blackboard",
+    "target": "C",
+    "correct": true,
+    "total_tokens": 17881,
+    "reasoning_tokens": 611,
+    "model_calls": 5,
+    "tool_calls": 8,
+    "wall_ms": 10800.983999855816,
+    "model_ms": 10768.446292,
+    "overhead_ms": 32.537707855815825,
+    "error": "",
+    "answer_preview": "The strongest indicator is the direct internal precedent in the data: Mateo Her is a Vice President in **Speciality Products**, with a hire date consistent with",
+    "full_answer": "The strongest indicator is the direct internal precedent in the data: Mateo Her is a Vice President in **Speciality Products**, with a hire date consistent with approximately seven years of tenure and an annual salary of **$207,172**. This suggests that the Speciality Products unit has an established path from this tenure and compensation level to senior management. A technical-innovation background also supports advancement in a product-focused business unit.\n\nThe correct answer is (C).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 251,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 6557,
+      "search_calls": 3,
+      "search_no_hits": 0,
+      "source_characters": 195192
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 6
+      },
+      "returned_characters": {
+        "search_document": 21369
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "6719bc01bb02136c067d43fa",
+    "domain": "Long-dialogue History Understanding",
+    "sub_domain": "Agent history QA",
+    "framework": "ish_blackboard",
+    "target": "D",
+    "correct": false,
+    "total_tokens": 41835,
+    "reasoning_tokens": 642,
+    "model_calls": 7,
+    "tool_calls": 12,
+    "wall_ms": 11593.807790894061,
+    "model_ms": 11566.344376,
+    "overhead_ms": 27.463414894062225,
+    "error": "",
+    "answer_preview": "The correct answer is (A).",
+    "full_answer": "The correct answer is (A).",
+    "blackboard_telemetry": {
+      "format": "json",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 1865,
+      "inspect_calls": 1,
+      "read_calls": 0,
+      "returned_characters": 680,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 87773
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "read_document_lines": 8
+      },
+      "returned_characters": {
+        "read_document_lines": 42548
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "670fbb1fbb02136c067d2ca4",
+    "domain": "Single-Document QA",
+    "sub_domain": "Detective",
+    "framework": "ish_blackboard",
+    "target": "A",
+    "correct": false,
+    "total_tokens": 160816,
+    "reasoning_tokens": 1573,
+    "model_calls": 9,
+    "tool_calls": 30,
+    "wall_ms": 22780.827916692942,
+    "model_ms": 22681.159835000002,
+    "overhead_ms": 99.66808169294018,
+    "error": "",
+    "answer_preview": "Tomoka Takino stated that she stayed with Riki Mizuhara until 10:07, thereby providing an alibi for her. The correct answer is (D).",
+    "full_answer": "Tomoka Takino stated that she stayed with Riki Mizuhara until 10:07, thereby providing an alibi for her. The correct answer is (D).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 1783,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 435687
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 21,
+        "read_document_lines": 9
+      },
+      "returned_characters": {
+        "search_document": 36800,
+        "read_document_lines": 78637
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f3d10b821e116aacb2f14f",
+    "domain": "Single-Document QA",
+    "sub_domain": "Financial",
+    "framework": "ish_blackboard",
+    "target": "D",
+    "correct": true,
+    "total_tokens": 35068,
+    "reasoning_tokens": 572,
+    "model_calls": 5,
+    "tool_calls": 13,
+    "wall_ms": 11338.352332822978,
+    "model_ms": 11275.595083,
+    "overhead_ms": 62.75724982297834,
+    "error": "",
+    "answer_preview": "**D** would be the most challenging to implement effectively.  The OECD notes that Czech subnational governments have very limited tax autonomy\u2014controlling only",
+    "full_answer": "**D** would be the most challenging to implement effectively.\n\nThe OECD notes that Czech subnational governments have very limited tax autonomy\u2014controlling only about **1.2% of total tax revenues**\u2014and that municipalities depend heavily on central transfers and EU funding. Revising the tax-sharing formula would therefore require politically difficult redistribution among municipalities, while increasing local fiscal autonomy and introducing land-value capture would require new valuation systems, administrative capacity, and potentially significant changes to tax legislation. It could also intensify disparities between municipalities with strong and weak revenue-raising capacity.\n\nBy contrast, options A and B build on existing coordination bodies and information systems, while option C uses incentives and PPPs that the OECD already identifies as possible instruments for strengthening investment capacity. The tax and land-value reforms in D are consequently the most structurally and politically demanding, even though they could provide more sustainable long-term financing.\n\nThe correct answer is (D).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 1904,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 514887
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 8,
+        "read_document_lines": 5
+      },
+      "returned_characters": {
+        "search_document": 22758,
+        "read_document_lines": 27507
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "671b3cabbb02136c067d5252",
+    "domain": "Long-dialogue History Understanding",
+    "sub_domain": "Agent history QA",
+    "framework": "ish_blackboard",
+    "target": "B",
+    "correct": true,
+    "total_tokens": 56589,
+    "reasoning_tokens": 310,
+    "model_calls": 7,
+    "tool_calls": 19,
+    "wall_ms": 13597.695500124246,
+    "model_ms": 13547.380209,
+    "overhead_ms": 50.31529112424505,
+    "error": "",
+    "answer_preview": "The correct answer is (B).",
+    "full_answer": "The correct answer is (B).",
+    "blackboard_telemetry": {
+      "format": "json",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 1930,
+      "inspect_calls": 1,
+      "read_calls": 8,
+      "returned_characters": 14174,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 166770
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 4
+      },
+      "returned_characters": {
+        "search_document": 1532
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f167c3821e116aacb274f4",
+    "domain": "Multi-Document QA",
+    "sub_domain": "Academic",
+    "framework": "ish_blackboard",
+    "target": "C",
+    "correct": false,
+    "total_tokens": 16843,
+    "reasoning_tokens": 507,
+    "model_calls": 3,
+    "tool_calls": 7,
+    "wall_ms": 9695.287624839693,
+    "model_ms": 9605.1425,
+    "overhead_ms": 90.14512483969338,
+    "error": "",
+    "answer_preview": "Both texts show that sports can be presented as tools of national unity while simultaneously reinforcing a dominant national identity. When minority groups are ",
+    "full_answer": "Both texts show that sports can be presented as tools of national unity while simultaneously reinforcing a dominant national identity. When minority groups are pressured to conform\u2014such as Indonesian Chinese athletes facing exclusion, citizenship scrutiny, or pressure to adopt Indonesian names\u2014sport produces dissent and resistance rather than genuine cohesion. This is most clearly captured by B, which emphasizes the contradiction between the unifying aim of sport and the exclusionary pressures placed on minorities.\n\nThe correct answer is (B).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 3323,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 831879
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 3,
+        "read_document_lines": 4
+      },
+      "returned_characters": {
+        "search_document": 6197,
+        "read_document_lines": 42376
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "6703f73cbb02136c067cd74a",
+    "domain": "Single-Document QA",
+    "sub_domain": "Governmental",
+    "framework": "ish_blackboard",
+    "target": "B",
+    "correct": false,
+    "total_tokens": 25219,
+    "reasoning_tokens": 292,
+    "model_calls": 5,
+    "tool_calls": 13,
+    "wall_ms": 9442.791457753628,
+    "model_ms": 9313.124291,
+    "overhead_ms": 129.6671667536284,
+    "error": "",
+    "answer_preview": "The document indicates that Malaysia\u2019s peg provides exchange-rate stability supporting trade and investment, while Bank Negara Malaysia uses reserves and steril",
+    "full_answer": "The document indicates that Malaysia\u2019s peg provides exchange-rate stability supporting trade and investment, while Bank Negara Malaysia uses reserves and sterilization operations to manage liquidity. A sudden capital-flow reversal would therefore require foreign-exchange intervention to defend the peg and liquidity management to limit destabilizing effects. However, sustained intervention would draw down reserves and reduce the central bank\u2019s flexibility, especially if outflows persisted.\n\nOption A is too definitive: reserve depletion could create pressure for devaluation, but it is not inevitable, and aggressive interest-rate tightening is only one possible response. B contradicts the stated premise of maintaining the peg, while C focuses on banking-sector reforms that are not the central exchange-rate consequence described. The best answer is therefore D.\n\nThe correct answer is (D).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 4637,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 1041750
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 9,
+        "read_document_lines": 4
+      },
+      "returned_characters": {
+        "search_document": 20938,
+        "read_document_lines": 16867
+      },
+      "search_no_hits": 1
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f95126bb02136c067c5070",
+    "domain": "Multi-Document QA",
+    "sub_domain": "Academic",
+    "framework": "ish_blackboard",
+    "target": "C",
+    "correct": true,
+    "total_tokens": 40149,
+    "reasoning_tokens": 283,
+    "model_calls": 4,
+    "tool_calls": 10,
+    "wall_ms": 7228.935417253524,
+    "model_ms": 7200.778208,
+    "overhead_ms": 28.157209253524343,
+    "error": "",
+    "answer_preview": "MATH-SHEPHERD includes reinforcement learning with step-by-step PPO, automatic process annotation, and hard/soft reward estimation. Although it explicitly calls",
+    "full_answer": "MATH-SHEPHERD includes reinforcement learning with step-by-step PPO, automatic process annotation, and hard/soft reward estimation. Although it explicitly calls the baseline \u201cself-consistency,\u201d *Let\u2019s Verify Step by Step* already compares process and outcome reward models against majority voting, which is the equivalent baseline. Therefore, C is not an improvement unique to MATH-SHEPHERD.\n\nThe correct answer is (C).",
+    "blackboard_telemetry": {
+      "format": "markdown",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 67,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 103145
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 10
+      },
+      "returned_characters": {
+        "search_document": 83163
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f958b3bb02136c067c5219",
+    "domain": "Single-Document QA",
+    "sub_domain": "Governmental",
+    "framework": "ish_blackboard",
+    "target": "C",
+    "correct": true,
+    "total_tokens": 13296,
+    "reasoning_tokens": 261,
+    "model_calls": 3,
+    "tool_calls": 8,
+    "wall_ms": 6177.317332942039,
+    "model_ms": 6155.245875,
+    "overhead_ms": 22.07145794203916,
+    "error": "",
+    "answer_preview": "The evidence best supports **C**. Kelo expanded the legally permissible scope of eminent domain, and New York enacted no meaningful legislative restrictions aft",
+    "full_answer": "The evidence best supports **C**. Kelo expanded the legally permissible scope of eminent domain, and New York enacted no meaningful legislative restrictions afterward. Nevertheless, condemnations for urban renewal declined sharply because local officials responded to public opposition, political pressures, planning needs, and market conditions. Thus, executive discretion and political accountability shaped actual policy more than formal judicial limits or legislative reform. The case also suggests that constitutional governance should not be assessed solely by the breadth of judicially permitted power; practical restraints arise through public reactions and executive decision-making, while high-profile litigation can catalyze those restraints.\n\nThe correct answer is (C).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 364,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 90772
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 4,
+        "read_document_lines": 4
+      },
+      "returned_characters": {
+        "search_document": 9524,
+        "read_document_lines": 22081
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "6703a0ecbb02136c067cd11b",
+    "domain": "Long Structured Data Understanding",
+    "sub_domain": "Table QA",
+    "framework": "ish_blackboard",
+    "target": "A",
+    "correct": true,
+    "total_tokens": 105689,
+    "reasoning_tokens": 543,
+    "model_calls": 4,
+    "tool_calls": 7,
+    "wall_ms": 10154.823457822204,
+    "model_ms": 10117.278540000001,
+    "overhead_ms": 37.54491782220248,
+    "error": "",
+    "answer_preview": "The reports span the period from the 1850s through the 1890s, with recurring attention to church expansion and physical presence. The document includes a 1851 s",
+    "full_answer": "The reports span the period from the 1850s through the 1890s, with recurring attention to church expansion and physical presence. The document includes a 1851 sermon explicitly raising funds for \u201cthe erection of a new church,\u201d while later evidence describes continued church construction and renovations in New Brunswick. By contrast, the reports do not show a clear late-century shift toward charitable or social services; missionary references remain present, but infrastructure is a prominent and persistent concern.\n\nThe correct answer is (A).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 172,
+      "inspect_calls": 1,
+      "read_calls": 0,
+      "returned_characters": 9654,
+      "search_calls": 1,
+      "search_no_hits": 0,
+      "source_characters": 246048
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {},
+      "returned_characters": {},
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "670cf1c0bb02136c067d26e5",
+    "domain": "Single-Document QA",
+    "sub_domain": "Detective",
+    "framework": "ish_blackboard",
+    "target": "A",
+    "correct": false,
+    "total_tokens": 96002,
+    "reasoning_tokens": 2084,
+    "model_calls": 2,
+    "tool_calls": 1,
+    "wall_ms": 16246.378291398287,
+    "model_ms": 16194.571458999999,
+    "overhead_ms": 51.80683239828795,
+    "error": "",
+    "answer_preview": "The correct answer is (D).",
+    "full_answer": "The correct answer is (D).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 1,
+      "full_read_characters": 399444,
+      "indexed_passages": 264,
+      "inspect_calls": 0,
+      "read_calls": 1,
+      "returned_characters": 399444,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 399444
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {},
+      "returned_characters": {},
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f94f9ebb02136c067c4fde",
+    "domain": "Multi-Document QA",
+    "sub_domain": "Governmental",
+    "framework": "ish_blackboard",
+    "target": "D",
+    "correct": false,
+    "total_tokens": 33320,
+    "reasoning_tokens": 660,
+    "model_calls": 5,
+    "tool_calls": 13,
+    "wall_ms": 11889.918874949217,
+    "model_ms": 11691.910626,
+    "overhead_ms": 198.00824894921607,
+    "error": "",
+    "answer_preview": "The reports show a progression from rapid expansion of telehealth and virtual care during COVID-19 to formal, system-wide integration. The 2020\u201321 report descri",
+    "full_answer": "The reports show a progression from rapid expansion of telehealth and virtual care during COVID-19 to formal, system-wide integration. The 2020\u201321 report describes rapid deployment while also beginning strategic planning, including a coordinated approach to sustainably scale virtual care. By 2022\u201323, the NSW Virtual Care Strategy 2021\u20132026 and implementation guidance embedded telehealth, video conferencing and remote monitoring into ongoing care models.\n\nThus, B best captures the evolution, while C and D overstate the extent to which the earlier tools were merely temporary crisis measures.\n\nThe correct answer is (B).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 4864,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 2007494
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 5,
+        "read_document_lines": 7
+      },
+      "returned_characters": {
+        "search_document": 21660,
+        "read_document_lines": 18285
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "671b1335bb02136c067d4e88",
+    "domain": "Long-dialogue History Understanding",
+    "sub_domain": "Agent history QA",
+    "framework": "ish_blackboard",
+    "target": "C",
+    "correct": true,
+    "total_tokens": 42086,
+    "reasoning_tokens": 487,
+    "model_calls": 6,
+    "tool_calls": 15,
+    "wall_ms": 10990.601291880012,
+    "model_ms": 10962.161375,
+    "overhead_ms": 28.43991688001188,
+    "error": "",
+    "answer_preview": "The correct answer is (C).",
+    "full_answer": "The correct answer is (C).",
+    "blackboard_telemetry": {
+      "format": "json",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 1728,
+      "inspect_calls": 1,
+      "read_calls": 4,
+      "returned_characters": 23897,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 92437
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 4
+      },
+      "returned_characters": {
+        "search_document": 1532
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66ebc4af5a08c7b9b35dede0",
+    "domain": "Single-Document QA",
+    "sub_domain": "Academic",
+    "framework": "ish_blackboard",
+    "target": "A",
+    "correct": false,
+    "total_tokens": 37175,
+    "reasoning_tokens": 204,
+    "model_calls": 6,
+    "tool_calls": 14,
+    "wall_ms": 9791.471875272691,
+    "model_ms": 9761.017167,
+    "overhead_ms": 30.454708272691278,
+    "error": "",
+    "answer_preview": "The passage states that the emulator action space includes tapping and sliding using normalized screen coordinates, typing variable-length text, and pressing bu",
+    "full_answer": "The passage states that the emulator action space includes tapping and sliding using normalized screen coordinates, typing variable-length text, and pressing buttons such as HOME, BACK, and ENTER. This matches choice B. The other options incorrectly describe the performance gains, curriculum, or cross-entropy usage.\n\nThe correct answer is (B).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 493,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 88623
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 8,
+        "read_document_lines": 6
+      },
+      "returned_characters": {
+        "search_document": 11588,
+        "read_document_lines": 21443
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66ed875e821e116aacb2023e",
+    "domain": "Multi-Document QA",
+    "sub_domain": "Academic",
+    "framework": "ish_blackboard",
+    "target": "A",
+    "correct": false,
+    "total_tokens": 163841,
+    "reasoning_tokens": 929,
+    "model_calls": 13,
+    "tool_calls": 12,
+    "wall_ms": 21809.784417040646,
+    "model_ms": 21739.949168,
+    "overhead_ms": 69.83524904064689,
+    "error": "",
+    "answer_preview": "Badiou identifies cultural and historical relativism as a major feature of contemporary politics, particularly its fragmentation into closed identities. This al",
+    "full_answer": "Badiou identifies cultural and historical relativism as a major feature of contemporary politics, particularly its fragmentation into closed identities. This aligns with Wang Hui\u2019s critique of cultural relativism.\n\nThe correct answer is (C).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 1301,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 1972,
+      "search_calls": 2,
+      "search_no_hits": 1,
+      "source_characters": 259071
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 2,
+        "read_document_lines": 3
+      },
+      "returned_characters": {
+        "search_document": 218,
+        "read_document_lines": 11790
+      },
+      "search_no_hits": 2
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66ed910a821e116aacb2033b",
+    "domain": "Single-Document QA",
+    "sub_domain": "Legal",
+    "framework": "ish_blackboard",
+    "target": "A",
+    "correct": true,
+    "total_tokens": 20472,
+    "reasoning_tokens": 173,
+    "model_calls": 4,
+    "tool_calls": 8,
+    "wall_ms": 5812.115875072777,
+    "model_ms": 5792.1772089999995,
+    "overhead_ms": 19.938666072777778,
+    "error": "",
+    "answer_preview": "Option A is wrong. The text states that there is no generally accepted legal definition of \u201cdisaster\u201d in international law, although the ILC Draft Articles prov",
+    "full_answer": "Option A is wrong. The text states that there is no generally accepted legal definition of \u201cdisaster\u201d in international law, although the ILC Draft Articles provide a working definition and identify converging criteria. The text also supports the inclusion of both natural and human-made causes, human-rights protection, and cooperation among affected states and assisting actors.\n\nThe correct answer is (A).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 323,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 2105,
+      "search_calls": 1,
+      "search_no_hits": 0,
+      "source_characters": 70157
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 3,
+        "read_document_lines": 4
+      },
+      "returned_characters": {
+        "search_document": 6074,
+        "read_document_lines": 28483
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66ec3d1d821e116aacb1c622",
+    "domain": "Single-Document QA",
+    "sub_domain": "Legal",
+    "framework": "ish_blackboard",
+    "target": "B",
+    "correct": true,
+    "total_tokens": 7420,
+    "reasoning_tokens": 96,
+    "model_calls": 3,
+    "tool_calls": 5,
+    "wall_ms": 3933.176292106509,
+    "model_ms": 3914.132334,
+    "overhead_ms": 19.043958106509308,
+    "error": "",
+    "answer_preview": "The document explicitly mentions advancing construction of the Shanghai Section of Shanghai-Nantong Railway Phase II and the Shanghai section of the Shanghai-Ch",
+    "full_answer": "The document explicitly mentions advancing construction of the Shanghai Section of Shanghai-Nantong Railway Phase II and the Shanghai section of the Shanghai-Chongqing-Chengdu High-Speed Railway. The correct answer is (B).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 357,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 93445
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 4,
+        "read_document_lines": 1
+      },
+      "returned_characters": {
+        "search_document": 10002,
+        "read_document_lines": 1466
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "6725dc28bb02136c067d8555",
+    "domain": "Long In-context Learning",
+    "sub_domain": "Many-shot learning",
+    "framework": "ish_blackboard",
+    "target": "D",
+    "correct": true,
+    "total_tokens": 81071,
+    "reasoning_tokens": 662,
+    "model_calls": 10,
+    "tool_calls": 9,
+    "wall_ms": 16921.434750314802,
+    "model_ms": 16868.064123,
+    "overhead_ms": 53.37062731480182,
+    "error": "",
+    "answer_preview": "The correct answer is (D).",
+    "full_answer": "The correct answer is (D).",
+    "blackboard_telemetry": {
+      "format": "json",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 817,
+      "inspect_calls": 1,
+      "read_calls": 0,
+      "returned_characters": 17961,
+      "search_calls": 2,
+      "search_no_hits": 0,
+      "source_characters": 433523
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 1
+      },
+      "returned_characters": {
+        "search_document": 8995
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66ecfe1e821e116aacb1e41c",
+    "domain": "Single-Document QA",
+    "sub_domain": "Financial",
+    "framework": "ish_blackboard",
+    "target": "C",
+    "correct": false,
+    "total_tokens": 24544,
+    "reasoning_tokens": 185,
+    "model_calls": 5,
+    "tool_calls": 10,
+    "wall_ms": 7576.110417023301,
+    "model_ms": 7532.820874,
+    "overhead_ms": 43.28954302330112,
+    "error": "",
+    "answer_preview": "The document explains that IP is a relatively reliable, high-frequency indicator, but it covers only industrial enterprises with annual sales of RMB 20 million ",
+    "full_answer": "The document explains that IP is a relatively reliable, high-frequency indicator, but it covers only industrial enterprises with annual sales of RMB 20 million or more\u2014representing more than 80% of industrial value added but not the entire sector. GDP is more comprehensive, yet its historically smooth growth rates, especially during downturns, have raised doubts about its accuracy. Thus, neither measure should be used in isolation.\n\nThe correct answer is (A).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 1366,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 312284
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 4,
+        "read_document_lines": 6
+      },
+      "returned_characters": {
+        "search_document": 8357,
+        "read_document_lines": 20641
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66fa7f1dbb02136c067c6e6b",
+    "domain": "Multi-Document QA",
+    "sub_domain": "Multi-news",
+    "framework": "ish_blackboard",
+    "target": "D",
+    "correct": true,
+    "total_tokens": 10457,
+    "reasoning_tokens": 160,
+    "model_calls": 3,
+    "tool_calls": 12,
+    "wall_ms": 5258.928958792239,
+    "model_ms": 5237.944209,
+    "overhead_ms": 20.9847497922392,
+    "error": "",
+    "answer_preview": "ALTUVIIIO treats hemophilia A, a blood-clotting disorder, while Sarclisa treats multiple myeloma, a blood cancer. The releases identify Dupixent as a COPD treat",
+    "full_answer": "ALTUVIIIO treats hemophilia A, a blood-clotting disorder, while Sarclisa treats multiple myeloma, a blood cancer. The releases identify Dupixent as a COPD treatment, and tolebrutinib and Aubagio as treatments studied for multiple sclerosis. Placebo is not an active treatment.\n\nTherefore, the products that cannot usually be used to treat blood diseases are \u2461, \u2463, \u2464, and \u2465.\n\nThe correct answer is (D).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 265,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 65069
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 6,
+        "read_document_lines": 6
+      },
+      "returned_characters": {
+        "search_document": 11764,
+        "read_document_lines": 5696
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "6723a1ccbb02136c067d70b3",
+    "domain": "Single-Document QA",
+    "sub_domain": "Event ordering",
+    "framework": "ish_blackboard",
+    "target": "D",
+    "correct": true,
+    "total_tokens": 52081,
+    "reasoning_tokens": 231,
+    "model_calls": 4,
+    "tool_calls": 12,
+    "wall_ms": 6897.2861669026315,
+    "model_ms": 6838.198875,
+    "overhead_ms": 59.08729190263148,
+    "error": "",
+    "answer_preview": "The narratives follow chronological order:  1. The childhood lawn-mower incident appears first. 4. Mama Love is bailed out but cannot return home due to bail co",
+    "full_answer": "The narratives follow chronological order:\n\n1. The childhood lawn-mower incident appears first.\n4. Mama Love is bailed out but cannot return home due to bail conditions.\n2. She is falsely accused of driving by Kaden\u2019s daycare.\n3. The judge later offers the probation-versus-collection-agency choice.\n\nThe correct answer is (D).",
+    "blackboard_telemetry": {
+      "format": "json",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 315,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 522256
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 11,
+        "read_document_lines": 1
+      },
+      "returned_characters": {
+        "search_document": 95488,
+        "read_document_lines": 5
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "6724c788bb02136c067d792d",
+    "domain": "Long Structured Data Understanding",
+    "sub_domain": "Knowledge graph reasoning",
+    "framework": "ish_blackboard",
+    "target": "B",
+    "correct": true,
+    "total_tokens": 168648,
+    "reasoning_tokens": 433,
+    "model_calls": 12,
+    "tool_calls": 26,
+    "wall_ms": 21878.291750326753,
+    "model_ms": 21652.517916999997,
+    "overhead_ms": 225.77383332675527,
+    "error": "",
+    "answer_preview": "Q181659 received the World Fantasy Award for Life Achievement in 1995. The award\u2019s inception year was 1975.  The correct answer is (B).",
+    "full_answer": "Q181659 received the World Fantasy Award for Life Achievement in 1995. The award\u2019s inception year was 1975.\n\nThe correct answer is (B).",
+    "blackboard_telemetry": {
+      "format": "json",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 17799,
+      "inspect_calls": 1,
+      "read_calls": 0,
+      "returned_characters": 2326,
+      "search_calls": 2,
+      "search_no_hits": 0,
+      "source_characters": 550914
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {},
+      "returned_characters": {},
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66ebee0a5a08c7b9b35e1d05",
+    "domain": "Multi-Document QA",
+    "sub_domain": "Academic",
+    "framework": "ish_blackboard",
+    "target": "D",
+    "correct": false,
+    "total_tokens": 34018,
+    "reasoning_tokens": 416,
+    "model_calls": 6,
+    "tool_calls": 14,
+    "wall_ms": 11381.334667094052,
+    "model_ms": 11353.030915000001,
+    "overhead_ms": 28.30375209405065,
+    "error": "",
+    "answer_preview": "The document states that Meta-ControlNet dynamically modulates the reference-conditioning strength according to the similarity between the concept image and the",
+    "full_answer": "The document states that Meta-ControlNet dynamically modulates the reference-conditioning strength according to the similarity between the concept image and the 3D reference. Its meta-signals alter the reference pathway at multiple feature scales, producing adaptive control signals rather than forcing the diffusion model to follow the reference unconditionally.\n\nDuring backpropagation, this effectively weights the influence of reference-derived features: well-aligned references receive stronger learning influence, while misaligned references contribute less, reducing the risk that erroneous geometry dominates the denoising objective. This is distinct from dynamic reference routing, which handles noise-level-dependent CCM resolution. The modulation is essential because it allows the model to exploit useful shape guidance while remaining faithful to the concept image, improving robustness and generalization to imperfect retrieved references.\n\nThe correct answer is (A).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 528,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 104878
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 8,
+        "read_document_lines": 6
+      },
+      "returned_characters": {
+        "search_document": 14092,
+        "read_document_lines": 16839
+      },
+      "search_no_hits": 2
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "6725d977bb02136c067d8373",
+    "domain": "Long In-context Learning",
+    "sub_domain": "Many-shot learning",
+    "framework": "ish_blackboard",
+    "target": "A",
+    "correct": true,
+    "total_tokens": 153777,
+    "reasoning_tokens": 2521,
+    "model_calls": 20,
+    "tool_calls": 59,
+    "wall_ms": 45128.6342497915,
+    "model_ms": 45035.770001,
+    "overhead_ms": 92.86424879150582,
+    "error": "",
+    "answer_preview": "The correct answer is (A).",
+    "full_answer": "The correct answer is (A).",
+    "blackboard_telemetry": {
+      "format": "json",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 4224,
+      "inspect_calls": 1,
+      "read_calls": 2,
+      "returned_characters": 3987,
+      "search_calls": 1,
+      "search_no_hits": 1,
+      "source_characters": 496131
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 28,
+        "read_document_lines": 3
+      },
+      "returned_characters": {
+        "search_document": 34823,
+        "read_document_lines": 658
+      },
+      "search_no_hits": 5
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "671b3fa1bb02136c067d5353",
+    "domain": "Long-dialogue History Understanding",
+    "sub_domain": "Agent history QA",
+    "framework": "ish_blackboard",
+    "target": "C",
+    "correct": true,
+    "total_tokens": 71857,
+    "reasoning_tokens": 673,
+    "model_calls": 8,
+    "tool_calls": 12,
+    "wall_ms": 13283.82616583258,
+    "model_ms": 13261.115751,
+    "overhead_ms": 22.710414832579772,
+    "error": "",
+    "answer_preview": "The utility totals are highest for player_0 and player_5 (140 each). The correct answer is (C).",
+    "full_answer": "The utility totals are highest for player_0 and player_5 (140 each). The correct answer is (C).",
+    "blackboard_telemetry": {
+      "format": "json",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 1930,
+      "inspect_calls": 1,
+      "read_calls": 6,
+      "returned_characters": 4720,
+      "search_calls": 1,
+      "search_no_hits": 0,
+      "source_characters": 112363
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {},
+      "returned_characters": {},
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f3e58c821e116aacb2fabc",
+    "domain": "Multi-Document QA",
+    "sub_domain": "Governmental",
+    "framework": "ish_blackboard",
+    "target": "B",
+    "correct": true,
+    "total_tokens": 23210,
+    "reasoning_tokens": 926,
+    "model_calls": 5,
+    "tool_calls": 15,
+    "wall_ms": 13722.798083443195,
+    "model_ms": 13626.511667,
+    "overhead_ms": 96.28641644319396,
+    "error": "",
+    "answer_preview": "The false statements are:  - **(2)** False: China\u2019s national carbon market was not formally established by 2017; the national ETS began later. - **(4)** False: ",
+    "full_answer": "The false statements are:\n\n- **(2)** False: China\u2019s national carbon market was not formally established by 2017; the national ETS began later.\n- **(4)** False: The document reports **3,023** personnel, not 2,023, and **362** administrative personnel, not 342.\n- **(5)** False: Ambient PM pollution\u2019s global share increased from **23.0% to 29.0%**, a six-percentage-point rise, not 5%.\n\nStatement (3) accurately reflects the document\u2019s description of **political systems theory**, and (1) is consistent with the LCC findings.\n\nThe correct answer is (B).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 4147,
+      "inspect_calls": 0,
+      "read_calls": 3,
+      "returned_characters": 20284,
+      "search_calls": 7,
+      "search_no_hits": 0,
+      "source_characters": 645893
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {},
+      "returned_characters": {},
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "6725e2febb02136c067d8717",
+    "domain": "Single-Document QA",
+    "sub_domain": "Event ordering",
+    "framework": "ish_blackboard",
+    "target": "D",
+    "correct": true,
+    "total_tokens": 16340,
+    "reasoning_tokens": 194,
+    "model_calls": 3,
+    "tool_calls": 5,
+    "wall_ms": 5230.078416876495,
+    "model_ms": 5213.8949999999995,
+    "overhead_ms": 16.183416876495357,
+    "error": "",
+    "answer_preview": "The narratives proceed chronologically as follows:  1. The team arrives at the cruise ship and prepares to secure Sean Arnet.   3. Petra finds the elderly touri",
+    "full_answer": "The narratives proceed chronologically as follows:\n\n1. The team arrives at the cruise ship and prepares to secure Sean Arnet.  \n3. Petra finds the elderly tourists with Constable Paniula\u2019s diary.  \n4. Rachael and Petra visit the reconstructed Viking longhouse at Brattahl\u00ed\u00f0.  \n2. Petra is tackled by American operatives amid the helicopter landing.\n\nThe correct answer is (D).",
+    "blackboard_telemetry": {
+      "format": "json",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 72,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 44975,
+      "search_calls": 5,
+      "search_no_hits": 0,
+      "source_characters": 121347
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {},
+      "returned_characters": {},
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f2a414821e116aacb2a3af",
+    "domain": "Long Structured Data Understanding",
+    "sub_domain": "Table QA",
+    "framework": "ish_blackboard",
+    "target": "B",
+    "correct": false,
+    "total_tokens": 13947,
+    "reasoning_tokens": 40,
+    "model_calls": 3,
+    "tool_calls": 4,
+    "wall_ms": 3982.322665862739,
+    "model_ms": 3909.4971670000004,
+    "overhead_ms": 72.82549886273864,
+    "error": "",
+    "answer_preview": "The model best suited for identifying genes related to neuron migration is the **NerDLModel**, trained on the **Cancer Genetics (CG) task of the BioNLP Shared T",
+    "full_answer": "The model best suited for identifying genes related to neuron migration is the **NerDLModel**, trained on the **Cancer Genetics (CG) task of the BioNLP Shared Task 2013** with clinical embeddings. This model extracts entities including **Gene_or_gene_product**, making it appropriate for identifying genes.\n\nThe correct answer is (C).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 1364,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 871676
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 3,
+        "read_document_lines": 1
+      },
+      "returned_characters": {
+        "search_document": 14884,
+        "read_document_lines": 5443
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66ee4c55821e116aacb21596",
+    "domain": "Single-Document QA",
+    "sub_domain": "Academic",
+    "framework": "ish_blackboard",
+    "target": "D",
+    "correct": true,
+    "total_tokens": 75727,
+    "reasoning_tokens": 433,
+    "model_calls": 7,
+    "tool_calls": 15,
+    "wall_ms": 12780.450040940195,
+    "model_ms": 12636.749041,
+    "overhead_ms": 143.7009999401962,
+    "error": "",
+    "answer_preview": "The document identifies the Council of Trent\u2019s expansion of papal authority as contributing to the controversy (lines 627\u2013645), and it describes disputes over C",
+    "full_answer": "The document identifies the Council of Trent\u2019s expansion of papal authority as contributing to the controversy (lines 627\u2013645), and it describes disputes over Chinese religious terminology and translation (lines 11448\u20131154). It also emphasizes the difficulty missionaries faced in understanding Chinese language, thought, and rites (lines 9443\u20139459). However, the Jesuits used associations to supervise and direct Chinese Christians\u2019 piety, rather than losing control of them (lines 14325\u201314343).\n\nThe correct answer is (D).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 4084,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 1223145
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 8,
+        "read_document_lines": 7
+      },
+      "returned_characters": {
+        "search_document": 20766,
+        "read_document_lines": 41707
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f4cd2c821e116aacb316ef",
+    "domain": "Single-Document QA",
+    "sub_domain": "Financial",
+    "framework": "ish_blackboard",
+    "target": "D",
+    "correct": true,
+    "total_tokens": 29069,
+    "reasoning_tokens": 255,
+    "model_calls": 6,
+    "tool_calls": 19,
+    "wall_ms": 9679.199957754463,
+    "model_ms": 9624.66625,
+    "overhead_ms": 54.53370775446274,
+    "error": "",
+    "answer_preview": "The document emphasizes that agricultural human capital strengthens productivity, market access, empowerment, resilience and the inclusion of marginalized group",
+    "full_answer": "The document emphasizes that agricultural human capital strengthens productivity, market access, empowerment, resilience and the inclusion of marginalized groups. It also warns that social, institutional and political contexts shape who benefits from investments. This most directly supports the scenario describing persistent poverty and exclusion from emerging markets among marginalized groups.\n\nThe correct answer is (D).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 2337,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 1358,
+      "search_calls": 1,
+      "search_no_hits": 0,
+      "source_characters": 329047
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 10,
+        "read_document_lines": 8
+      },
+      "returned_characters": {
+        "search_document": 10861,
+        "read_document_lines": 27229
+      },
+      "search_no_hits": 1
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f2c44e821e116aacb2b826",
+    "domain": "Multi-Document QA",
+    "sub_domain": "Academic",
+    "framework": "ish_blackboard",
+    "target": "C",
+    "correct": true,
+    "total_tokens": 58490,
+    "reasoning_tokens": 460,
+    "model_calls": 4,
+    "tool_calls": 10,
+    "wall_ms": 8818.72691726312,
+    "model_ms": 8747.778418,
+    "overhead_ms": 70.94849926312054,
+    "error": "",
+    "answer_preview": "Chroma is explicitly based on a diffusion process and can generate protein structures and sequences. Its ProCap model predicts protein captions from a **noised ",
+    "full_answer": "Chroma is explicitly based on a diffusion process and can generate protein structures and sequences. Its ProCap model predicts protein captions from a **noised protein backbone**, not independently from a 1D sequence. The GPT-4 report also discusses biological and chemical tasks, and both works cite Vaswani et al.\u2019s *Attention Is All You Need*.\n\nThe correct answer is (C).",
+    "blackboard_telemetry": {
+      "format": "markdown",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 322,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 8938,
+      "search_calls": 2,
+      "search_no_hits": 0,
+      "source_characters": 488760
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 7
+      },
+      "returned_characters": {
+        "search_document": 61481
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66ec3fa7821e116aacb1c75d",
+    "domain": "Long In-context Learning",
+    "sub_domain": "User guide QA",
+    "framework": "ish_blackboard",
+    "target": "B",
+    "correct": true,
+    "total_tokens": 18040,
+    "reasoning_tokens": 144,
+    "model_calls": 5,
+    "tool_calls": 10,
+    "wall_ms": 7293.827416840941,
+    "model_ms": 7206.365334,
+    "overhead_ms": 87.46208284094064,
+    "error": "",
+    "answer_preview": "The incorrect statement is **B**. The instruction book specifies that the color temperature can be set from **2500K to 10000K**, so **2400K** is not available. ",
+    "full_answer": "The incorrect statement is **B**. The instruction book specifies that the color temperature can be set from **2500K to 10000K**, so **2400K** is not available. The other statements are supported by the manual: burst pictures can continue after the burst rate drops, Touch Tab can be enabled in the Custom menu, and data may still be damaged despite the write-protect switch being set to LOCK.\n\nThe correct answer is (B).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 4914,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 629200
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 5,
+        "read_document_lines": 5
+      },
+      "returned_characters": {
+        "search_document": 7440,
+        "read_document_lines": 6233
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66fe8eb3bb02136c067ca35f",
+    "domain": "Single-Document QA",
+    "sub_domain": "Legal",
+    "framework": "ish_blackboard",
+    "target": "D",
+    "correct": false,
+    "total_tokens": 16999,
+    "reasoning_tokens": 403,
+    "model_calls": 4,
+    "tool_calls": 11,
+    "wall_ms": 7667.230417020619,
+    "model_ms": 7646.027166,
+    "overhead_ms": 21.203251020619064,
+    "error": "",
+    "answer_preview": "The paper distinguishes permanent neutrality as a legally binding status established by treaty or unilateral declaration, while non-alignment is primarily a pol",
+    "full_answer": "The paper distinguishes permanent neutrality as a legally binding status established by treaty or unilateral declaration, while non-alignment is primarily a political doctrine centered on non-participation in military alliances. Therefore, the best choice is B.\n\nThe correct answer is (B).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 298,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 64715
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 4,
+        "read_document_lines": 7
+      },
+      "returned_characters": {
+        "search_document": 4767,
+        "read_document_lines": 24879
+      },
+      "search_no_hits": 1
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "6724631ebb02136c067d7300",
+    "domain": "Single-Document QA",
+    "sub_domain": "Event ordering",
+    "framework": "ish_blackboard",
+    "target": "D",
+    "correct": true,
+    "total_tokens": 89734,
+    "reasoning_tokens": 684,
+    "model_calls": 5,
+    "tool_calls": 16,
+    "wall_ms": 11831.844791769981,
+    "model_ms": 11699.208958,
+    "overhead_ms": 132.63583376998213,
+    "error": "",
+    "answer_preview": "The narratives occur in this chronological order:  - **4**: The mother\u2019s letter occurs in the early period of married life, around 1900. - **2**: Philipose\u2019s fi",
+    "full_answer": "The narratives occur in this chronological order:\n\n- **4**: The mother\u2019s letter occurs in the early period of married life, around 1900.\n- **2**: Philipose\u2019s first car ride occurs during his childhood.\n- **1**: Ninan\u2019s premature birth occurs later, in 1923.\n- **3**: Mariamma observes Digby\u2019s tendon surgery much later, in the 1970s.\n\nThe correct answer is (D).",
+    "blackboard_telemetry": {
+      "format": "json",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 826,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 1355721
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 16
+      },
+      "returned_characters": {
+        "search_document": 140458
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f2cacb821e116aacb2ba50",
+    "domain": "Multi-Document QA",
+    "sub_domain": "Academic",
+    "framework": "ish_blackboard",
+    "target": "C",
+    "correct": true,
+    "total_tokens": 30349,
+    "reasoning_tokens": 319,
+    "model_calls": 3,
+    "tool_calls": 8,
+    "wall_ms": 6087.4328329227865,
+    "model_ms": 6001.213999,
+    "overhead_ms": 86.21883392278687,
+    "error": "",
+    "answer_preview": "The incorrect statement is C. The article reports that GPT-4\u2019s few-shot DTA performance still falls considerably behind existing deep-learning models such as SM",
+    "full_answer": "The incorrect statement is C. The article reports that GPT-4\u2019s few-shot DTA performance still falls considerably behind existing deep-learning models such as SMT-DTA, rather than being almost comparable.\n\nThe correct answer is (C).",
+    "blackboard_telemetry": {
+      "format": "markdown",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 540,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 760508
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 8
+      },
+      "returned_characters": {
+        "search_document": 66745
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66ed3148821e116aacb1f2ce",
+    "domain": "Single-Document QA",
+    "sub_domain": "Legal",
+    "framework": "ish_blackboard",
+    "target": "B",
+    "correct": true,
+    "total_tokens": 50327,
+    "reasoning_tokens": 177,
+    "model_calls": 7,
+    "tool_calls": 9,
+    "wall_ms": 8991.842458955944,
+    "model_ms": 8959.347291,
+    "overhead_ms": 32.49516795594354,
+    "error": "",
+    "answer_preview": "The Panel interpreted \u201ccommercial scale\u201d under Article 61 as a relative concept involving magnitude, extent, degree, or proportion, assessed according to the fa",
+    "full_answer": "The Panel interpreted \u201ccommercial scale\u201d under Article 61 as a relative concept involving magnitude, extent, degree, or proportion, assessed according to the facts and circumstances of each case. Thus, Article 61 does not prescribe one fixed quantitative criminal threshold, and China\u2019s thresholds do not automatically violate the provision. The Panel ultimately found that the United States had not established an inconsistency. \n\nThe correct answer is (B).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 715,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 200258
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 2,
+        "read_document_lines": 7
+      },
+      "returned_characters": {
+        "search_document": 5584,
+        "read_document_lines": 43193
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f016e6821e116aacb25497",
+    "domain": "Multi-Document QA",
+    "sub_domain": "Legal",
+    "framework": "ish_blackboard",
+    "target": "D",
+    "correct": true,
+    "total_tokens": 27193,
+    "reasoning_tokens": 297,
+    "model_calls": 5,
+    "tool_calls": 15,
+    "wall_ms": 9035.191957838833,
+    "model_ms": 8969.227626,
+    "overhead_ms": 65.96433183883346,
+    "error": "",
+    "answer_preview": "The risks apply in all three situations:  - **A:** Wind farms near Natura 2000 sites may trigger strict assessment and protection requirements under the Habitat",
+    "full_answer": "The risks apply in all three situations:\n\n- **A:** Wind farms near Natura 2000 sites may trigger strict assessment and protection requirements under the Habitats Directive; an expert consultation does not eliminate those risks.\n- **B:** Offshore renewable energy projects face licensing, environmental-impact assessment, and potential Natura 2000 issues because of uncertain effects on marine ecosystems.\n- **C:** Switching factories back to fuel-based energy production can create greenhouse-gas emissions, emissions-trading, monitoring, and other EU climate-law compliance risks.\n\nThe correct answer is (D).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 2677,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 314738
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 9,
+        "read_document_lines": 6
+      },
+      "returned_characters": {
+        "search_document": 8048,
+        "read_document_lines": 24080
+      },
+      "search_no_hits": 2
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "67246903bb02136c067d74f2",
+    "domain": "Single-Document QA",
+    "sub_domain": "Event ordering",
+    "framework": "ish_blackboard",
+    "target": "A",
+    "correct": true,
+    "total_tokens": 28774,
+    "reasoning_tokens": 196,
+    "model_calls": 3,
+    "tool_calls": 8,
+    "wall_ms": 6254.241125192493,
+    "model_ms": 6192.558333,
+    "overhead_ms": 61.68279219249325,
+    "error": "",
+    "answer_preview": "The document places the events in this sequence:  1. Cameron finds the class ring and photograph in his aunt\u2019s box. 4. Cameron learns that the airline lost his ",
+    "full_answer": "The document places the events in this sequence:\n\n1. Cameron finds the class ring and photograph in his aunt\u2019s box.\n4. Cameron learns that the airline lost his jewelry-filled bag.\n2. Tova finds Daphne Cassmore\u2019s name in Erik\u2019s yearbook.\n3. Cameron arrives at the cocktail lounge and meets the green-haired girl.\n\nThe correct answer is (A).",
+    "blackboard_telemetry": {
+      "format": "json",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 359,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 601885
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 8
+      },
+      "returned_characters": {
+        "search_document": 71960
+      },
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f618f1bb02136c067c16f9",
+    "domain": "Single-Document QA",
+    "sub_domain": "Governmental",
+    "framework": "ish_blackboard",
+    "target": "D",
+    "correct": false,
+    "total_tokens": 36367,
+    "reasoning_tokens": 242,
+    "model_calls": 8,
+    "tool_calls": 14,
+    "wall_ms": 11410.9314577654,
+    "model_ms": 11377.073583,
+    "overhead_ms": 33.85787476540099,
+    "error": "",
+    "answer_preview": "Section 101 provides funding for continuing projects or activities conducted in fiscal year 2024. The other choices misstate the document\u2019s provisions or dates.",
+    "full_answer": "Section 101 provides funding for continuing projects or activities conducted in fiscal year 2024. The other choices misstate the document\u2019s provisions or dates.\n\nThe correct answer is (B).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 643,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 0,
+      "search_calls": 0,
+      "search_no_hits": 0,
+      "source_characters": 58772
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {
+        "search_document": 7,
+        "read_document_lines": 7
+      },
+      "returned_characters": {
+        "search_document": 5075,
+        "read_document_lines": 13396
+      },
+      "search_no_hits": 1
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "66f2a255821e116aacb2a20b",
+    "domain": "Long In-context Learning",
+    "sub_domain": "New language translation",
+    "framework": "ish_blackboard",
+    "target": "D",
+    "correct": true,
+    "total_tokens": 42294,
+    "reasoning_tokens": 436,
+    "model_calls": 5,
+    "tool_calls": 10,
+    "wall_ms": 10031.71429084614,
+    "model_ms": 9677.505834,
+    "overhead_ms": 354.2084568461396,
+    "error": "",
+    "answer_preview": "\u6587\u6863\u4e2d\u8bcd\u4e49\u663e\u793a\uff1a`ceiq` \u662f\u201c\u6700\u201d\uff0c`muengh` \u662f\u201c\u5e0c\u671b/\u76fc\u671b\u201d\uff0c`gyoengqbeixnuengx` \u662f\u201c\u4e61\u4eb2\u201d\uff0c`donq` \u662f\u201c\u4e00\u987f\u201d\uff0c`imq` \u662f\u201c\u9971\u201d\uff0c`baezlaeng` \u662f\u201c\u4ee5\u540e\u201d\uff0c`caiqlij` \u662f\u201c\u5e76\u4e14\u201d\uff0c`seizseiz` \u662f\u201c\u7ecf\u5e38\u201d\u3002\u56e0\u6b64\u53e5\u610f\u662f\u201c\u6211\u5f88\u671f\u76fc\u7684\u4e00\u4ef6\u4e8b\u662f\u4ec0\u4e48\u5462\uff0c\u5c31\u662f",
+    "full_answer": "\u6587\u6863\u4e2d\u8bcd\u4e49\u663e\u793a\uff1a`ceiq` \u662f\u201c\u6700\u201d\uff0c`muengh` \u662f\u201c\u5e0c\u671b/\u76fc\u671b\u201d\uff0c`gyoengqbeixnuengx` \u662f\u201c\u4e61\u4eb2\u201d\uff0c`donq` \u662f\u201c\u4e00\u987f\u201d\uff0c`imq` \u662f\u201c\u9971\u201d\uff0c`baezlaeng` \u662f\u201c\u4ee5\u540e\u201d\uff0c`caiqlij` \u662f\u201c\u5e76\u4e14\u201d\uff0c`seizseiz` \u662f\u201c\u7ecf\u5e38\u201d\u3002\u56e0\u6b64\u53e5\u610f\u662f\u201c\u6211\u5f88\u671f\u76fc\u7684\u4e00\u4ef6\u4e8b\u662f\u4ec0\u4e48\u5462\uff0c\u5c31\u662f\u8ba9\u4e61\u4eb2\u4eec\u9971\u9910\u4e00\u987f\u8089\uff0c\u5e76\u4e14\u4eca\u540e\u80fd\u591f\u7ecf\u5e38\u5403\u8089\u201d\uff0c\u4e0e D \u6700\u543b\u5408\u3002The correct answer is (D).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 4008,
+      "inspect_calls": 0,
+      "read_calls": 0,
+      "returned_characters": 48419,
+      "search_calls": 9,
+      "search_no_hits": 0,
+      "source_characters": 2531634
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {},
+      "returned_characters": {},
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  },
+  {
+    "task_id": "670fbae0bb02136c067d2c79",
+    "domain": "Single-Document QA",
+    "sub_domain": "Detective",
+    "framework": "ish_blackboard",
+    "target": "A",
+    "correct": true,
+    "total_tokens": 370246,
+    "reasoning_tokens": 822,
+    "model_calls": 10,
+    "tool_calls": 17,
+    "wall_ms": 23728.535582777113,
+    "model_ms": 23648.811167,
+    "overhead_ms": 79.72441577711288,
+    "error": "",
+    "answer_preview": "The correct answer is (A).",
+    "full_answer": "The correct answer is (A).",
+    "blackboard_telemetry": {
+      "format": "text",
+      "full_read_calls": 0,
+      "full_read_characters": 0,
+      "indexed_passages": 1783,
+      "inspect_calls": 0,
+      "read_calls": 12,
+      "returned_characters": 64365,
+      "search_calls": 3,
+      "search_no_hits": 0,
+      "source_characters": 435687
+    },
+    "benchmark_tool_telemetry": {
+      "calls": {},
+      "returned_characters": {},
+      "search_no_hits": 0
+    },
+    "completion_reason": "completed",
+    "round": 1
+  }
+]

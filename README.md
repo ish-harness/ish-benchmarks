@@ -6,9 +6,9 @@ See the [official ISH documentation](https://ish-harness.github.io/) for runtime
 
 ## Benchmark Results Overview
 
-This page consolidates validated mean token usage, mean wall time, and mean residual from saved benchmark results. 🟩 marks the lowest mean token usage or residual within each workload; wall time is not winner-highlighted. Wall and residual values are in milliseconds. Residual is agent/framework time after subtracting model time. See each suite README for sources and measurement details.
+This page consolidates validated mean token usage, mean wall time, and mean residual from saved benchmark results. 🟩 marks a supported winner only (tokens or residual): all runs correct and a 95% bootstrap interval for the mean strictly below every other all-correct framework. No mark means no clear winner. Wall and residual values are in milliseconds. Residual is agent/framework time after subtracting model time. See each suite README for sources and measurement details.
 
-> These are benchmark-specific workloads, not a cross-suite ranking. Framework coverage differs by workload. LongBench pools three saved 100-task runs; no new run was started. The τ² row is one selected task per framework, not a full-suite result. Local Runtime makes no model calls, so token usage is unavailable.
+> These are benchmark-specific workloads, not a cross-suite ranking. Framework coverage differs by workload. LongBench has one 100-task pass on ISh 0.2.1, shown without a winner; the older three-run pooled means are from the 0.1.0 era. The τ² row is one selected task per framework, not a full-suite result. Local Runtime makes no model calls, so token usage is unavailable.
 
 ## [Local Runtime](local_runtime/README.md)
 
@@ -18,8 +18,8 @@ No model calls; token usage is unavailable and wall time equals measured replay 
 
 | Framework | Mean token usage | Mean wall time (ms) | Mean residual (ms) |
 |---|---:|---:|---:|
-| ISh | — | 0.3185 | 🟩 **0.3185** |
-| ISh Blackboard | — | 0.4214 | 0.4214 |
+| ISh | — | 2.5080 | 🟩 **2.5080** |
+| ISh Blackboard | — | 4.2790 | 4.2790 |
 
 ## [Coding Agent](coding_agent/README.md)
 
@@ -27,11 +27,11 @@ No model calls; token usage is unavailable and wall time equals measured replay 
 
 | Framework | Mean token usage | Mean wall time (ms) | Mean residual (ms) |
 |---|---:|---:|---:|
-| ISh | 1,812.2 | 6,901.4 | 107.5 |
-| ISh Blackboard | 4,284.0 | 8,913.0 | 🟩 **35.7** |
-| LangChain ReAct | 2,134.0 | 8,447.4 | 343.0 |
-| DeepAgents | 9,292.0 | 6,247.2 | 106.4 |
-| Google ADK | 🟩 **1,530.8** | 7,903.4 | 139.7 |
+| ISh | 1,957.8 | 5,602.2 | 47.6 |
+| ISh Blackboard | 4,136.2 | 5,117.1 | 42.3 |
+| LangChain ReAct | 2,168.0 | 8,061.4 | 831.0 |
+| DeepAgents | 10,034.2 | 6,383.9 | 141.1 |
+| Google ADK | 1,916.8 | 7,743.1 | 573.2 |
 
 ## [Large Codebase Agent](large_codebase_agent/README.md)
 
@@ -39,11 +39,11 @@ No model calls; token usage is unavailable and wall time equals measured replay 
 
 | Framework | Mean token usage | Mean wall time (ms) | Mean residual (ms) |
 |---|---:|---:|---:|
-| ISh | 🟩 **9,235.0** | 8,034.6 | 98.4 |
-| ISh Blackboard | 13,085.8 | 7,991.1 | 108.1 |
-| LangChain ReAct | 10,338.2 | 8,151.9 | 261.2 |
-| DeepAgents | 25,466.2 | 9,943.2 | 181.3 |
-| Google ADK | 10,107.2 | 8,028.6 | 🟩 **95.7** |
+| ISh | 10,179.5 | 6,595.7 | 111.4 |
+| ISh Blackboard | 14,568.0 | 9,020.5 | 111.6 |
+| LangChain ReAct | 11,905.8 | 8,703.8 | 898.5 |
+| DeepAgents | 26,184.8 | 10,821.9 | 220.6 |
+| Google ADK | 10,971.0 | 7,735.4 | 593.0 |
 
 ## [Independent Tool Fanout](independent_tool_fanout/README.md)
 
@@ -51,11 +51,11 @@ No model calls; token usage is unavailable and wall time equals measured replay 
 
 | Framework | Mean token usage | Mean wall time (ms) | Mean residual (ms) |
 |---|---:|---:|---:|
-| ISh | 628.0 | 3,265.3 | 163.2 |
-| ISh Blackboard | 1,480.0 | 3,243.3 | 540.0 |
-| LangChain ReAct | 🟩 **623.2** | 2,874.1 | 178.8 |
-| DeepAgents | 4,510.2 | 2,945.5 | 329.7 |
-| Google ADK | 692.5 | 3,039.3 | 🟩 **140.9** |
+| ISh | 620.8 | 3,080.5 | 167.5 |
+| ISh Blackboard | 1,553.5 | 2,671.8 | 173.7 |
+| LangChain ReAct | 623.8 | 2,914.2 | 176.4 |
+| DeepAgents | 4,506.5 | 3,382.1 | 574.5 |
+| Google ADK | 687.5 | 3,217.7 | 500.9 |
 
 ## [Source Grounded Skills](source_grounded_skills/README.md)
 
@@ -63,11 +63,11 @@ No model calls; token usage is unavailable and wall time equals measured replay 
 
 | Framework | Mean token usage | Mean wall time (ms) | Mean residual (ms) |
 |---|---:|---:|---:|
-| ISh | 🟩 **4,171.5** | 5,715.3 | 79.5 |
-| ISh Blackboard | 4,984.5 | 5,733.8 | 🟩 **17.8** |
-| LangChain ReAct | 5,812.2 | 8,376.2 | 156.8 |
-| DeepAgents | 11,052.2 | 7,236.7 | 133.4 |
-| Google ADK | 7,334.8 | 7,839.2 | 148.0 |
+| ISh | 🟩 **4,128.8** | 5,446.8 | 23.2 |
+| ISh Blackboard | 4,977.0 | 5,460.5 | 17.3 |
+| LangChain ReAct | 5,762.8 | 7,715.4 | 333.9 |
+| DeepAgents | 11,007.5 | 6,675.8 | 164.7 |
+| Google ADK | 7,362.0 | 7,612.1 | 531.2 |
 
 ## [Tool Selection](tool_selection/README.md)
 
@@ -79,11 +79,11 @@ Compares choosing the relevant tools for a request with distractor tools availab
 
 | Framework | Mean token usage | Mean wall time (ms) | Mean residual (ms) |
 |---|---:|---:|---:|
-| ISh | 🟩 **813.5** | 3,867.7 | 🟩 **5.2** |
-| ISh Blackboard | 1,667.5 | 3,131.5 | 82.7 |
-| LangChain ReAct | 820.5 | 2,955.8 | 19.8 |
-| DeepAgents | 4,705.5 | 3,649.4 | 151.0 |
-| Google ADK | 916.5 | 3,025.5 | 313.4 |
+| ISh | 821.0 | 2,028.4 | 🟩 **8.6** |
+| ISh Blackboard | 1,744.2 | 2,427.8 | 17.3 |
+| LangChain ReAct | 823.8 | 2,317.7 | 19.1 |
+| DeepAgents | 4,704.5 | 3,145.0 | 423.0 |
+| Google ADK | 918.2 | 3,378.4 | 789.0 |
 
 ### Irrelevant Typed Argument
 
@@ -91,11 +91,11 @@ Tests whether the agent supplies correct typed arguments while ignoring irreleva
 
 | Framework | Mean token usage | Mean wall time (ms) | Mean residual (ms) |
 |---|---:|---:|---:|
-| ISh | 🟩 **597.5** | 2,491.2 | 🟩 **5.3** |
-| ISh Blackboard | 1,451.8 | 2,249.7 | 5.8 |
-| LangChain ReAct | 603.5 | 2,059.8 | 20.3 |
-| DeepAgents | 4,480.5 | 2,622.5 | 42.1 |
-| Google ADK | 705.5 | 3,028.3 | 15.1 |
+| ISh | 605.5 | 2,204.6 | 7.4 |
+| ISh Blackboard | 1,518.5 | 2,039.2 | 8.9 |
+| LangChain ReAct | 🟩 **596.0** | 2,375.9 | 17.7 |
+| DeepAgents | 4,482.5 | 2,271.7 | 47.5 |
+| Google ADK | 703.5 | 2,396.8 | 24.6 |
 
 ### Multi-turn Inventory Action
 
@@ -103,11 +103,11 @@ Tests a reservation flow where the agent must wait for confirmation before chang
 
 | Framework | Mean token usage | Mean wall time (ms) | Mean residual (ms) |
 |---|---:|---:|---:|
-| ISh | 🟩 **4,605.2** | 11,365.5 | 🟩 **12.4** |
-| ISh Blackboard | 7,650.0 | 9,148.1 | 13.2 |
-| LangChain ReAct | 4,614.5 | 11,294.6 | 51.1 |
-| DeepAgents | 18,061.5 | 9,651.3 | 95.5 |
-| Google ADK | 4,678.5 | 10,314.5 | 46.0 |
+| ISh | 4,915.5 | 9,647.6 | 27.4 |
+| ISh Blackboard | 8,110.2 | 8,411.1 | 31.6 |
+| LangChain ReAct | 4,639.8 | 8,485.1 | 43.5 |
+| DeepAgents | 18,079.8 | 10,693.6 | 124.7 |
+| Google ADK | 4,713.5 | 8,817.1 | 70.3 |
 
 ## [Workflow Engines](workflow_engines/README.md)
 
@@ -115,24 +115,34 @@ Tests a reservation flow where the agent must wait for confirmation before chang
 
 | Framework | Mean token usage | Mean wall time (ms) | Mean residual (ms) |
 |---|---:|---:|---:|
-| ISh | 🟩 **1,109.5** | 7,443.7 | 🟩 **8.0** |
-| ISh Blackboard | 3,899.0 | 8,083.2 | 9.0 |
-| Google ADK | 1,144.0 | 6,357.9 | 26.4 |
-| LangGraph | 1,367.5 | 7,268.5 | 18.4 |
+| ISh | 🟩 **1,128.8** | 6,151.1 | 25.6 |
+| ISh Blackboard | 4,132.8 | 6,968.2 | 23.9 |
+| Google ADK | 1,145.2 | 6,473.4 | 83.0 |
+| LangGraph | 1,383.2 | 7,585.2 | 17.6 |
 
 ## [LongBench](longbench/README.md)
 
-**What it measures:** Long-context question answering over the selected LongBench task sample. **How to read it:** The table averages 300 task observations across three saved 100-task runs. Wall time includes model latency; residual is the non-model portion. The per-run table shows variability, including the high ISh Blackboard residual in Run 3. Accuracy is reported in the individual run scorecards, so token or time means do not establish which framework answered more accurately.
+**What it measures:** Long-context question answering over the selected LongBench task sample. **How to read it:** Wall time includes model latency; residual is the non-model portion. One pass cannot support a winner on accuracy, tokens or latency.
 
-Arithmetic mean across three saved runs (100 tasks each); the suite README includes per-run metrics.
+ISh 0.2.1: one pass of 100 tasks per framework.
+
+| Framework | Correct (of 100) | Tasks ending in an error | Mean token usage | Mean wall time (ms) | Mean residual (ms) |
+|---|---:|---:|---:|---:|---:|
+| ISh | 60 | 0 | 51,112.55 | 12,125.73 | 36.52 |
+| ISh Blackboard | 57 | 0 | 52,719.33 | 10,259.97 | 107.09 |
+| LangChain ReAct | 56 | 1 | 51,196.62 | 11,169.48 | 85.15 |
+| DeepAgents | 52 | 3 | 68,487.62 | 15,110.59 | 145.58 |
+| Google ADK | 56 | 2 | 49,806.85 | 12,327.70 | 35.68 |
+
+Older, 0.1.0-era results (not comparable with the pass above): pooled mean across three saved 100-task runs; the suite README includes per-run metrics.
 
 | Framework | Mean token usage | Mean wall time (ms) | Mean residual (ms) |
 |---|---:|---:|---:|
-| ISh | 🟩 **38,343.20** | 12,168.47 | 68.16 |
+| ISh | 38,343.20 | 12,168.47 | 68.16 |
 | ISh Blackboard | 39,760.22 | 12,363.62 | 606.16 |
 | LangChain ReAct | 54,163.08 | 13,732.80 | 113.11 |
 | DeepAgents | 72,329.23 | 16,400.59 | 172.36 |
-| Google ADK | 48,716.60 | 13,706.75 | 🟩 **37.93** |
+| Google ADK | 48,716.60 | 13,706.75 | 37.93 |
 
 ## [τ² Official Sample](tau2_official/README.md)
 
@@ -142,13 +152,15 @@ Single-task sample; wall time sums agent-turn durations and residual subtracts s
 
 | Framework | Mean token usage | Mean wall time (ms) | Mean residual (ms) |
 |---|---:|---:|---:|
-| ISh | 50,285 | 16,123.0 | 73.7 |
-| ISh Blackboard | 53,669 | 19,812.4 | 🟩 **26.4** |
-| LangChain | 69,678 | 16,831.7 | 622.3 |
-| DeepAgents | 88,180 | 15,388.0 | 167.1 |
-| Google ADK | 🟩 **40,164** | 15,505.2 | 540.3 |
+| ISh | 51,377 | 14,425.7 | 215.6 |
+| ISh Blackboard | 55,750 | 13,790.0 | 66.2 |
+| LangChain | 58,187 | 16,436.2 | 1,285.5 |
+| DeepAgents | 94,733 | 18,954.4 | 345.3 |
+| Google ADK | 40,020 | 16,869.6 | 1,267.5 |
 
 ## Metric definitions
+
+The summary tables here and in the suite READMEs are generated from the committed result files by `python3 update_readme_tables.py`.
 
 - **Mean token usage:** arithmetic mean of per-repetition or per-task total tokens from the saved result files.
 - **Mean wall time:** arithmetic mean of total agent-run wall time; for τ², the sum of agent-turn wall durations.

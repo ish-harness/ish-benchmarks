@@ -8,12 +8,11 @@ Parallel retrieval of independent service signals.
 
 `run.py` owns the shared prompts, model settings, fixtures, grading, measurements, and result writing. Each `*_agent.py` file builds that framework’s native agent. Framework coverage: ISH, ISH with Blackboard, LangChain `create_agent`, DeepAgents, and Google ADK.
 
-Set `ISH_WHEEL` to the platform-compatible wheel built from `sdks/python` (the package named `ish` on PyPI is unrelated), then install dependencies and the wheel:
+ISH is installed separately from PyPI as `ish-harness==0.2.1` (import name `ish`; the pre-release `ish` 0.1.0 must not be installed):
 
 ```sh
-export ISH_WHEEL=/path/to/platform-compatible/ish.whl
-uv sync
-uv pip install --python .venv/bin/python "$ISH_WHEEL"
+uv sync --frozen --python 3.13
+uv pip install --python .venv/bin/python ish-harness==0.2.1
 ```
 
 Configure `AZURE_AI_ENDPOINT`, `AZURE_AI_KEY`, and `AZURE_AI_MODEL` in this module's `.env` or the process environment. To load the repository root `.env` explicitly, run `uv run --no-sync --env-file ../../.env python run.py`; with a module `.env` or exported variables, use `uv run --no-sync python run.py`. Results are written under `results/`.
@@ -23,17 +22,17 @@ The compatibility identifier `langchain_react` in scripts/results refers to Lang
 <!-- latest-mean-metrics:start -->
 ## Latest mean tokens, wall time, residual
 
-🟩 marks the lowest mean token usage or residual; wall time is not winner-highlighted.
+🟩 marks a supported winner only: all runs correct and a 95% bootstrap interval for the mean strictly below every other all-correct framework. No mark means no clear winner.
 
 Latest saved result summary; means are across four repetitions per framework.
 
 | Framework | Mean token usage | Mean wall time (ms) | Mean residual (ms) |
 |---|---:|---:|---:|
-| ISh | 628.0 | 3,265.3 | 163.2 |
-| ISh Blackboard | 1,480.0 | 3,243.3 | 540.0 |
-| LangChain ReAct | 🟩 **623.2** | 2,874.1 | 178.8 |
-| DeepAgents | 4,510.2 | 2,945.5 | 329.7 |
-| Google ADK | 692.5 | 3,039.3 | 🟩 **140.9** |
+| ISh | 620.8 | 3,080.5 | 167.5 |
+| ISh Blackboard | 1,553.5 | 2,671.8 | 173.7 |
+| LangChain ReAct | 623.8 | 2,914.2 | 176.4 |
+| DeepAgents | 4,506.5 | 3,382.1 | 574.5 |
+| Google ADK | 687.5 | 3,217.7 | 500.9 |
 
 
 ### How to interpret these means

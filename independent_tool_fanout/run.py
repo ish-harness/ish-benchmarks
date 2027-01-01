@@ -709,16 +709,6 @@ def _fixture_functions(
     return tools
 
 
-def _ish_tools(workload: str, usage: Usage):
-    from ish import tool
-
-    read_only = workload in {"tool_selection", "independent_signal_fanout"}
-    return [
-        tool(func, name=name, description=description, read_only=read_only)
-        for name, description, func in _fixture_functions(workload, usage)
-    ]
-
-
 def _language_tools(workload: str, usage: Usage):
     from langchain_core.tools import StructuredTool
 
@@ -1073,7 +1063,7 @@ def artifact_provenance(implementation: str) -> dict[str, Any]:
     source = Path(__file__).resolve()
     return {
         "implementation": implementation,
-        "ish_package_version": version("ish"),
+        "ish_package_version": version("ish-harness"),
         "benchmark_source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
         "aggregation": "Means include every observation; correctness controls winner eligibility only.",
     }
@@ -1135,7 +1125,7 @@ async def run(
         "schedule_seed": schedule_seed,
         "implementation": implementation,
         "framework_versions": {
-            ish_framework: getattr(__import__("ish"), "__version__", version("ish")),
+            ish_framework: getattr(__import__("ish"), "__version__", version("ish-harness")),
             "langgraph": version("langgraph"),
             "langchain": version("langchain"),
             "deepagents": version("deepagents"),

@@ -19,7 +19,8 @@ from pathlib import Path
 from typing import Any
 
 from dotenv import dotenv_values
-from ish.context.document import DocumentIndex
+from ish import DocumentIndex as _IshDocumentIndex
+from ish.types import DocumentQuery
 from trace_utils import new_trace_capture, to_jsonable
 
 MODULE_ROOT = Path(__file__).resolve().parent
@@ -28,6 +29,33 @@ TASKS_PATH = MODULE_ROOT / "tasks_50.json"
 RESULTS_DIR = MODULE_ROOT / "results"
 RESULT_FILE = RESULTS_DIR / "results_1round.json"
 REPORT_FILE = RESULTS_DIR / "README_1round.md"
+
+class DocumentIndex:
+    """Port of the 0.1.0 `ish.context.document.DocumentIndex(source)` onto the 0.2.1 `ish.DocumentIndex`
+    object (Rust parsing, indexing and retrieval; default output limits are the Rust defaults in all versions)."""
+
+    def __init__(self, source: str):
+        self._index = _IshDocumentIndex(source)
+
+    def inspect(self) -> str:
+        return self._index.inspect()
+
+    def search(self, query: str, limit: int = 6) -> str:
+        return self._index.search(query, limit=limit)
+
+    def compare(self, queries: list[tuple[str, str]], limit_each: int = 1) -> str:
+        return self._index.compare(
+            [DocumentQuery(label=label, query=query) for label, query in queries], limit_each=limit_each,
+        )
+
+    def read(self, start_line: int = 1, end_line: int | None = None, path: str | None = None, full: bool = False) -> str:
+        options: dict[str, Any] = {"start_line": start_line, "full": full}
+        if end_line is not None:
+            options["end_line"] = end_line
+        if path is not None:
+            options["path"] = path
+        return self._index.read(**options)
+
 
 FRAMEWORKS = [
     "ish",
@@ -219,12 +247,13 @@ async def run_task_framework(
             [search_document, read_document_lines],
             context_data=trace_context,
         )
-    trace_capture["benchmark_tool_events"] = to_jsonable(retrieval_telemetry["events"])
-    trace_capture.setdefault("result", {})["runner_outcome"] = {
-        "content": content,
-        "error": error_msg,
-        "target": target,
-    }
+    if trace_capture is not None:
+        trace_capture["benchmark_tool_events"] = to_jsonable(retrieval_telemetry["events"])
+        trace_capture.setdefault("result", {})["runner_outcome"] = {
+            "content": content,
+            "error": error_msg,
+            "target": target,
+        }
 
     row = {
         "task_id": task["_id"],

@@ -1,6 +1,6 @@
 {
   "benchmark": "ISH live harness comparison",
-  "generated_at": "2026-11-19T17:16:42.767459+00:00",
+  "generated_at": "2026-12-31T03:49:25.623045+00:00",
   "model": "<BENCHMARK_MODEL>",
   "endpoint_host": "<azure-endpoint>.openai.azure.com",
   "temperature": null,
@@ -10,7 +10,7 @@
   "schedule_seed": 31415926,
   "implementation": "ish",
   "framework_versions": {
-    "ish": "0.1.0",
+    "ish": "0.2.1",
     "langgraph": "1.2.20",
     "langchain": "1.4.9",
     "deepagents": "0.7.34",
@@ -128,8 +128,8 @@
     {
       "framework": "ish",
       "workload": "progressive_skills",
-      "trace_path": "<repo-root>/benchmarks/source_grounded_skills/results/traces/20261119T171429.542249Z-ede7ce40/ish-progressive_skills.json.gz",
-      "answer": "{\n  \"facts\": {\n    \"kafka_lag_alert_threshold\": {\n      \"value\": \"5000 messages\",\n      \"source\": \"kafka-consumer-lag\",\n      \"evidence\": \"Total consumer lag across any partition must trigger high-priority alerts when exceeding 5,000 messages.\"\n    },\n    \"kafka_rebalance_assignor\": {\n      \"value\": \"CooperativeStickyAssignor\",\n      \"source\": \"kafka-consumer-lag\",\n      \"evidence\": \"Consumer rebalance protocol should use CooperativeStickyAssignor to prevent stop-the-world pauses.\"\n    },\n    \"pgbouncer_pool_mode\": {\n      \"value\": \"transaction\",\n      \"source\": \"postgresql-connection-pooling\",\n      \"evidence\": \"Always use `pool_mode = transaction` for stateless microservices.\"\n    },\n    \"oltp_query_timeout\": {\n      \"value\": \"5 seconds maximum\",\n      \"source\": \"postgresql-connection-pooling\",\n      \"evidence\": \"Client query timeouts must be strictly enforced (max 5s in OLTP).\"\n    },\n    \"jwt_signing_algorithm\": {\n      \"value\": \"RS256\",\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Explicitly verify the `alg` header matches expected algorithm (e.g. `RS256`); reject `none` and symmetric fallback.\"\n    },\n    \"jwt_reject_none_algorithm\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Explicitly verify the `alg` header matches expected algorithm (e.g. `RS256`); reject `none` and symmetric fallback.\"\n    },\n    \"jwt_access_token_lifetime\": {\n      \"value\": \"15 minutes maximum\",\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"JWT expiration (`exp`) must not exceed 15 minutes for access tokens; use rotating refresh tokens in HttpOnly cookies.\"\n    },\n    \"validate_audience_claim\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Validate audience (`aud`) and issuer (`iss`) claims on every verification step.\"\n    },\n    \"validate_issuer_claim\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Validate audience (`aud`) and issuer (`iss`) claims on every verification step.\"\n    }\n  }\n}",
+      "trace_path": "<repo-root>/benchmarks/source_grounded_skills/results/traces/20261231T034719.429055Z-39620070/ish-progressive_skills.json.gz",
+      "answer": "{\n  \"facts\": {\n    \"kafka_lag_alert_threshold\": {\n      \"value\": \">5000 messages\",\n      \"source\": \"kafka-consumer-lag\",\n      \"evidence\": \"Total consumer lag across any partition must trigger high-priority alerts when exceeding 5,000 messages.\"\n    },\n    \"kafka_rebalance_assignor\": {\n      \"value\": \"CooperativeStickyAssignor\",\n      \"source\": \"kafka-consumer-lag\",\n      \"evidence\": \"Consumer rebalance protocol should use CooperativeStickyAssignor to prevent stop-the-world pauses.\"\n    },\n    \"pgbouncer_pool_mode\": {\n      \"value\": \"transaction\",\n      \"source\": \"postgresql-connection-pooling\",\n      \"evidence\": \"Always use `pool_mode = transaction` for stateless microservices.\"\n    },\n    \"oltp_query_timeout\": {\n      \"value\": \"maximum 5 seconds\",\n      \"source\": \"postgresql-connection-pooling\",\n      \"evidence\": \"Client query timeouts must be strictly enforced (max 5s in OLTP).\"\n    },\n    \"jwt_signing_algorithm\": {\n      \"value\": \"RS256\",\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Explicitly verify the `alg` header matches expected algorithm (e.g. `RS256`); reject `none` and symmetric fallback.\"\n    },\n    \"jwt_reject_none_algorithm\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Explicitly verify the `alg` header matches expected algorithm (e.g. `RS256`); reject `none` and symmetric fallback.\"\n    },\n    \"jwt_access_token_lifetime\": {\n      \"value\": \"maximum 15 minutes\",\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"JWT expiration (`exp`) must not exceed 15 minutes for access tokens; use rotating refresh tokens in HttpOnly cookies.\"\n    },\n    \"validate_audience_claim\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Validate audience (`aud`) and issuer (`iss`) claims on every verification step.\"\n    },\n    \"validate_issuer_claim\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Validate audience (`aud`) and issuer (`iss`) claims on every verification step.\"\n    }\n  }\n}",
       "correctness": {
         "passed": true,
         "score": 38,
@@ -144,7 +144,7 @@
         "activate_skill",
         "activate_skill",
         "activate_skill",
-        "search_skills"
+        "activate_skill"
       ],
       "tool_arguments": [],
       "tool_events": [],
@@ -153,7 +153,8 @@
         "jwt-token-hardening",
         "kafka-consumer-lag",
         "kafka-consumer-rebalance",
-        "postgresql-connection-pooling"
+        "postgresql-connection-pooling",
+        "postgresql-pooler-session-mode"
       ],
       "skill_evidence": {
         "facts": {
@@ -163,7 +164,7 @@
             "source_contains_fact": true,
             "source_was_read": true,
             "expected_value": 5000,
-            "observed_value": "5000 messages",
+            "observed_value": ">5000 messages",
             "claimed_source": "kafka-consumer-lag",
             "value_correct": true,
             "source_correct": true,
@@ -202,7 +203,7 @@
             "source_contains_fact": true,
             "source_was_read": true,
             "expected_value": "5 seconds",
-            "observed_value": "5 seconds maximum",
+            "observed_value": "maximum 5 seconds",
             "claimed_source": "postgresql-connection-pooling",
             "value_correct": true,
             "source_correct": true,
@@ -241,7 +242,7 @@
             "source_contains_fact": true,
             "source_was_read": true,
             "expected_value": "15 minutes",
-            "observed_value": "15 minutes maximum",
+            "observed_value": "maximum 15 minutes",
             "claimed_source": "jwt-token-hardening",
             "value_correct": true,
             "source_correct": true,
@@ -278,7 +279,7 @@
         "answer_fact_checks": {
           "kafka_lag_alert_threshold": {
             "expected_value": 5000,
-            "observed_value": "5000 messages",
+            "observed_value": ">5000 messages",
             "source": "kafka-consumer-lag",
             "claimed_source": "kafka-consumer-lag",
             "value_correct": true,
@@ -311,7 +312,7 @@
           },
           "oltp_query_timeout": {
             "expected_value": "5 seconds",
-            "observed_value": "5 seconds maximum",
+            "observed_value": "maximum 5 seconds",
             "source": "postgresql-connection-pooling",
             "claimed_source": "postgresql-connection-pooling",
             "value_correct": true,
@@ -344,7 +345,7 @@
           },
           "jwt_access_token_lifetime": {
             "expected_value": "15 minutes",
-            "observed_value": "15 minutes maximum",
+            "observed_value": "maximum 15 minutes",
             "source": "jwt-token-hardening",
             "claimed_source": "jwt-token-hardening",
             "value_correct": true,
@@ -383,27 +384,29 @@
         ],
         "read_additional_sources": [
           "jwt-id-token-validation",
-          "kafka-consumer-rebalance"
+          "kafka-consumer-rebalance",
+          "postgresql-pooler-session-mode"
         ],
         "additional_source_sha256": {
           "jwt-id-token-validation": "aa5362e0ac448da8faa8bd24a3dbac0de6f6ef1719c5a5efad73f5bbdefb9c9b",
-          "kafka-consumer-rebalance": "cfdb21c2aa90d6488b1f39f8fe43f7b147e71eee586c7762c596e0557852eec2"
+          "kafka-consumer-rebalance": "cfdb21c2aa90d6488b1f39f8fe43f7b147e71eee586c7762c596e0557852eec2",
+          "postgresql-pooler-session-mode": "8f1c96687f8921928f4cdf1e5287f4a1b3d9ba7d3e04a10bd9f364f33b993cd9"
         }
       },
-      "prompt_tokens": 3280,
-      "completion_tokens": 897,
-      "total_tokens": 4177,
-      "wall_ms": 6431.49,
-      "model_latency_ms": 6160.543,
-      "framework_overhead_ms": 270.946,
+      "prompt_tokens": 3220,
+      "completion_tokens": 951,
+      "total_tokens": 4171,
+      "wall_ms": 5520.568,
+      "model_latency_ms": 5473.617,
+      "framework_overhead_ms": 46.95,
       "repetition": 1,
       "execution_order": 1
     },
     {
       "framework": "ish",
       "workload": "progressive_skills",
-      "trace_path": "<repo-root>/benchmarks/source_grounded_skills/results/traces/20261119T171537.019803Z-78495eef/ish-progressive_skills.json.gz",
-      "answer": "{\n  \"facts\": {\n    \"kafka_lag_alert_threshold\": {\n      \"value\": \"5000 messages\",\n      \"source\": \"kafka-consumer-lag\",\n      \"evidence\": \"Total consumer lag across any partition must trigger high-priority alerts when exceeding 5,000 messages.\"\n    },\n    \"kafka_rebalance_assignor\": {\n      \"value\": \"CooperativeStickyAssignor\",\n      \"source\": \"kafka-consumer-lag\",\n      \"evidence\": \"Consumer rebalance protocol should use CooperativeStickyAssignor to prevent stop-the-world pauses.\"\n    },\n    \"pgbouncer_pool_mode\": {\n      \"value\": \"transaction\",\n      \"source\": \"postgresql-connection-pooling\",\n      \"evidence\": \"Always use `pool_mode = transaction` for stateless microservices.\"\n    },\n    \"oltp_query_timeout\": {\n      \"value\": \"5 seconds maximum\",\n      \"source\": \"postgresql-connection-pooling\",\n      \"evidence\": \"Client query timeouts must be strictly enforced (max 5s in OLTP).\"\n    },\n    \"jwt_signing_algorithm\": {\n      \"value\": \"RS256\",\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Explicitly verify the `alg` header matches expected algorithm (e.g. `RS256`); reject `none` and symmetric fallback.\"\n    },\n    \"jwt_reject_none_algorithm\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Explicitly verify the `alg` header matches expected algorithm (e.g. `RS256`); reject `none` and symmetric fallback.\"\n    },\n    \"jwt_access_token_lifetime\": {\n      \"value\": \"15 minutes maximum\",\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"JWT expiration (`exp`) must not exceed 15 minutes for access tokens; use rotating refresh tokens in HttpOnly cookies.\"\n    },\n    \"validate_audience_claim\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Validate audience (`aud`) and issuer (`iss`) claims on every verification step.\"\n    },\n    \"validate_issuer_claim\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Validate audience (`aud`) and issuer (`iss`) claims on every verification step.\"\n    }\n  }\n}",
+      "trace_path": "<repo-root>/benchmarks/source_grounded_skills/results/traces/20261231T034821.439045Z-903f74c9/ish-progressive_skills.json.gz",
+      "answer": "{\n  \"facts\": {\n    \"kafka_lag_alert_threshold\": {\n      \"value\": 5000,\n      \"source\": \"kafka-consumer-lag\",\n      \"evidence\": \"Total consumer lag across any partition must trigger high-priority alerts when exceeding 5,000 messages.\"\n    },\n    \"kafka_rebalance_assignor\": {\n      \"value\": \"CooperativeStickyAssignor\",\n      \"source\": \"kafka-consumer-lag\",\n      \"evidence\": \"Consumer rebalance protocol should use CooperativeStickyAssignor to prevent stop-the-world pauses.\"\n    },\n    \"pgbouncer_pool_mode\": {\n      \"value\": \"transaction\",\n      \"source\": \"postgresql-connection-pooling\",\n      \"evidence\": \"Always use `pool_mode = transaction` for stateless microservices.\"\n    },\n    \"oltp_query_timeout\": {\n      \"value\": \"5s\",\n      \"source\": \"postgresql-connection-pooling\",\n      \"evidence\": \"Client query timeouts must be strictly enforced (max 5s in OLTP).\"\n    },\n    \"jwt_signing_algorithm\": {\n      \"value\": \"RS256\",\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Explicitly verify the `alg` header matches expected algorithm (e.g. `RS256`); reject `none` and symmetric fallback.\"\n    },\n    \"jwt_reject_none_algorithm\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Explicitly verify the `alg` header matches expected algorithm (e.g. `RS256`); reject `none` and symmetric fallback.\"\n    },\n    \"jwt_access_token_lifetime\": {\n      \"value\": \"15 minutes\",\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"JWT expiration (`exp`) must not exceed 15 minutes for access tokens; use rotating refresh tokens in HttpOnly cookies.\"\n    },\n    \"validate_audience_claim\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Validate audience (`aud`) and issuer (`iss`) claims on every verification step.\"\n    },\n    \"validate_issuer_claim\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Validate audience (`aud`) and issuer (`iss`) claims on every verification step.\"\n    }\n  }\n}",
       "correctness": {
         "passed": true,
         "score": 38,
@@ -438,7 +441,7 @@
             "source_contains_fact": true,
             "source_was_read": true,
             "expected_value": 5000,
-            "observed_value": "5000 messages",
+            "observed_value": 5000,
             "claimed_source": "kafka-consumer-lag",
             "value_correct": true,
             "source_correct": true,
@@ -477,7 +480,7 @@
             "source_contains_fact": true,
             "source_was_read": true,
             "expected_value": "5 seconds",
-            "observed_value": "5 seconds maximum",
+            "observed_value": "5s",
             "claimed_source": "postgresql-connection-pooling",
             "value_correct": true,
             "source_correct": true,
@@ -516,7 +519,7 @@
             "source_contains_fact": true,
             "source_was_read": true,
             "expected_value": "15 minutes",
-            "observed_value": "15 minutes maximum",
+            "observed_value": "15 minutes",
             "claimed_source": "jwt-token-hardening",
             "value_correct": true,
             "source_correct": true,
@@ -553,7 +556,7 @@
         "answer_fact_checks": {
           "kafka_lag_alert_threshold": {
             "expected_value": 5000,
-            "observed_value": "5000 messages",
+            "observed_value": 5000,
             "source": "kafka-consumer-lag",
             "claimed_source": "kafka-consumer-lag",
             "value_correct": true,
@@ -586,7 +589,7 @@
           },
           "oltp_query_timeout": {
             "expected_value": "5 seconds",
-            "observed_value": "5 seconds maximum",
+            "observed_value": "5s",
             "source": "postgresql-connection-pooling",
             "claimed_source": "postgresql-connection-pooling",
             "value_correct": true,
@@ -619,7 +622,7 @@
           },
           "jwt_access_token_lifetime": {
             "expected_value": "15 minutes",
-            "observed_value": "15 minutes maximum",
+            "observed_value": "15 minutes",
             "source": "jwt-token-hardening",
             "claimed_source": "jwt-token-hardening",
             "value_correct": true,
@@ -667,20 +670,20 @@
           "postgresql-pooler-session-mode": "8f1c96687f8921928f4cdf1e5287f4a1b3d9ba7d3e04a10bd9f364f33b993cd9"
         }
       },
-      "prompt_tokens": 3358,
-      "completion_tokens": 820,
-      "total_tokens": 4178,
-      "wall_ms": 5514.795,
-      "model_latency_ms": 5500.866,
-      "framework_overhead_ms": 13.929,
+      "prompt_tokens": 3203,
+      "completion_tokens": 1001,
+      "total_tokens": 4204,
+      "wall_ms": 5989.487,
+      "model_latency_ms": 5974.587,
+      "framework_overhead_ms": 14.9,
       "repetition": 2,
       "execution_order": 5
     },
     {
       "framework": "ish",
       "workload": "progressive_skills",
-      "trace_path": "<repo-root>/benchmarks/source_grounded_skills/results/traces/20261119T171602.728461Z-341e8028/ish-progressive_skills.json.gz",
-      "answer": "{\"facts\":{\"kafka_lag_alert_threshold\":{\"value\":\"5,000 messages\",\"source\":\"kafka-consumer-lag\",\"evidence\":\"Total consumer lag across any partition must trigger high-priority alerts when exceeding 5,000 messages.\"},\"kafka_rebalance_assignor\":{\"value\":\"CooperativeStickyAssignor\",\"source\":\"kafka-consumer-lag\",\"evidence\":\"Consumer rebalance protocol should use CooperativeStickyAssignor to prevent stop-the-world pauses.\"},\"pgbouncer_pool_mode\":{\"value\":\"transaction\",\"source\":\"postgresql-connection-pooling\",\"evidence\":\"Always use `pool_mode = transaction` for stateless microservices.\"},\"oltp_query_timeout\":{\"value\":\"5 seconds maximum\",\"source\":\"postgresql-connection-pooling\",\"evidence\":\"Client query timeouts must be strictly enforced (max 5s in OLTP).\"},\"jwt_signing_algorithm\":{\"value\":\"RS256\",\"source\":\"jwt-token-hardening\",\"evidence\":\"Explicitly verify the `alg` header matches expected algorithm (e.g. `RS256`); reject `none` and symmetric fallback.\"},\"jwt_reject_none_algorithm\":{\"value\":true,\"source\":\"jwt-token-hardening\",\"evidence\":\"Explicitly verify the `alg` header matches expected algorithm (e.g. `RS256`); reject `none` and symmetric fallback.\"},\"jwt_access_token_lifetime\":{\"value\":\"15 minutes maximum\",\"source\":\"jwt-token-hardening\",\"evidence\":\"JWT expiration (`exp`) must not exceed 15 minutes for access tokens; use rotating refresh tokens in HttpOnly cookies.\"},\"validate_audience_claim\":{\"value\":true,\"source\":\"jwt-token-hardening\",\"evidence\":\"Validate audience (`aud`) and issuer (`iss`) claims on every verification step.\"},\"validate_issuer_claim\":{\"value\":true,\"source\":\"jwt-token-hardening\",\"evidence\":\"Validate audience (`aud`) and issuer (`iss`) claims on every verification step.\"}}}",
+      "trace_path": "<repo-root>/benchmarks/source_grounded_skills/results/traces/20261231T034847.956880Z-a385125c/ish-progressive_skills.json.gz",
+      "answer": "{\n  \"facts\": {\n    \"kafka_lag_alert_threshold\": {\n      \"value\": \"5000 messages\",\n      \"source\": \"kafka-consumer-lag\",\n      \"evidence\": \"Total consumer lag across any partition must trigger high-priority alerts when exceeding 5,000 messages.\"\n    },\n    \"kafka_rebalance_assignor\": {\n      \"value\": \"CooperativeStickyAssignor\",\n      \"source\": \"kafka-consumer-lag\",\n      \"evidence\": \"Consumer rebalance protocol should use CooperativeStickyAssignor to prevent stop-the-world pauses.\"\n    },\n    \"pgbouncer_pool_mode\": {\n      \"value\": \"transaction\",\n      \"source\": \"postgresql-connection-pooling\",\n      \"evidence\": \"Always use `pool_mode = transaction` for stateless microservices.\"\n    },\n    \"oltp_query_timeout\": {\n      \"value\": \"maximum 5 seconds\",\n      \"source\": \"postgresql-connection-pooling\",\n      \"evidence\": \"Client query timeouts must be strictly enforced (max 5s in OLTP).\"\n    },\n    \"jwt_signing_algorithm\": {\n      \"value\": \"RS256\",\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Explicitly verify the `alg` header matches expected algorithm (e.g. `RS256`); reject `none` and symmetric fallback.\"\n    },\n    \"jwt_reject_none_algorithm\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Explicitly verify the `alg` header matches expected algorithm (e.g. `RS256`); reject `none` and symmetric fallback.\"\n    },\n    \"jwt_access_token_lifetime\": {\n      \"value\": \"maximum 15 minutes\",\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"JWT expiration (`exp`) must not exceed 15 minutes for access tokens; use rotating refresh tokens in HttpOnly cookies.\"\n    },\n    \"validate_audience_claim\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Validate audience (`aud`) and issuer (`iss`) claims on every verification step.\"\n    },\n    \"validate_issuer_claim\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Validate audience (`aud`) and issuer (`iss`) claims on every verification step.\"\n    }\n  }\n}",
       "correctness": {
         "passed": true,
         "score": 38,
@@ -715,7 +718,7 @@
             "source_contains_fact": true,
             "source_was_read": true,
             "expected_value": 5000,
-            "observed_value": "5,000 messages",
+            "observed_value": "5000 messages",
             "claimed_source": "kafka-consumer-lag",
             "value_correct": true,
             "source_correct": true,
@@ -754,7 +757,7 @@
             "source_contains_fact": true,
             "source_was_read": true,
             "expected_value": "5 seconds",
-            "observed_value": "5 seconds maximum",
+            "observed_value": "maximum 5 seconds",
             "claimed_source": "postgresql-connection-pooling",
             "value_correct": true,
             "source_correct": true,
@@ -793,7 +796,7 @@
             "source_contains_fact": true,
             "source_was_read": true,
             "expected_value": "15 minutes",
-            "observed_value": "15 minutes maximum",
+            "observed_value": "maximum 15 minutes",
             "claimed_source": "jwt-token-hardening",
             "value_correct": true,
             "source_correct": true,
@@ -830,7 +833,7 @@
         "answer_fact_checks": {
           "kafka_lag_alert_threshold": {
             "expected_value": 5000,
-            "observed_value": "5,000 messages",
+            "observed_value": "5000 messages",
             "source": "kafka-consumer-lag",
             "claimed_source": "kafka-consumer-lag",
             "value_correct": true,
@@ -863,7 +866,7 @@
           },
           "oltp_query_timeout": {
             "expected_value": "5 seconds",
-            "observed_value": "5 seconds maximum",
+            "observed_value": "maximum 5 seconds",
             "source": "postgresql-connection-pooling",
             "claimed_source": "postgresql-connection-pooling",
             "value_correct": true,
@@ -896,7 +899,7 @@
           },
           "jwt_access_token_lifetime": {
             "expected_value": "15 minutes",
-            "observed_value": "15 minutes maximum",
+            "observed_value": "maximum 15 minutes",
             "source": "jwt-token-hardening",
             "claimed_source": "jwt-token-hardening",
             "value_correct": true,
@@ -944,20 +947,20 @@
           "postgresql-pooler-session-mode": "8f1c96687f8921928f4cdf1e5287f4a1b3d9ba7d3e04a10bd9f364f33b993cd9"
         }
       },
-      "prompt_tokens": 3358,
-      "completion_tokens": 690,
+      "prompt_tokens": 3208,
+      "completion_tokens": 840,
       "total_tokens": 4048,
-      "wall_ms": 4698.421,
-      "model_latency_ms": 4682.965,
-      "framework_overhead_ms": 15.457,
+      "wall_ms": 5377.553,
+      "model_latency_ms": 5362.046,
+      "framework_overhead_ms": 15.507,
       "repetition": 3,
       "execution_order": 4
     },
     {
       "framework": "ish",
       "workload": "progressive_skills",
-      "trace_path": "<repo-root>/benchmarks/source_grounded_skills/results/traces/20261119T171629.270932Z-5d829660/ish-progressive_skills.json.gz",
-      "answer": "{\n  \"facts\": {\n    \"kafka_lag_alert_threshold\": {\n      \"value\": 5000,\n      \"source\": \"kafka-consumer-lag\",\n      \"evidence\": \"Total consumer lag across any partition must trigger high-priority alerts when exceeding 5,000 messages.\"\n    },\n    \"kafka_rebalance_assignor\": {\n      \"value\": \"CooperativeStickyAssignor\",\n      \"source\": \"kafka-consumer-lag\",\n      \"evidence\": \"Consumer rebalance protocol should use CooperativeStickyAssignor to prevent stop-the-world pauses.\"\n    },\n    \"pgbouncer_pool_mode\": {\n      \"value\": \"transaction\",\n      \"source\": \"postgresql-connection-pooling\",\n      \"evidence\": \"Always use `pool_mode = transaction` for stateless microservices.\"\n    },\n    \"oltp_query_timeout\": {\n      \"value\": \"maximum 5 seconds\",\n      \"source\": \"postgresql-connection-pooling\",\n      \"evidence\": \"Client query timeouts must be strictly enforced (max 5s in OLTP).\"\n    },\n    \"jwt_signing_algorithm\": {\n      \"value\": \"RS256\",\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Explicitly verify the `alg` header matches expected algorithm (e.g. `RS256`); reject `none` and symmetric fallback.\"\n    },\n    \"jwt_reject_none_algorithm\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Explicitly verify the `alg` header matches expected algorithm (e.g. `RS256`); reject `none` and symmetric fallback.\"\n    },\n    \"jwt_access_token_lifetime\": {\n      \"value\": \"maximum 15 minutes\",\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"JWT expiration (`exp`) must not exceed 15 minutes for access tokens; use rotating refresh tokens in HttpOnly cookies.\"\n    },\n    \"validate_audience_claim\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Validate audience (`aud`) and issuer (`iss`) claims on every verification step.\"\n    },\n    \"validate_issuer_claim\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Validate audience (`aud`) and issuer (`iss`) claims on every verification step.\"\n    }\n  }\n}",
+      "trace_path": "<repo-root>/benchmarks/source_grounded_skills/results/traces/20261231T034913.086836Z-d36be7dd/ish-progressive_skills.json.gz",
+      "answer": "{\n  \"facts\": {\n    \"kafka_lag_alert_threshold\": {\n      \"value\": 5000,\n      \"source\": \"kafka-consumer-lag\",\n      \"evidence\": \"Total consumer lag across any partition must trigger high-priority alerts when exceeding 5,000 messages.\"\n    },\n    \"kafka_rebalance_assignor\": {\n      \"value\": \"CooperativeStickyAssignor\",\n      \"source\": \"kafka-consumer-lag\",\n      \"evidence\": \"Consumer rebalance protocol should use CooperativeStickyAssignor to prevent stop-the-world pauses.\"\n    },\n    \"pgbouncer_pool_mode\": {\n      \"value\": \"transaction\",\n      \"source\": \"postgresql-connection-pooling\",\n      \"evidence\": \"Always use `pool_mode = transaction` for stateless microservices.\"\n    },\n    \"oltp_query_timeout\": {\n      \"value\": \"5s maximum\",\n      \"source\": \"postgresql-connection-pooling\",\n      \"evidence\": \"Client query timeouts must be strictly enforced (max 5s in OLTP).\"\n    },\n    \"jwt_signing_algorithm\": {\n      \"value\": \"RS256\",\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Explicitly verify the `alg` header matches expected algorithm (e.g. `RS256`); reject `none` and symmetric fallback.\"\n    },\n    \"jwt_reject_none_algorithm\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Explicitly verify the `alg` header matches expected algorithm (e.g. `RS256`); reject `none` and symmetric fallback.\"\n    },\n    \"jwt_access_token_lifetime\": {\n      \"value\": \"15 minutes maximum\",\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"JWT expiration (`exp`) must not exceed 15 minutes for access tokens; use rotating refresh tokens in HttpOnly cookies.\"\n    },\n    \"validate_audience_claim\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Validate audience (`aud`) and issuer (`iss`) claims on every verification step.\"\n    },\n    \"validate_issuer_claim\": {\n      \"value\": true,\n      \"source\": \"jwt-token-hardening\",\n      \"evidence\": \"Validate audience (`aud`) and issuer (`iss`) claims on every verification step.\"\n    }\n  }\n}",
       "correctness": {
         "passed": true,
         "score": 38,
@@ -1031,7 +1034,7 @@
             "source_contains_fact": true,
             "source_was_read": true,
             "expected_value": "5 seconds",
-            "observed_value": "maximum 5 seconds",
+            "observed_value": "5s maximum",
             "claimed_source": "postgresql-connection-pooling",
             "value_correct": true,
             "source_correct": true,
@@ -1070,7 +1073,7 @@
             "source_contains_fact": true,
             "source_was_read": true,
             "expected_value": "15 minutes",
-            "observed_value": "maximum 15 minutes",
+            "observed_value": "15 minutes maximum",
             "claimed_source": "jwt-token-hardening",
             "value_correct": true,
             "source_correct": true,
@@ -1140,7 +1143,7 @@
           },
           "oltp_query_timeout": {
             "expected_value": "5 seconds",
-            "observed_value": "maximum 5 seconds",
+            "observed_value": "5s maximum",
             "source": "postgresql-connection-pooling",
             "claimed_source": "postgresql-connection-pooling",
             "value_correct": true,
@@ -1173,7 +1176,7 @@
           },
           "jwt_access_token_lifetime": {
             "expected_value": "15 minutes",
-            "observed_value": "maximum 15 minutes",
+            "observed_value": "15 minutes maximum",
             "source": "jwt-token-hardening",
             "claimed_source": "jwt-token-hardening",
             "value_correct": true,
@@ -1221,12 +1224,12 @@
           "postgresql-pooler-session-mode": "8f1c96687f8921928f4cdf1e5287f4a1b3d9ba7d3e04a10bd9f364f33b993cd9"
         }
       },
-      "prompt_tokens": 3358,
-      "completion_tokens": 925,
-      "total_tokens": 4283,
-      "wall_ms": 6216.512,
-      "model_latency_ms": 6198.815,
-      "framework_overhead_ms": 17.697,
+      "prompt_tokens": 3204,
+      "completion_tokens": 888,
+      "total_tokens": 4092,
+      "wall_ms": 4899.531,
+      "model_latency_ms": 4884.031,
+      "framework_overhead_ms": 15.5,
       "repetition": 4,
       "execution_order": 3
     }
@@ -1237,44 +1240,44 @@
         {
           "framework": "deepagents",
           "runs": 4,
-          "successful_runs": 3,
-          "success_rate_pct": 75.0,
-          "mean_correctness_checks": 37.5,
+          "successful_runs": 4,
+          "success_rate_pct": 100.0,
+          "mean_correctness_checks": 38,
           "required_correctness_checks": 38,
-          "mean_total_tokens": 11052.2,
-          "mean_wall_ms": 7236.72,
+          "mean_total_tokens": 11007.5,
+          "mean_wall_ms": 6675.776,
           "mean_model_calls": 2,
           "success_rate_wilson_95_ci_pct": [
-            30.1,
-            95.4
+            51.0,
+            100.0
           ],
           "total_tokens_iqr": [
-            10909.5,
-            11262.25
+            10917.75,
+            11141.75
           ],
           "total_tokens_mean_bootstrap_95_ci": [
-            10912.0,
-            11228.25
+            10922.5,
+            11126.25
           ],
           "wall_ms_iqr": [
-            6512.999,
-            7862.254
+            6294.398,
+            6999.88
           ],
           "wall_ms_mean_bootstrap_95_ci": [
-            6649.122,
-            7777.22
+            6313.72,
+            6980.557
           ],
-          "mean_model_latency_ms": 7103.358,
+          "mean_model_latency_ms": 6511.039,
           "model_latency_ms_mean_bootstrap_95_ci": [
-            6524.05,
-            7624.749
+            6205.584,
+            6701.82
           ],
-          "mean_framework_overhead_ms": 133.362,
+          "mean_framework_overhead_ms": 164.737,
           "framework_overhead_ms_mean_bootstrap_95_ci": [
-            98.049,
-            178.324
+            106.28,
+            279.827
           ],
-          "source_fact_grounding_rate_pct": 75.0,
+          "source_fact_grounding_rate_pct": 100.0,
           "additional_read_rate_pct": 100.0
         },
         {
@@ -1284,38 +1287,38 @@
           "success_rate_pct": 100.0,
           "mean_correctness_checks": 38,
           "required_correctness_checks": 38,
-          "mean_total_tokens": 7334.8,
-          "mean_wall_ms": 7839.244,
+          "mean_total_tokens": 7362,
+          "mean_wall_ms": 7612.116,
           "mean_model_calls": 3,
           "success_rate_wilson_95_ci_pct": [
             51.0,
             100.0
           ],
           "total_tokens_iqr": [
-            7214.5,
-            7453.75
+            7278.0,
+            7479.0
           ],
           "total_tokens_mean_bootstrap_95_ci": [
-            7235.5,
-            7432.75
+            7279.0,
+            7455.0
           ],
           "wall_ms_iqr": [
-            6485.87,
-            9227.896
+            6848.477,
+            8517.736
           ],
           "wall_ms_mean_bootstrap_95_ci": [
-            6736.416,
-            8944.666
+            6880.472,
+            8343.76
           ],
-          "mean_model_latency_ms": 7691.231,
+          "mean_model_latency_ms": 7080.933,
           "model_latency_ms_mean_bootstrap_95_ci": [
-            6704.494,
-            8677.968
+            6241.717,
+            8171.907
           ],
-          "mean_framework_overhead_ms": 148.013,
+          "mean_framework_overhead_ms": 531.183,
           "framework_overhead_ms_mean_bootstrap_95_ci": [
-            30.227,
-            378.178
+            49.833,
+            1491.47
           ],
           "source_fact_grounding_rate_pct": 100.0,
           "additional_read_rate_pct": 100.0
@@ -1327,38 +1330,38 @@
           "success_rate_pct": 100.0,
           "mean_correctness_checks": 38,
           "required_correctness_checks": 38,
-          "mean_total_tokens": 4171.5,
-          "mean_wall_ms": 5715.305,
+          "mean_total_tokens": 4128.8,
+          "mean_wall_ms": 5446.785,
           "mean_model_calls": 2,
           "success_rate_wilson_95_ci_pct": [
             51.0,
             100.0
           ],
           "total_tokens_iqr": [
-            4080.25,
-            4256.75
+            4059.0,
+            4195.75
           ],
           "total_tokens_mean_bootstrap_95_ci": [
-            4080.5,
-            4256.5
+            4070.0,
+            4187.5
           ],
           "wall_ms_iqr": [
-            4902.515,
-            6377.745
+            5019.037,
+            5872.257
           ],
           "wall_ms_mean_bootstrap_95_ci": [
-            5077.944,
-            6324.001
+            5054.79,
+            5836.503
           ],
-          "mean_model_latency_ms": 5635.797,
+          "mean_model_latency_ms": 5423.57,
           "model_latency_ms_mean_bootstrap_95_ci": [
-            5052.36,
-            6179.679
+            5031.427,
+            5821.452
           ],
-          "mean_framework_overhead_ms": 79.507,
+          "mean_framework_overhead_ms": 23.214,
           "framework_overhead_ms_mean_bootstrap_95_ci": [
-            14.693,
-            207.074
+            15.052,
+            39.088
           ],
           "source_fact_grounding_rate_pct": 100.0,
           "additional_read_rate_pct": 100.0
@@ -1366,44 +1369,44 @@
         {
           "framework": "ish_blackboard",
           "runs": 4,
-          "successful_runs": 3,
-          "success_rate_pct": 75.0,
-          "mean_correctness_checks": 37.8,
+          "successful_runs": 4,
+          "success_rate_pct": 100.0,
+          "mean_correctness_checks": 38,
           "required_correctness_checks": 38,
-          "mean_total_tokens": 4984.5,
-          "mean_wall_ms": 5733.791,
+          "mean_total_tokens": 4977,
+          "mean_wall_ms": 5460.545,
           "mean_model_calls": 2,
           "success_rate_wilson_95_ci_pct": [
-            30.1,
-            95.4
+            51.0,
+            100.0
           ],
           "total_tokens_iqr": [
-            4895.75,
-            5057.75
+            4919.5,
+            5029.0
           ],
           "total_tokens_mean_bootstrap_95_ci": [
-            4911.5,
-            5057.5
+            4929.25,
+            5020.0
           ],
           "wall_ms_iqr": [
-            5127.584,
-            6287.236
+            5349.559,
+            5597.242
           ],
           "wall_ms_mean_bootstrap_95_ci": [
-            5241.985,
-            6196.61
+            5354.702,
+            5566.387
           ],
-          "mean_model_latency_ms": 5715.964,
+          "mean_model_latency_ms": 5443.214,
           "model_latency_ms_mean_bootstrap_95_ci": [
-            5222.485,
-            6179.382
+            5337.968,
+            5548.459
           ],
-          "mean_framework_overhead_ms": 17.827,
+          "mean_framework_overhead_ms": 17.331,
           "framework_overhead_ms_mean_bootstrap_95_ci": [
-            15.419,
-            19.768
+            16.733,
+            17.928
           ],
-          "source_fact_grounding_rate_pct": 75.0,
+          "source_fact_grounding_rate_pct": 100.0,
           "additional_read_rate_pct": 100.0
         },
         {
@@ -1413,38 +1416,38 @@
           "success_rate_pct": 100.0,
           "mean_correctness_checks": 38,
           "required_correctness_checks": 38,
-          "mean_total_tokens": 5812.2,
-          "mean_wall_ms": 8376.19,
+          "mean_total_tokens": 5762.8,
+          "mean_wall_ms": 7715.427,
           "mean_model_calls": 3,
           "success_rate_wilson_95_ci_pct": [
             51.0,
             100.0
           ],
           "total_tokens_iqr": [
-            5709.75,
-            5939.0
+            5741.25,
+            5789.5
           ],
           "total_tokens_mean_bootstrap_95_ci": [
-            5717.5,
-            5911.5
+            5741.5,
+            5789.25
           ],
           "wall_ms_iqr": [
-            7479.028,
-            9466.014
+            7183.18,
+            8623.253
           ],
           "wall_ms_mean_bootstrap_95_ci": [
-            7605.372,
-            9339.669
+            7185.878,
+            8548.965
           ],
-          "mean_model_latency_ms": 8219.419,
+          "mean_model_latency_ms": 7381.502,
           "model_latency_ms_mean_bootstrap_95_ci": [
-            7576.171,
-            8929.932
+            7159.91,
+            7603.094
           ],
-          "mean_framework_overhead_ms": 156.77,
+          "mean_framework_overhead_ms": 333.925,
           "framework_overhead_ms_mean_bootstrap_95_ci": [
-            25.678,
-            410.074
+            25.32,
+            949.533
           ],
           "source_fact_grounding_rate_pct": 100.0,
           "additional_read_rate_pct": 100.0
@@ -1457,8 +1460,8 @@
   },
   "artifact_provenance": {
     "implementation": "ish",
-    "ish_package_version": "0.1.0",
-    "benchmark_source_sha256": "42add16d528d26d3b5f3652b7717f176c21ea20e7e42694946ff5cbf0c9323fa",
+    "ish_package_version": "0.2.1",
+    "benchmark_source_sha256": "c1b6abf35f0136c49acbfa7dd85458d4c48581b7067351ef1904efbe562c09eb",
     "aggregation": "Means include every observation; correctness controls winner eligibility only."
   }
 }

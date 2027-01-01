@@ -940,18 +940,46 @@ def _fixture_functions(
     return tools
 
 
+def _ish_json_schema(annotation: Any) -> dict[str, Any]:
+    """JSON schema for one fixture parameter, matching what ish 0.1.0 `tool(fn)` derived."""
+    from typing import get_args, get_origin
+
+    if get_origin(annotation) is Literal:
+        return {"type": "string", "enum": list(get_args(annotation))}
+    return {"type": {str: "string", int: "integer", bool: "boolean"}[annotation]}
+
+
 def _ish_tools(workload: str, usage: Usage):
-    from ish import tool
+    """ish-harness 0.2.1 `Tool` values, one per fixture, with the full JSON Schema form of the
+    parameters (enum, integer and boolean members cannot be written in the string short form)."""
+    from ish import Tool
 
     read_only = workload in {
         "tool_selection",
         "irrelevant_tool_typed_argument",
         "independent_signal_fanout",
     }
-    return [
-        tool(func, name=name, description=description, read_only=read_only)
-        for name, description, func in _fixture_functions(workload, usage)
-    ]
+    tools = []
+    for name, description, func in _fixture_functions(workload, usage):
+        params = inspect.signature(func).parameters
+        schema: dict[str, Any] = {
+            "type": "object",
+            "properties": {p: _ish_json_schema(v.annotation) for p, v in params.items()},
+        }
+        if params:
+            schema["required"] = list(params)
+        tools.append(
+            Tool(
+                name,
+                description,
+                "",
+                lambda arguments, _c, func=func: func(**(arguments or {})),
+                schema=schema,
+                read_only=read_only,
+                mutates=not read_only,
+            )
+        )
+    return tools
 
 
 def _language_tools(workload: str, usage: Usage):
@@ -1353,7 +1381,7 @@ def artifact_provenance(implementation: str) -> dict[str, Any]:
     source = Path(__file__).resolve()
     return {
         "implementation": implementation,
-        "ish_package_version": version("ish"),
+        "ish_package_version": version("ish-harness"),
         "benchmark_source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
         "aggregation": "Means include every observation; correctness controls winner eligibility only.",
     }
@@ -1415,7 +1443,7 @@ async def run(
         "schedule_seed": schedule_seed,
         "implementation": implementation,
         "framework_versions": {
-            ish_framework: getattr(__import__("ish"), "__version__", version("ish")),
+            ish_framework: getattr(__import__("ish"), "__version__", version("ish-harness")),
             "langgraph": version("langgraph"),
             "langchain": version("langchain"),
             "deepagents": version("deepagents"),

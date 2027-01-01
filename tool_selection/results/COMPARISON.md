@@ -1,7 +1,5 @@
 # Tool selection results
 
-> This detailed report summarizes the saved result artifacts in this directory. The suite README repeats selected means rounded to one decimal; it is not a separate run. See the [suite summary](../README.md).
-
 Model: `<BENCHMARK_MODEL>`
 
 Custom live harness comparison; these are not official BFCL scores.
@@ -10,37 +8,37 @@ Custom live harness comparison; these are not official BFCL scores.
 
 | Framework | Correct | Mean input/output/total tokens | Token rank | Mean wall ms | Wall rank | Mean model ms | Model rank | Mean framework overhead ms |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| deepagents | 100.0% (4/4) | 4544.8/160.8/4705.5 | 5 | 3649.37 | 4 | 3498.343 | 4 | 151.027 |
-| google_adk | 100.0% (4/4) | 757/159.5/916.5 | 3 | 3025.521 | 2 | 2712.11 | 1 | 313.41 |
-| ish | 100.0% (4/4) | 650/163.5/813.5 | 1 | 3867.723 | 5 | 3862.499 | 5 | 5.223 |
-| ish_blackboard | 100.0% (4/4) | 1506/161.5/1667.5 | 4 | 3131.463 | 3 | 3048.729 | 3 | 82.734 |
-| langchain_react | 100.0% (4/4) | 658.8/161.8/820.5 | 2 | 2955.849 | 1 | 2936.09 | 2 | 19.758 |
+| deepagents | 100.0% (4/4) | 4544.5/160/4704.5 | 5 | 3145.012 | 4 | 2722.002 | 5 | 423.011 |
+| google_adk | 100.0% (4/4) | 757/161.2/918.2 | 3 | 3378.39 | 5 | 2589.43 | 4 | 788.961 |
+| ish | 100.0% (4/4) | 659/162/821 | 1 | 2028.4 | 1 | 2019.807 | 1 | 8.594 |
+| ish_blackboard | 100.0% (4/4) | 1583.8/160.5/1744.2 | 4 | 2427.813 | 3 | 2410.553 | 3 | 17.26 |
+| langchain_react | 100.0% (4/4) | 660.5/163.2/823.8 | 2 | 2317.676 | 2 | 2298.591 | 2 | 19.085 |
 
-Lowest observed means (descriptive): tokens **ish**; wall latency **langchain_react**; model latency **google_adk**; harness residual **ish**.
-Statistical winners (all runs must pass; at least 4 repetitions and non-overlapping bootstrap mean intervals): tokens **No clear winner**; wall latency **No clear winner**; model latency **No clear winner**.
+Lowest observed means (descriptive): tokens **ish**; wall latency **ish**; model latency **ish**; harness residual **ish**.
+Statistical winners (all runs must pass; at least 4 repetitions and non-overlapping bootstrap mean intervals): tokens **No clear winner**; wall latency **ish**; model latency **ish**.
 
 ## irrelevant_tool_typed_argument
 
 | Framework | Correct | Mean input/output/total tokens | Token rank | Mean wall ms | Wall rank | Mean model ms | Model rank | Mean framework overhead ms |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| deepagents | 100.0% (4/4) | 4418.8/61.8/4480.5 | 5 | 2622.544 | 4 | 2580.475 | 4 | 42.069 |
-| google_adk | 100.0% (4/4) | 641/64.5/705.5 | 3 | 3028.337 | 5 | 3013.274 | 5 | 15.063 |
-| ish | 100.0% (4/4) | 530/67.5/597.5 | 1 | 2491.205 | 3 | 2485.944 | 3 | 5.261 |
-| ish_blackboard | 100.0% (4/4) | 1386/65.8/1451.8 | 4 | 2249.698 | 2 | 2243.878 | 2 | 5.82 |
-| langchain_react | 100.0% (4/4) | 535.8/67.8/603.5 | 2 | 2059.793 | 1 | 2039.525 | 1 | 20.269 |
+| deepagents | 100.0% (4/4) | 4419.8/62.8/4482.5 | 5 | 2271.727 | 3 | 2224.209 | 3 | 47.517 |
+| google_adk | 100.0% (4/4) | 641/62.5/703.5 | 3 | 2396.827 | 5 | 2372.204 | 5 | 24.623 |
+| ish | 100.0% (4/4) | 537/68.5/605.5 | 2 | 2204.642 | 2 | 2197.284 | 2 | 7.358 |
+| ish_blackboard | 100.0% (4/4) | 1457.5/61/1518.5 | 4 | 2039.236 | 1 | 2030.356 | 1 | 8.879 |
+| langchain_react | 100.0% (4/4) | 532.8/63.2/596 | 1 | 2375.857 | 4 | 2358.161 | 4 | 17.696 |
 
-Lowest observed means (descriptive): tokens **ish**; wall latency **langchain_react**; model latency **langchain_react**; harness residual **ish**.
-Statistical winners (all runs must pass; at least 4 repetitions and non-overlapping bootstrap mean intervals): tokens **No clear winner**; wall latency **No clear winner**; model latency **No clear winner**.
+Lowest observed means (descriptive): tokens **langchain_react**; wall latency **ish_blackboard**; model latency **ish_blackboard**; harness residual **ish**.
+Statistical winners (all runs must pass; at least 4 repetitions and non-overlapping bootstrap mean intervals): tokens **langchain_react**; wall latency **No clear winner**; model latency **No clear winner**.
 
 ## multi_turn_inventory_action
 
 | Framework | Correct | Mean input/output/total tokens | Token rank | Mean wall ms | Wall rank | Mean model ms | Model rank | Mean framework overhead ms |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| deepagents | 100.0% (4/4) | 17662.8/398.8/18061.5 | 5 | 9651.288 | 2 | 9555.804 | 2 | 95.484 |
-| google_adk | 100.0% (4/4) | 4200.5/478/4678.5 | 3 | 10314.51 | 3 | 10268.523 | 3 | 45.987 |
-| ish | 100.0% (4/4) | 4146.5/458.8/4605.2 | 1 | 11365.52 | 5 | 11353.145 | 5 | 12.374 |
-| ish_blackboard | 100.0% (4/4) | 7203/447/7650 | 4 | 9148.055 | 1 | 9134.88 | 1 | 13.175 |
-| langchain_react | 100.0% (4/4) | 4149.2/465.2/4614.5 | 2 | 11294.64 | 4 | 11243.551 | 4 | 51.089 |
+| deepagents | 100.0% (4/4) | 17661.5/418.2/18079.8 | 5 | 10693.569 | 5 | 10568.834 | 5 | 124.735 |
+| google_adk | 100.0% (4/4) | 4198.8/514.8/4713.5 | 2 | 8817.102 | 3 | 8746.839 | 3 | 70.263 |
+| ish | 100.0% (4/4) | 4435.8/479.8/4915.5 | 3 | 9647.579 | 4 | 9620.21 | 4 | 27.369 |
+| ish_blackboard | 100.0% (4/4) | 7665.8/444.5/8110.2 | 4 | 8411.135 | 1 | 8379.565 | 1 | 31.569 |
+| langchain_react | 100.0% (4/4) | 4170.2/469.5/4639.8 | 1 | 8485.054 | 2 | 8441.574 | 2 | 43.48 |
 
-Lowest observed means (descriptive): tokens **ish**; wall latency **ish_blackboard**; model latency **ish_blackboard**; harness residual **ish**.
+Lowest observed means (descriptive): tokens **langchain_react**; wall latency **ish_blackboard**; model latency **ish_blackboard**; harness residual **ish**.
 Statistical winners (all runs must pass; at least 4 repetitions and non-overlapping bootstrap mean intervals): tokens **No clear winner**; wall latency **No clear winner**; model latency **No clear winner**.

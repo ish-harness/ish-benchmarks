@@ -7,14 +7,14 @@ Model latency is summed at each framework adapter boundary. Framework/tool resid
 
 | Framework | Correct | Mean tokens (95% CI) | Token rank | Mean wall ms (95% CI) | Wall rank | Mean model ms (95% CI) | Model rank | Framework/tool residual ms |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| google_adk | 4/4 | 1531 (1526–1536) | 1 | 7903.4 (4887.6–13338.9) | 3 | 7763.6 (4866.0–12961.6) | 3 | 139.7 |
-| ish | 4/4 | 1812 (1422–2203) | 2 | 6901.4 (4796.0–9760.5) | 2 | 6793.9 (4608.9–9656.7) | 2 | 107.5 |
-| langchain_react | 4/4 | 2134 (1760–2332) | 3 | 8447.4 (5956.2–11021.4) | 4 | 8104.4 (5906.2–10955.9) | 4 | 343.0 |
-| ish_blackboard | 4/4 | 4284 (3518–5172) | 4 | 8913.0 (7978.2–9883.1) | 5 | 8877.2 (7942.5–9846.0) | 5 | 35.7 |
-| deepagents | 4/4 | 9292 (9276–9308) | 5 | 6247.2 (5098.4–8041.5) | 1 | 6140.9 (4967.8–7938.7) | 1 | 106.4 |
+| google_adk | 4/4 | 1917 (1530–2304) | 1 | 7743.1 (6471.9–9277.0) | 4 | 7169.9 (6440.0–7899.8) | 4 | 573.2 |
+| ish | 4/4 | 1958 (1540–2376) | 2 | 5602.2 (4993.6–6210.8) | 2 | 5554.6 (4942.0–6167.1) | 2 | 47.6 |
+| langchain_react | 4/4 | 2168 (1746–2408) | 3 | 8061.4 (6314.6–10373.7) | 5 | 7230.4 (6260.2–7994.2) | 5 | 831.0 |
+| ish_blackboard | 4/4 | 4136 (3516–4757) | 4 | 5117.1 (4645.0–5641.0) | 1 | 5074.8 (4603.3–5597.9) | 1 | 42.3 |
+| deepagents | 4/4 | 10034 (9316–11436) | 5 | 6383.9 (5840.8–6800.9) | 3 | 6242.8 (5750.0–6707.5) | 3 | 141.1 |
 
 ## Winners
 
 - Token efficiency: **No clear winner** (lowest observed mean: google_adk).
-- End-to-end wall latency: **No clear winner** (lowest observed mean: deepagents).
-- Model-call latency: **No clear winner** (lowest observed mean: deepagents).
+- End-to-end wall latency: **No clear winner** (lowest observed mean: ish_blackboard).
+- Model-call latency: **No clear winner** (lowest observed mean: ish_blackboard).

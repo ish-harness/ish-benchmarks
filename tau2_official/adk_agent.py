@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import time
 
 from run import AGENT_TIMEOUT_SECONDS, FrameworkAdapter, MAX_NATIVE_MODEL_CALLS
@@ -55,12 +56,28 @@ class Adapter(FrameworkAdapter):
             started = time.perf_counter_ns()
             exchange = {"request": to_jsonable(request), "responses": []}
             metrics["model_exchanges"].append(exchange)
+            # Same preflight spend cap and accounting as the other adapters.
+            serialized = json.dumps(exchange["request"], default=str, ensure_ascii=False)
+            reservation = BUDGET.reserve(len(serialized.encode("utf-8")), MAX_OUTPUT_TOKENS)
+            usage = None
             try:
                 async for response in original(request, stream=stream):
+                    usage = getattr(response, "usage_metadata", None) or usage
                     exchange["responses"].append(to_jsonable(response))
                     yield response
             finally:
-                metrics["model_ms"].append((time.perf_counter_ns() - started) / 1_000_000)
+                elapsed = (time.perf_counter_ns() - started) / 1_000_000
+                metrics["model_ms"].append(elapsed)
+                if usage is None:
+                    with BUDGET.lock:
+                        BUDGET.reserved -= reservation
+                else:
+                    BUDGET.settle(
+                        reservation,
+                        int(usage.prompt_token_count or 0),
+                        int(usage.candidates_token_count or 0),
+                        elapsed, "agent", self.model_name,
+                    )
 
         object.__setattr__(model, "generate_content_async", measured)
         agent = Agent(
@@ -102,4 +119,4 @@ class Adapter(FrameworkAdapter):
         return (text_parts[-1] if text_parts else ""), metrics
 
 
-from run import MAX_OUTPUT_TOKENS
+from run import BUDGET, MAX_OUTPUT_TOKENS

@@ -263,6 +263,27 @@ async def main_async(repetitions: int = 4, frameworks: list[str] | None = None) 
     return payload
 
 
+def winner_lines(summary: dict[str, Any], frameworks: list[str]) -> list[str]:
+    """A winner needs every run correct and a 95% interval strictly below every other eligible one."""
+    eligible = [f for f in frameworks if summary[f]["runs"] and summary[f]["correct_runs"] == summary[f]["runs"]]
+    lines = []
+    for label, mean, ci in (
+        ("Token Efficiency", "mean_tokens", "tokens_ci"),
+        ("Wall Latency", "mean_wall_ms", "wall_ci"),
+        ("Harness Overhead", "mean_overhead_ms", "overhead_ci"),
+    ):
+        if not eligible:
+            lines.append(f"- **{label} Winner**: **No clear winner**")
+            continue
+        best = min(eligible, key=lambda f: summary[f][mean])
+        clear = all(summary[best][ci][1] < summary[f][ci][0] for f in eligible if f != best)
+        lines.append(
+            f"- **{label} Winner**: **{best}**" if clear
+            else f"- **{label} Winner**: **No clear winner** (lowest observed mean: {best})"
+        )
+    return lines
+
+
 def _write_reports(payload: dict[str, Any], frameworks: list[str]) -> None:
     results = payload["results"]
     summary: dict[str, Any] = {}
@@ -285,6 +306,7 @@ def _write_reports(payload: dict[str, Any], frameworks: list[str]) -> None:
             "wall_ci": bootstrap_ci(walls),
             "mean_model_ms": statistics.mean(models) if models else 0,
             "mean_overhead_ms": statistics.mean(overheads) if overheads else 0,
+            "overhead_ci": bootstrap_ci(overheads),
         }
         (RESULTS_DIR / f"{fw}.json").write_text(
             json.dumps({"framework": fw, "summary": summary[fw], "results": fw_rows}, indent=2) + "\n",
@@ -313,9 +335,7 @@ def _write_reports(payload: dict[str, Any], frameworks: list[str]) -> None:
         "",
         "## Performance Winners",
         "",
-        f"- **Token Efficiency Winner**: **{min(frameworks, key=lambda f: summary[f]['mean_tokens'])}**",
-        f"- **Wall Latency Winner**: **{min(frameworks, key=lambda f: summary[f]['mean_wall_ms'])}**",
-        f"- **Harness Overhead Winner**: **{min(frameworks, key=lambda f: summary[f]['mean_overhead_ms'])}**",
+        *winner_lines(summary, frameworks),
         "",
     ])
     comparison_md = "\n".join(lines) + "\n"

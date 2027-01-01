@@ -29,17 +29,38 @@ class Adapter(FrameworkAdapter):
         return ProtocolAdapter()
 
     async def invoke_native(self, prompt, functions, cloned_tools):
-        from ish import Agent, tool
-        from ish.integrations.models import OpenAIResponsesModel
+        from tau2.environment.environment import Environment
+        from ish import Agent, ModelConfig, ProviderKind, Tool
+        from ish.types import CostRateProvenance
 
-        wrapped = []
-        for fn, tau_tool in zip(functions, cloned_tools):
-            ish_tool = tool(name=tau_tool.name, description=tau_tool._get_description())(fn)
-            ish_tool.parameters_schema = tau_tool.params.model_json_schema()
-            wrapped.append(ish_tool)
+        # 0.1.0 `tool(name=, description=)(fn)` + parameters_schema override: the
+        # official τ² pydantic schema, description from the τ² tool, read_only=True,
+        # mutates=False (the 0.1.0 defaults). The schema is passed as the full JSON Schema.
+        def ish_tool(fn, tau_tool) -> Tool:
+            def call(arguments, _cancel, fn=fn):
+                result = fn(**(arguments or {}))
+                return result if isinstance(result, str) else Environment.to_json_str(result)
 
-        model = OpenAIResponsesModel(
-            model=self.model_name,
+            return Tool(
+                tau_tool.name,
+                tau_tool._get_description(),
+                "",
+                call,
+                schema=tau_tool.params.model_json_schema(),
+                read_only=True,
+                mutates=False,
+            )
+
+        wrapped = [ish_tool(fn, tau_tool) for fn, tau_tool in zip(functions, cloned_tools)]
+
+        provenance = CostRateProvenance(
+            source="benchmark estimate",
+            revision="<BENCHMARK_MODEL>-estimate-2026-11-06",
+            expires_at_unix=4102444800.0,
+        )
+        model = ModelConfig(
+            provider=ProviderKind.OPENAI_RESPONSES,
+            name=self.model_name,
             base_url=self.endpoint,
             api_key=self.api_key,
             reasoning_effort="medium",
@@ -48,31 +69,8 @@ class Adapter(FrameworkAdapter):
             max_output_tokens=MAX_OUTPUT_TOKENS,
             prompt_cost_per_million_tokens=0.20,
             completion_cost_per_million_tokens=1.20,
-            cost_rate_provenance={
-                "source": "benchmark estimate",
-                "revision": "<BENCHMARK_MODEL>-estimate-2026-11-06",
-                "expires_at_unix": 4102444800.0,
-            },
+            cost_rate_provenance=provenance,
         )
-        # One official user turn may require multiple framework-native tool/model
-        # rounds. ISH executes only cloned τ² tools; the official orchestrator
-        # replays captured calls against its own authoritative environment.
-        agent = Agent(
-            name="ish_tau2_agent",
-            model=model,
-            instructions=self.domain_policy,
-            tools=wrapped,
-            max_turns=MAX_NATIVE_MODEL_CALLS,
-            cost_rate_provenance={
-                "source": "benchmark estimate",
-                "revision": "<BENCHMARK_MODEL>-estimate-2026-11-06",
-                "expires_at_unix": 4102444800.0,
-            },
-        )
-        # All adapters share the same 12 model-call limit and output cap. The
-        # suite-level budget is the only spend cap. Reserve a bounded estimate
-        # for the native Rust call before it starts; actual usage is settled
-        # from AgentResult.model_usages after Rust returns.
         schemas = [
             {
                 "name": tau_tool.name,
@@ -103,7 +101,11 @@ class Adapter(FrameworkAdapter):
             MAX_OUTPUT_TOKENS * MAX_NATIVE_MODEL_CALLS,
         )
         try:
-            result = await agent.run(prompt)
+            result = await Agent(
+                name="ish_tau2_agent", model_config=model,
+                instructions=self.domain_policy, tools=wrapped,
+                max_turns=MAX_NATIVE_MODEL_CALLS,
+            ).run_async(prompt)
         except BaseException:
             with BUDGET.lock:
                 BUDGET.reserved -= reservation
@@ -112,19 +114,12 @@ class Adapter(FrameworkAdapter):
         raw_usages = list(getattr(result, "model_usages", []) or [])
         usages = []
         for item in raw_usages:
-            usage = item if isinstance(item, dict) else vars(item)
             usages.append(
                 {
-                    "prompt_tokens": int(
-                        usage.get("prompt_tokens", usage.get("input_tokens", 0)) or 0
-                    ),
-                    "completion_tokens": int(
-                        usage.get("completion_tokens", usage.get("output_tokens", 0)) or 0
-                    ),
-                    "latency_ms": float(
-                        usage.get("latency_ms", usage.get("duration_ms", 0.0)) or 0.0
-                    ),
-                    "model": usage.get("model") or self.model_name,
+                    "prompt_tokens": int(item.prompt_tokens or 0),
+                    "completion_tokens": int(item.completion_tokens or 0),
+                    "latency_ms": float(item.latency_ms or 0.0),
+                    "model": item.model or self.model_name,
                 }
             )
         if not usages:
@@ -151,3 +146,14 @@ class Adapter(FrameworkAdapter):
             "tool_calls": getattr(result, "tool_calls", []),
         }
         return str(getattr(result, "content", "") or ""), metrics
+
+
+def _preload_ish_native_library() -> None:
+    """Load the native library when this adapter is imported, as the 0.1.0 extension module did on import,
+    so the one-time load is not timed inside the first measured run."""
+    from ish import Security
+
+    Security.sanitize("")
+
+
+_preload_ish_native_library()

@@ -1,7 +1,7 @@
 {
   "benchmark": "native dependent order workflow",
   "framework": "google_adk",
-  "generated_at": "2026-11-19T17:05:05.222158+00:00",
+  "generated_at": "2026-12-31T03:33:24.963618+00:00",
   "model": "<BENCHMARK_MODEL>",
   "endpoint_host": "<azure-endpoint>.openai.azure.com",
   "model_options": {
@@ -22,7 +22,7 @@
     {
       "framework": "google_adk",
       "repetition": 1,
-      "trace_path": "<repo-root>/benchmarks/workflow_engines/results/traces/20261119T170322.413711Z-b56ea48c/google_adk-rep-1.json.gz",
+      "trace_path": "<repo-root>/benchmarks/workflow_engines/results/traces/20261231T033148.769206Z-bfab2434/google_adk-rep-1.json.gz",
       "answer": "- **Internal order ID:** IN-88231\n- **Status:** Delayed\n- **Destination:** Oslo\n- **Carrier:** NordShip\n- **Latest scan:** Customs hold\n- **Approved resolution policy:** Open a carrier case within 2 hours and send the customer a delay notice.",
       "correct": true,
       "missing": [],
@@ -48,51 +48,16 @@
       ],
       "model_calls": 6,
       "prompt_tokens": 928,
-      "completion_tokens": 205,
-      "total_tokens": 1133,
-      "wall_ms": 7195.66,
-      "model_latency_ms": 7147.963,
-      "framework_overhead_ms": 47.697
+      "completion_tokens": 215,
+      "total_tokens": 1143,
+      "wall_ms": 7161.494,
+      "model_latency_ms": 7038.177,
+      "framework_overhead_ms": 123.317
     },
     {
       "framework": "google_adk",
       "repetition": 2,
-      "trace_path": "<repo-root>/benchmarks/workflow_engines/results/traces/20261119T170355.901547Z-c890dbd1/google_adk-rep-2.json.gz",
-      "answer": "- **Internal order ID:** IN-88231\n- **Status:** Delayed\n- **Destination:** Oslo\n- **Carrier:** NordShip\n- **Latest scan:** Customs hold\n- **Approved resolution policy:** Open a carrier case within 2 hours and send the customer a delay notice.",
-      "correct": true,
-      "missing": [],
-      "tool_calls": [
-        {
-          "name": "lookup_order",
-          "arguments": {
-            "order_reference": "ORD-7314"
-          }
-        },
-        {
-          "name": "lookup_shipment",
-          "arguments": {
-            "internal_order_id": "IN-88231"
-          }
-        },
-        {
-          "name": "lookup_resolution_policy",
-          "arguments": {
-            "status": "Delayed"
-          }
-        }
-      ],
-      "model_calls": 6,
-      "prompt_tokens": 928,
-      "completion_tokens": 206,
-      "total_tokens": 1134,
-      "wall_ms": 6095.785,
-      "model_latency_ms": 6080.127,
-      "framework_overhead_ms": 15.659
-    },
-    {
-      "framework": "google_adk",
-      "repetition": 3,
-      "trace_path": "<repo-root>/benchmarks/workflow_engines/results/traces/20261119T170414.538994Z-b36d0821/google_adk-rep-3.json.gz",
+      "trace_path": "<repo-root>/benchmarks/workflow_engines/results/traces/20261231T033216.568810Z-f71543c7/google_adk-rep-2.json.gz",
       "answer": "- **Internal order ID:** IN-88231  \n- **Status:** Delayed  \n- **Destination:** Oslo  \n- **Carrier:** NordShip  \n- **Latest scan:** Customs hold  \n- **Approved resolution policy:** Open a carrier case within 2 hours and send the customer a delay notice.",
       "correct": true,
       "missing": [],
@@ -118,16 +83,16 @@
       ],
       "model_calls": 6,
       "prompt_tokens": 928,
-      "completion_tokens": 237,
-      "total_tokens": 1165,
-      "wall_ms": 5701.552,
-      "model_latency_ms": 5681.728,
-      "framework_overhead_ms": 19.823
+      "completion_tokens": 220,
+      "total_tokens": 1148,
+      "wall_ms": 5905.839,
+      "model_latency_ms": 5836.924,
+      "framework_overhead_ms": 68.914
     },
     {
       "framework": "google_adk",
-      "repetition": 4,
-      "trace_path": "<repo-root>/benchmarks/workflow_engines/results/traces/20261119T170441.771113Z-4cb0939c/google_adk-rep-4.json.gz",
+      "repetition": 3,
+      "trace_path": "<repo-root>/benchmarks/workflow_engines/results/traces/20261231T033238.386934Z-41287b20/google_adk-rep-3.json.gz",
       "answer": "- **Internal order ID:** IN-88231\n- **Status:** Delayed\n- **Destination:** Oslo\n- **Carrier:** NordShip\n- **Latest scan:** Customs hold\n- **Approved resolution policy:** Open a carrier case within 2 hours and send the customer a delay notice.",
       "correct": true,
       "missing": [],
@@ -153,20 +118,55 @@
       ],
       "model_calls": 6,
       "prompt_tokens": 928,
-      "completion_tokens": 216,
-      "total_tokens": 1144,
-      "wall_ms": 6438.419,
-      "model_latency_ms": 6415.839,
-      "framework_overhead_ms": 22.581
+      "completion_tokens": 203,
+      "total_tokens": 1131,
+      "wall_ms": 6318.992,
+      "model_latency_ms": 6248.403,
+      "framework_overhead_ms": 70.589
+    },
+    {
+      "framework": "google_adk",
+      "repetition": 4,
+      "trace_path": "<repo-root>/benchmarks/workflow_engines/results/traces/20261231T033306.476058Z-a10338d1/google_adk-rep-4.json.gz",
+      "answer": "- **Internal order ID:** IN-88231  \n- **Status:** Delayed  \n- **Destination:** Oslo  \n- **Carrier:** NordShip  \n- **Latest scan:** Customs hold  \n- **Approved resolution policy:** Open a carrier case within 2 hours and send the customer a delay notice.",
+      "correct": true,
+      "missing": [],
+      "tool_calls": [
+        {
+          "name": "lookup_order",
+          "arguments": {
+            "order_reference": "ORD-7314"
+          }
+        },
+        {
+          "name": "lookup_shipment",
+          "arguments": {
+            "internal_order_id": "IN-88231"
+          }
+        },
+        {
+          "name": "lookup_resolution_policy",
+          "arguments": {
+            "status": "Delayed"
+          }
+        }
+      ],
+      "model_calls": 6,
+      "prompt_tokens": 928,
+      "completion_tokens": 231,
+      "total_tokens": 1159,
+      "wall_ms": 6507.227,
+      "model_latency_ms": 6438.12,
+      "framework_overhead_ms": 69.107
     }
   ],
   "summary": {
     "runs": 4,
     "correct_runs": 4,
     "correctness_pct": 100.0,
-    "mean_total_tokens": 1144,
-    "mean_wall_ms": 6357.854,
-    "mean_model_latency_ms": 6331.414,
-    "mean_framework_overhead_ms": 26.44
+    "mean_total_tokens": 1145.25,
+    "mean_wall_ms": 6473.388,
+    "mean_model_latency_ms": 6390.406,
+    "mean_framework_overhead_ms": 82.982
   }
 }

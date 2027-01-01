@@ -13,46 +13,46 @@ Repetitions: 4
         "runs": 4,
         "successful_runs": 4,
         "success_rate_pct": 100.0,
-        "mean_total_tokens": 1667.5,
-        "mean_prompt_tokens": 1506,
-        "mean_completion_tokens": 161.5,
-        "mean_wall_ms": 3131.463,
+        "mean_total_tokens": 1744.2,
+        "mean_prompt_tokens": 1583.8,
+        "mean_completion_tokens": 160.5,
+        "mean_wall_ms": 2427.813,
         "mean_model_calls": 2,
         "success_rate_wilson_95_ci_pct": [
           51.0,
           100.0
         ],
         "total_tokens_iqr": [
-          1665.25,
-          1670.25
+          1739.25,
+          1748.5
         ],
         "total_tokens_mean_bootstrap_95_ci": [
-          1665.5,
-          1669.75
+          1740.25,
+          1748.0
         ],
         "wall_ms_iqr": [
-          2572.203,
-          4026.425
+          2190.121,
+          2611.705
         ],
         "wall_ms_mean_bootstrap_95_ci": [
-          2591.813,
-          3944.062
+          2231.505,
+          2595.93
         ],
-        "mean_model_latency_ms": 3048.729,
+        "mean_model_latency_ms": 2410.553,
         "model_latency_ms_mean_bootstrap_95_ci": [
-          2586.146,
-          3709.003
+          2220.362,
+          2572.575
         ],
-        "mean_framework_overhead_ms": 82.734,
+        "mean_framework_overhead_ms": 17.26,
         "framework_overhead_ms_mean_bootstrap_95_ci": [
-          5.667,
-          235.326
+          11.143,
+          27.696
         ]
       }
     ],
     "winner": null,
-    "wall_latency_winner": null,
-    "model_latency_winner": null,
+    "wall_latency_winner": "ish",
+    "model_latency_winner": "ish",
     "winner_scope": "all_included_frameworks",
     "winner_rule": "Correctness is the eligibility gate (all repetitions must pass); among eligible harnesses, a winner must have a strictly lower bootstrap 95% mean interval for provider-reported tokens. Latency is reported separately and does not rescue a token tie. A winner must pass all runs and have a non-overlapping bootstrap 95% mean-interval on the primary metric; overlapping intervals mean no clear winner."
   },
@@ -63,44 +63,44 @@ Repetitions: 4
         "runs": 4,
         "successful_runs": 4,
         "success_rate_pct": 100.0,
-        "mean_total_tokens": 1451.8,
-        "mean_prompt_tokens": 1386,
-        "mean_completion_tokens": 65.8,
-        "mean_wall_ms": 2249.698,
+        "mean_total_tokens": 1518.5,
+        "mean_prompt_tokens": 1457.5,
+        "mean_completion_tokens": 61,
+        "mean_wall_ms": 2039.236,
         "mean_model_calls": 2,
         "success_rate_wilson_95_ci_pct": [
           51.0,
           100.0
         ],
         "total_tokens_iqr": [
-          1451.25,
-          1452.0
+          1502.0,
+          1527.5
         ],
         "total_tokens_mean_bootstrap_95_ci": [
-          1451.25,
-          1452.0
+          1502.0,
+          1527.5
         ],
         "wall_ms_iqr": [
-          1892.298,
-          2710.44
+          1816.339,
+          2390.241
         ],
         "wall_ms_mean_bootstrap_95_ci": [
-          1942.91,
-          2659.33
+          1820.548,
+          2349.161
         ],
-        "mean_model_latency_ms": 2243.878,
+        "mean_model_latency_ms": 2030.356,
         "model_latency_ms_mean_bootstrap_95_ci": [
-          1938.042,
-          2653.839
+          1812.033,
+          2339.756
         ],
-        "mean_framework_overhead_ms": 5.82,
+        "mean_framework_overhead_ms": 8.879,
         "framework_overhead_ms_mean_bootstrap_95_ci": [
-          4.747,
-          7.345
+          7.898,
+          9.496
         ]
       }
     ],
-    "winner": null,
+    "winner": "langchain_react",
     "wall_latency_winner": null,
     "model_latency_winner": null,
     "winner_scope": "all_included_frameworks",
@@ -113,40 +113,40 @@ Repetitions: 4
         "runs": 4,
         "successful_runs": 4,
         "success_rate_pct": 100.0,
-        "mean_total_tokens": 7650,
-        "mean_prompt_tokens": 7203,
-        "mean_completion_tokens": 447,
-        "mean_wall_ms": 9148.055,
+        "mean_total_tokens": 8110.2,
+        "mean_prompt_tokens": 7665.8,
+        "mean_completion_tokens": 444.5,
+        "mean_wall_ms": 8411.135,
         "mean_model_calls": 7,
         "success_rate_wilson_95_ci_pct": [
           51.0,
           100.0
         ],
         "total_tokens_iqr": [
-          7588.75,
-          7706.25
+          8060.75,
+          8151.5
         ],
         "total_tokens_mean_bootstrap_95_ci": [
-          7595.25,
-          7699.75
+          8069.5,
+          8151.0
         ],
         "wall_ms_iqr": [
-          8302.963,
-          10168.761
+          7657.437,
+          9222.315
         ],
         "wall_ms_mean_bootstrap_95_ci": [
-          8428.058,
-          10021.665
+          7694.326,
+          9185.426
         ],
-        "mean_model_latency_ms": 9134.88,
+        "mean_model_latency_ms": 8379.565,
         "model_latency_ms_mean_bootstrap_95_ci": [
-          8415.23,
-          10008.18
+          7665.026,
+          9152.234
         ],
-        "mean_framework_overhead_ms": 13.175,
+        "mean_framework_overhead_ms": 31.569,
         "framework_overhead_ms_mean_bootstrap_95_ci": [
-          12.532,
-          13.712
+          29.633,
+          33.506
         ]
       }
     ],

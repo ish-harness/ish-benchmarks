@@ -1,6 +1,6 @@
 {
   "benchmark": "ISH live harness comparison",
-  "generated_at": "2026-11-19T17:10:32.278652+00:00",
+  "generated_at": "2026-12-31T03:38:42.314075+00:00",
   "model": "<BENCHMARK_MODEL>",
   "endpoint_host": "<azure-endpoint>.openai.azure.com",
   "temperature": null,
@@ -10,7 +10,7 @@
   "schedule_seed": 31415926,
   "implementation": "ish",
   "framework_versions": {
-    "ish": "0.1.0",
+    "ish": "0.2.1",
     "langgraph": "1.2.20",
     "langchain": "1.4.9",
     "deepagents": "0.7.34",
@@ -122,161 +122,7 @@
     {
       "framework": "google_adk",
       "workload": "tool_selection",
-      "trace_path": "<repo-root>/benchmarks/tool_selection/results/traces/20261119T170513.003371Z-bf29704c/google_adk-tool_selection.json.gz",
-      "answer": "**Oslo:**\n- **Current weather:** 7°C with light rain\n- **Next two days:** High of 12°C, low of 5°C\n- **Severe weather warnings:** None\n- **USD/NOK exchange rate:** 1 USD = 10.8 NOK",
-      "correctness": {
-        "passed": true,
-        "score": 9,
-        "required_checks": 9,
-        "missing": []
-      },
-      "model_calls": 2,
-      "tool_invocations": 3,
-      "tool_names": [
-        "lookup_weather",
-        "lookup_forecast",
-        "lookup_exchange_rate"
-      ],
-      "tool_arguments": [
-        {
-          "city": "Oslo"
-        },
-        {
-          "city": "Oslo",
-          "days": 2,
-          "include_alerts": true
-        },
-        {
-          "base_currency": "USD",
-          "quote_currency": "NOK"
-        }
-      ],
-      "tool_events": [
-        {
-          "name": "lookup_weather",
-          "arguments": {
-            "city": "Oslo"
-          },
-          "turn": 1,
-          "expected_delay_ms": 0,
-          "start_ns": 221250992987375,
-          "end_ns": 221250992997166
-        },
-        {
-          "name": "lookup_forecast",
-          "arguments": {
-            "city": "Oslo",
-            "days": 2,
-            "include_alerts": true
-          },
-          "turn": 1,
-          "expected_delay_ms": 0,
-          "start_ns": 221250993472166,
-          "end_ns": 221250993478541
-        },
-        {
-          "name": "lookup_exchange_rate",
-          "arguments": {
-            "base_currency": "USD",
-            "quote_currency": "NOK"
-          },
-          "turn": 1,
-          "expected_delay_ms": 0,
-          "start_ns": 221250993582916,
-          "end_ns": 221250993585000
-        }
-      ],
-      "skill_sources": [],
-      "prompt_tokens": 757,
-      "completion_tokens": 164,
-      "total_tokens": 921,
-      "wall_ms": 4168.149,
-      "model_latency_ms": 2971.549,
-      "framework_overhead_ms": 1196.6,
-      "repetition": 1,
-      "execution_order": 1
-    },
-    {
-      "framework": "google_adk",
-      "workload": "tool_selection",
-      "trace_path": "<repo-root>/benchmarks/tool_selection/results/traces/20261119T170545.848208Z-389fdd75/google_adk-tool_selection.json.gz",
-      "answer": "Oslo:\n- **Current weather:** 7°C with light rain.\n- **Next two days:** High of 12°C and low of 5°C; **no severe weather warnings**.\n- **Exchange rate:** 1 USD = 10.8 NOK.",
-      "correctness": {
-        "passed": true,
-        "score": 9,
-        "required_checks": 9,
-        "missing": []
-      },
-      "model_calls": 2,
-      "tool_invocations": 3,
-      "tool_names": [
-        "lookup_weather",
-        "lookup_forecast",
-        "lookup_exchange_rate"
-      ],
-      "tool_arguments": [
-        {
-          "city": "Oslo"
-        },
-        {
-          "city": "Oslo",
-          "days": 2,
-          "include_alerts": true
-        },
-        {
-          "base_currency": "USD",
-          "quote_currency": "NOK"
-        }
-      ],
-      "tool_events": [
-        {
-          "name": "lookup_weather",
-          "arguments": {
-            "city": "Oslo"
-          },
-          "turn": 1,
-          "expected_delay_ms": 0,
-          "start_ns": 221284104162375,
-          "end_ns": 221284104165500
-        },
-        {
-          "name": "lookup_forecast",
-          "arguments": {
-            "city": "Oslo",
-            "days": 2,
-            "include_alerts": true
-          },
-          "turn": 1,
-          "expected_delay_ms": 0,
-          "start_ns": 221284104388291,
-          "end_ns": 221284104391083
-        },
-        {
-          "name": "lookup_exchange_rate",
-          "arguments": {
-            "base_currency": "USD",
-            "quote_currency": "NOK"
-          },
-          "turn": 1,
-          "expected_delay_ms": 0,
-          "start_ns": 221284104556458,
-          "end_ns": 221284104559083
-        }
-      ],
-      "skill_sources": [],
-      "prompt_tokens": 757,
-      "completion_tokens": 156,
-      "total_tokens": 913,
-      "wall_ms": 2333.855,
-      "model_latency_ms": 2314.596,
-      "framework_overhead_ms": 19.259,
-      "repetition": 2,
-      "execution_order": 5
-    },
-    {
-      "framework": "google_adk",
-      "workload": "tool_selection",
-      "trace_path": "<repo-root>/benchmarks/tool_selection/results/traces/20261119T170557.037517Z-174e13d2/google_adk-tool_selection.json.gz",
+      "trace_path": "<repo-root>/benchmarks/tool_selection/results/traces/20261231T033405.479429Z-02d14243/google_adk-tool_selection.json.gz",
       "answer": "Oslo:\n- **Current weather:** 7°C with light rain.\n- **Next two days:** High of 12°C and low of 5°C; **no severe weather warnings**.\n- **USD/NOK exchange rate:** 1 USD = 10.8 NOK.",
       "correctness": {
         "passed": true,
@@ -313,8 +159,8 @@
           },
           "turn": 1,
           "expected_delay_ms": 0,
-          "start_ns": 221295322462750,
-          "end_ns": 221295322466541
+          "start_ns": 2669654602131125,
+          "end_ns": 2669654602137208
         },
         {
           "name": "lookup_forecast",
@@ -325,8 +171,8 @@
           },
           "turn": 1,
           "expected_delay_ms": 0,
-          "start_ns": 221295322664416,
-          "end_ns": 221295322667250
+          "start_ns": 2669654603379791,
+          "end_ns": 2669654603385791
         },
         {
           "name": "lookup_exchange_rate",
@@ -336,25 +182,25 @@
           },
           "turn": 1,
           "expected_delay_ms": 0,
-          "start_ns": 221295322809916,
-          "end_ns": 221295322813000
+          "start_ns": 2669654603541666,
+          "end_ns": 2669654603544416
         }
       ],
       "skill_sources": [],
       "prompt_tokens": 757,
       "completion_tokens": 161,
       "total_tokens": 918,
-      "wall_ms": 3360.482,
-      "model_latency_ms": 3343.205,
-      "framework_overhead_ms": 17.277,
-      "repetition": 3,
-      "execution_order": 4
+      "wall_ms": 6083.447,
+      "model_latency_ms": 3003.948,
+      "framework_overhead_ms": 3079.499,
+      "repetition": 1,
+      "execution_order": 1
     },
     {
       "framework": "google_adk",
       "workload": "tool_selection",
-      "trace_path": "<repo-root>/benchmarks/tool_selection/results/traces/20261119T170610.039326Z-7519c450/google_adk-tool_selection.json.gz",
-      "answer": "Oslo:\n- **Current weather:** 7°C with light rain\n- **Next two days:** High of 12°C, low of 5°C\n- **Severe weather warnings:** None\n- **Exchange rate:** 1 USD = 10.8 NOK",
+      "trace_path": "<repo-root>/benchmarks/tool_selection/results/traces/20261231T033428.967005Z-2df6035f/google_adk-tool_selection.json.gz",
+      "answer": "**Oslo:**\n- **Current weather:** 7°C with light rain\n- **Next two days:** High of 12°C, low of 5°C\n- **Severe weather warnings:** None\n- **USD/NOK exchange rate:** 1 USD = 10.8 NOK",
       "correctness": {
         "passed": true,
         "score": 9,
@@ -390,8 +236,8 @@
           },
           "turn": 1,
           "expected_delay_ms": 0,
-          "start_ns": 221308232567625,
-          "end_ns": 221308232571791
+          "start_ns": 2669677806514000,
+          "end_ns": 2669677806517875
         },
         {
           "name": "lookup_forecast",
@@ -402,8 +248,8 @@
           },
           "turn": 1,
           "expected_delay_ms": 0,
-          "start_ns": 221308232918541,
-          "end_ns": 221308232922125
+          "start_ns": 2669677806808833,
+          "end_ns": 2669677806812291
         },
         {
           "name": "lookup_exchange_rate",
@@ -413,24 +259,178 @@
           },
           "turn": 1,
           "expected_delay_ms": 0,
-          "start_ns": 221308233187625,
-          "end_ns": 221308233190250
+          "start_ns": 2669677806989541,
+          "end_ns": 2669677806992208
         }
       ],
       "skill_sources": [],
       "prompt_tokens": 757,
-      "completion_tokens": 157,
-      "total_tokens": 914,
-      "wall_ms": 2239.597,
-      "model_latency_ms": 2219.092,
-      "framework_overhead_ms": 20.505,
+      "completion_tokens": 163,
+      "total_tokens": 920,
+      "wall_ms": 2623.618,
+      "model_latency_ms": 2598.893,
+      "framework_overhead_ms": 24.725,
+      "repetition": 2,
+      "execution_order": 5
+    },
+    {
+      "framework": "google_adk",
+      "workload": "tool_selection",
+      "trace_path": "<repo-root>/benchmarks/tool_selection/results/traces/20261231T033438.595597Z-1cd6a156/google_adk-tool_selection.json.gz",
+      "answer": "Oslo:\n- **Current weather:** 7°C with light rain.\n- **Next two days:** High of 12°C and low of 5°C; **no severe weather warnings**.\n- **USD/NOK exchange rate:** 1 USD = 10.8 NOK.",
+      "correctness": {
+        "passed": true,
+        "score": 9,
+        "required_checks": 9,
+        "missing": []
+      },
+      "model_calls": 2,
+      "tool_invocations": 3,
+      "tool_names": [
+        "lookup_weather",
+        "lookup_forecast",
+        "lookup_exchange_rate"
+      ],
+      "tool_arguments": [
+        {
+          "city": "Oslo"
+        },
+        {
+          "city": "Oslo",
+          "days": 2,
+          "include_alerts": true
+        },
+        {
+          "base_currency": "USD",
+          "quote_currency": "NOK"
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "lookup_weather",
+          "arguments": {
+            "city": "Oslo"
+          },
+          "turn": 1,
+          "expected_delay_ms": 0,
+          "start_ns": 2669687694518458,
+          "end_ns": 2669687694521250
+        },
+        {
+          "name": "lookup_forecast",
+          "arguments": {
+            "city": "Oslo",
+            "days": 2,
+            "include_alerts": true
+          },
+          "turn": 1,
+          "expected_delay_ms": 0,
+          "start_ns": 2669687694754500,
+          "end_ns": 2669687694757333
+        },
+        {
+          "name": "lookup_exchange_rate",
+          "arguments": {
+            "base_currency": "USD",
+            "quote_currency": "NOK"
+          },
+          "turn": 1,
+          "expected_delay_ms": 0,
+          "start_ns": 2669687694936250,
+          "end_ns": 2669687694939166
+        }
+      ],
+      "skill_sources": [],
+      "prompt_tokens": 757,
+      "completion_tokens": 162,
+      "total_tokens": 919,
+      "wall_ms": 2153.257,
+      "model_latency_ms": 2127.743,
+      "framework_overhead_ms": 25.515,
+      "repetition": 3,
+      "execution_order": 4
+    },
+    {
+      "framework": "google_adk",
+      "workload": "tool_selection",
+      "trace_path": "<repo-root>/benchmarks/tool_selection/results/traces/20261231T033448.388603Z-124a306a/google_adk-tool_selection.json.gz",
+      "answer": "Oslo:\n\n- **Current weather:** 7°C with light rain.\n- **Next two days:** High of 12°C and low of 5°C; **no severe weather warnings**.\n- **USD/NOK exchange rate:** 1 USD = 10.8 NOK.",
+      "correctness": {
+        "passed": true,
+        "score": 9,
+        "required_checks": 9,
+        "missing": []
+      },
+      "model_calls": 2,
+      "tool_invocations": 3,
+      "tool_names": [
+        "lookup_weather",
+        "lookup_forecast",
+        "lookup_exchange_rate"
+      ],
+      "tool_arguments": [
+        {
+          "city": "Oslo"
+        },
+        {
+          "city": "Oslo",
+          "days": 2,
+          "include_alerts": true
+        },
+        {
+          "base_currency": "USD",
+          "quote_currency": "NOK"
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "lookup_weather",
+          "arguments": {
+            "city": "Oslo"
+          },
+          "turn": 1,
+          "expected_delay_ms": 0,
+          "start_ns": 2669697161409875,
+          "end_ns": 2669697161413583
+        },
+        {
+          "name": "lookup_forecast",
+          "arguments": {
+            "city": "Oslo",
+            "days": 2,
+            "include_alerts": true
+          },
+          "turn": 1,
+          "expected_delay_ms": 0,
+          "start_ns": 2669697161703291,
+          "end_ns": 2669697161706708
+        },
+        {
+          "name": "lookup_exchange_rate",
+          "arguments": {
+            "base_currency": "USD",
+            "quote_currency": "NOK"
+          },
+          "turn": 1,
+          "expected_delay_ms": 0,
+          "start_ns": 2669697161927708,
+          "end_ns": 2669697161931041
+        }
+      ],
+      "skill_sources": [],
+      "prompt_tokens": 757,
+      "completion_tokens": 159,
+      "total_tokens": 916,
+      "wall_ms": 2653.239,
+      "model_latency_ms": 2627.135,
+      "framework_overhead_ms": 26.105,
       "repetition": 4,
       "execution_order": 3
     },
     {
       "framework": "google_adk",
       "workload": "irrelevant_tool_typed_argument",
-      "trace_path": "<repo-root>/benchmarks/tool_selection/results/traces/20261119T170623.552620Z-7c3e362f/google_adk-irrelevant_tool_typed_argument.json.gz",
+      "trace_path": "<repo-root>/benchmarks/tool_selection/results/traces/20261231T033459.721393Z-fb002aa8/google_adk-irrelevant_tool_typed_argument.json.gz",
       "answer": "12 units on hand, 3 reserved, reorder threshold 5.",
       "correctness": {
         "passed": true,
@@ -460,24 +460,24 @@
           },
           "turn": 1,
           "expected_delay_ms": 0,
-          "start_ns": 221321744029375,
-          "end_ns": 221321744031250
+          "start_ns": 2669708745476708,
+          "end_ns": 2669708745480791
         }
       ],
       "skill_sources": [],
       "prompt_tokens": 641,
-      "completion_tokens": 61,
-      "total_tokens": 702,
-      "wall_ms": 2329.434,
-      "model_latency_ms": 2316.569,
-      "framework_overhead_ms": 12.865,
+      "completion_tokens": 62,
+      "total_tokens": 703,
+      "wall_ms": 2507.231,
+      "model_latency_ms": 2483.053,
+      "framework_overhead_ms": 24.178,
       "repetition": 1,
       "execution_order": 3
     },
     {
       "framework": "google_adk",
       "workload": "irrelevant_tool_typed_argument",
-      "trace_path": "<repo-root>/benchmarks/tool_selection/results/traces/20261119T170632.155610Z-5cab634d/google_adk-irrelevant_tool_typed_argument.json.gz",
+      "trace_path": "<repo-root>/benchmarks/tool_selection/results/traces/20261231T033509.348436Z-caa0efcb/google_adk-irrelevant_tool_typed_argument.json.gz",
       "answer": "12 units on hand, 3 reserved, reorder threshold 5.",
       "correctness": {
         "passed": true,
@@ -507,24 +507,24 @@
           },
           "turn": 1,
           "expected_delay_ms": 0,
-          "start_ns": 221330497269125,
-          "end_ns": 221330497274500
+          "start_ns": 2669718575699458,
+          "end_ns": 2669718575703416
         }
       ],
       "skill_sources": [],
       "prompt_tokens": 641,
-      "completion_tokens": 63,
-      "total_tokens": 704,
-      "wall_ms": 2048.168,
-      "model_latency_ms": 2035.247,
-      "framework_overhead_ms": 12.921,
+      "completion_tokens": 62,
+      "total_tokens": 703,
+      "wall_ms": 2197.258,
+      "model_latency_ms": 2172.641,
+      "framework_overhead_ms": 24.617,
       "repetition": 2,
       "execution_order": 2
     },
     {
       "framework": "google_adk",
       "workload": "irrelevant_tool_typed_argument",
-      "trace_path": "<repo-root>/benchmarks/tool_selection/results/traces/20261119T170642.813706Z-e383b21c/google_adk-irrelevant_tool_typed_argument.json.gz",
+      "trace_path": "<repo-root>/benchmarks/tool_selection/results/traces/20261231T033518.659782Z-d6d6cdd1/google_adk-irrelevant_tool_typed_argument.json.gz",
       "answer": "12 units on hand, 3 reserved, reorder threshold 5.",
       "correctness": {
         "passed": true,
@@ -554,25 +554,25 @@
           },
           "turn": 1,
           "expected_delay_ms": 0,
-          "start_ns": 221340835061250,
-          "end_ns": 221340835065458
+          "start_ns": 2669727641238541,
+          "end_ns": 2669727641242500
         }
       ],
       "skill_sources": [],
       "prompt_tokens": 641,
-      "completion_tokens": 69,
-      "total_tokens": 710,
-      "wall_ms": 2571.163,
-      "model_latency_ms": 2549.965,
-      "framework_overhead_ms": 21.198,
+      "completion_tokens": 59,
+      "total_tokens": 700,
+      "wall_ms": 2340.495,
+      "model_latency_ms": 2315.845,
+      "framework_overhead_ms": 24.649,
       "repetition": 3,
       "execution_order": 1
     },
     {
       "framework": "google_adk",
       "workload": "irrelevant_tool_typed_argument",
-      "trace_path": "<repo-root>/benchmarks/tool_selection/results/traces/20261119T170705.174923Z-de7803f4/google_adk-irrelevant_tool_typed_argument.json.gz",
-      "answer": "12 units on hand, 3 reserved, reorder threshold 5.",
+      "trace_path": "<repo-root>/benchmarks/tool_selection/results/traces/20261231T033538.089197Z-a5480edd/google_adk-irrelevant_tool_typed_argument.json.gz",
+      "answer": "SKU-731 NORTH: 12 units on hand, 3 reserved, reorder threshold 5.",
       "correctness": {
         "passed": true,
         "score": 5,
@@ -601,25 +601,25 @@
           },
           "turn": 1,
           "expected_delay_ms": 0,
-          "start_ns": 221363752918583,
-          "end_ns": 221363752922416
+          "start_ns": 2669747042987000,
+          "end_ns": 2669747042991125
         }
       ],
       "skill_sources": [],
       "prompt_tokens": 641,
-      "completion_tokens": 65,
-      "total_tokens": 706,
-      "wall_ms": 5164.583,
-      "model_latency_ms": 5151.314,
-      "framework_overhead_ms": 13.269,
+      "completion_tokens": 67,
+      "total_tokens": 708,
+      "wall_ms": 2542.324,
+      "model_latency_ms": 2517.276,
+      "framework_overhead_ms": 25.049,
       "repetition": 4,
       "execution_order": 5
     },
     {
       "framework": "google_adk",
       "workload": "multi_turn_inventory_action",
-      "trace_path": "<repo-root>/benchmarks/tool_selection/results/traces/20261119T170754.901119Z-d2a2db07/google_adk-multi_turn_inventory_action.json.gz",
-      "answer": "Yes. The reservation for **O-2041** is confirmed.\n\n**SKU-731 at NORTH:** **6 units available**.",
+      "trace_path": "<repo-root>/benchmarks/tool_selection/results/traces/20261231T033624.338672Z-cf6f8633/google_adk-multi_turn_inventory_action.json.gz",
+      "answer": "Yes. The reservation for **O-2041** is **confirmed**. **6 units of SKU-731** are currently available at the **NORTH** warehouse.",
       "correctness": {
         "passed": true,
         "score": 8,
@@ -669,8 +669,8 @@
           },
           "turn": 1,
           "expected_delay_ms": 0,
-          "start_ns": 221406266954416,
-          "end_ns": 221406266959416
+          "start_ns": 2669785807209333,
+          "end_ns": 2669785807212708
         },
         {
           "name": "lookup_inventory",
@@ -680,8 +680,8 @@
           },
           "turn": 1,
           "expected_delay_ms": 0,
-          "start_ns": 221406267305666,
-          "end_ns": 221406267311250
+          "start_ns": 2669785807496583,
+          "end_ns": 2669785807500875
         },
         {
           "name": "reserve_inventory",
@@ -693,8 +693,8 @@
           },
           "turn": 2,
           "expected_delay_ms": 0,
-          "start_ns": 221408845269958,
-          "end_ns": 221408845276250
+          "start_ns": 2669788720158500,
+          "end_ns": 2669788720161916
         },
         {
           "name": "get_reservation_status",
@@ -703,8 +703,8 @@
           },
           "turn": 2,
           "expected_delay_ms": 0,
-          "start_ns": 221409771424875,
-          "end_ns": 221409771431041
+          "start_ns": 2669789453619000,
+          "end_ns": 2669789453623333
         },
         {
           "name": "get_reservation_status",
@@ -713,8 +713,8 @@
           },
           "turn": 3,
           "expected_delay_ms": 0,
-          "start_ns": 221413025851000,
-          "end_ns": 221413025857166
+          "start_ns": 2669792535842791,
+          "end_ns": 2669792535848416
         },
         {
           "name": "lookup_inventory",
@@ -724,17 +724,17 @@
           },
           "turn": 3,
           "expected_delay_ms": 0,
-          "start_ns": 221413026154166,
-          "end_ns": 221413026157791
+          "start_ns": 2669792536079208,
+          "end_ns": 2669792536081916
         }
       ],
       "skill_sources": [],
-      "prompt_tokens": 4218,
-      "completion_tokens": 489,
-      "total_tokens": 4707,
-      "wall_ms": 9606.047,
-      "model_latency_ms": 9558.098,
-      "framework_overhead_ms": 47.95,
+      "prompt_tokens": 4252,
+      "completion_tokens": 546,
+      "total_tokens": 4798,
+      "wall_ms": 9982.45,
+      "model_latency_ms": 9909.342,
+      "framework_overhead_ms": 73.108,
       "inventory_state": {
         "status": "confirmed",
         "reservation_count": 1,
@@ -748,8 +748,8 @@
     {
       "framework": "google_adk",
       "workload": "multi_turn_inventory_action",
-      "trace_path": "<repo-root>/benchmarks/tool_selection/results/traces/20261119T170831.866491Z-0225f226/google_adk-multi_turn_inventory_action.json.gz",
-      "answer": "Yes. The reservation for **O-2041** is confirmed. **6 units are currently available**.",
+      "trace_path": "<repo-root>/benchmarks/tool_selection/results/traces/20261231T033700.318415Z-755302ac/google_adk-multi_turn_inventory_action.json.gz",
+      "answer": "Yes. The reservation for **O-2041 is confirmed**. **6 units are currently available**.",
       "correctness": {
         "passed": true,
         "score": 8,
@@ -794,8 +794,8 @@
           },
           "turn": 1,
           "expected_delay_ms": 0,
-          "start_ns": 221442619255333,
-          "end_ns": 221442619261500
+          "start_ns": 2669824377800958,
+          "end_ns": 2669824377803958
         },
         {
           "name": "lookup_inventory",
@@ -805,8 +805,8 @@
           },
           "turn": 1,
           "expected_delay_ms": 0,
-          "start_ns": 221442619592541,
-          "end_ns": 221442619599375
+          "start_ns": 2669824378039333,
+          "end_ns": 2669824378043208
         },
         {
           "name": "reserve_inventory",
@@ -818,8 +818,8 @@
           },
           "turn": 2,
           "expected_delay_ms": 0,
-          "start_ns": 221445346523291,
-          "end_ns": 221445346532541
+          "start_ns": 2669826420559833,
+          "end_ns": 2669826420563875
         },
         {
           "name": "get_reservation_status",
@@ -828,8 +828,8 @@
           },
           "turn": 2,
           "expected_delay_ms": 0,
-          "start_ns": 221446307174375,
-          "end_ns": 221446307181708
+          "start_ns": 2669827285007083,
+          "end_ns": 2669827285012750
         },
         {
           "name": "get_reservation_status",
@@ -838,17 +838,17 @@
           },
           "turn": 3,
           "expected_delay_ms": 0,
-          "start_ns": 221449621785291,
-          "end_ns": 221449621789833
+          "start_ns": 2669829634110416,
+          "end_ns": 2669829634114416
         }
       ],
       "skill_sources": [],
-      "prompt_tokens": 4145,
-      "completion_tokens": 413,
-      "total_tokens": 4558,
-      "wall_ms": 9972.56,
-      "model_latency_ms": 9933.611,
-      "framework_overhead_ms": 38.949,
+      "prompt_tokens": 4111,
+      "completion_tokens": 419,
+      "total_tokens": 4530,
+      "wall_ms": 7488.976,
+      "model_latency_ms": 7421.684,
+      "framework_overhead_ms": 67.292,
       "inventory_state": {
         "status": "confirmed",
         "reservation_count": 1,
@@ -862,8 +862,8 @@
     {
       "framework": "google_adk",
       "workload": "multi_turn_inventory_action",
-      "trace_path": "<repo-root>/benchmarks/tool_selection/results/traces/20261119T170914.932622Z-87586373/google_adk-multi_turn_inventory_action.json.gz",
-      "answer": "Yes, the reservation for **O-2041** has gone through and is **confirmed**.\n\nThere are currently **6 units of SKU-731 available** at the **NORTH** warehouse.",
+      "trace_path": "<repo-root>/benchmarks/tool_selection/results/traces/20261231T033737.594376Z-44a4fbea/google_adk-multi_turn_inventory_action.json.gz",
+      "answer": "Yes—the reservation for **O-2041** has gone through and is **confirmed**. There are currently **6 units of SKU-731 available** at the **NORTH** warehouse.",
       "correctness": {
         "passed": true,
         "score": 8,
@@ -913,8 +913,8 @@
           },
           "turn": 1,
           "expected_delay_ms": 0,
-          "start_ns": 221484913357625,
-          "end_ns": 221484913361208
+          "start_ns": 2669861011601416,
+          "end_ns": 2669861011605125
         },
         {
           "name": "lookup_inventory",
@@ -924,8 +924,8 @@
           },
           "turn": 1,
           "expected_delay_ms": 0,
-          "start_ns": 221484913670625,
-          "end_ns": 221484913675750
+          "start_ns": 2669861011912583,
+          "end_ns": 2669861011917291
         },
         {
           "name": "reserve_inventory",
@@ -937,8 +937,8 @@
           },
           "turn": 2,
           "expected_delay_ms": 0,
-          "start_ns": 221487831081208,
-          "end_ns": 221487831088000
+          "start_ns": 2669863573509041,
+          "end_ns": 2669863573514916
         },
         {
           "name": "get_reservation_status",
@@ -947,8 +947,8 @@
           },
           "turn": 2,
           "expected_delay_ms": 0,
-          "start_ns": 221488857951750,
-          "end_ns": 221488857958000
+          "start_ns": 2669864491760875,
+          "end_ns": 2669864491764500
         },
         {
           "name": "get_reservation_status",
@@ -957,8 +957,8 @@
           },
           "turn": 3,
           "expected_delay_ms": 0,
-          "start_ns": 221492078556041,
-          "end_ns": 221492078563916
+          "start_ns": 2669866642713666,
+          "end_ns": 2669866642717416
         },
         {
           "name": "lookup_inventory",
@@ -968,17 +968,17 @@
           },
           "turn": 3,
           "expected_delay_ms": 0,
-          "start_ns": 221492078798375,
-          "end_ns": 221492078801750
+          "start_ns": 2669866642931166,
+          "end_ns": 2669866642933791
         }
       ],
       "skill_sources": [],
-      "prompt_tokens": 4177,
-      "completion_tokens": 494,
-      "total_tokens": 4671,
-      "wall_ms": 10911.481,
-      "model_latency_ms": 10865.045,
-      "framework_overhead_ms": 46.436,
+      "prompt_tokens": 4222,
+      "completion_tokens": 477,
+      "total_tokens": 4699,
+      "wall_ms": 7960.658,
+      "model_latency_ms": 7888.615,
+      "framework_overhead_ms": 72.043,
       "inventory_state": {
         "status": "confirmed",
         "reservation_count": 1,
@@ -992,8 +992,8 @@
     {
       "framework": "google_adk",
       "workload": "multi_turn_inventory_action",
-      "trace_path": "<repo-root>/benchmarks/tool_selection/results/traces/20261119T171003.719103Z-b3978c40/google_adk-multi_turn_inventory_action.json.gz",
-      "answer": "Yes, the reservation for **O-2041** went through and is **confirmed**. There are currently **6 units available** at the **NORTH** warehouse.",
+      "trace_path": "<repo-root>/benchmarks/tool_selection/results/traces/20261231T033813.858588Z-b117cf70/google_adk-multi_turn_inventory_action.json.gz",
+      "answer": "Yes. The reservation for **O-2041** is **confirmed**. **6 units of SKU-731** are currently available at the **NORTH** warehouse.",
       "correctness": {
         "passed": true,
         "score": 8,
@@ -1043,8 +1043,8 @@
           },
           "turn": 1,
           "expected_delay_ms": 0,
-          "start_ns": 221534266411958,
-          "end_ns": 221534266417250
+          "start_ns": 2669896137249208,
+          "end_ns": 2669896137252625
         },
         {
           "name": "lookup_inventory",
@@ -1054,8 +1054,8 @@
           },
           "turn": 1,
           "expected_delay_ms": 0,
-          "start_ns": 221534266920250,
-          "end_ns": 221534266925916
+          "start_ns": 2669896137540875,
+          "end_ns": 2669896137545500
         },
         {
           "name": "reserve_inventory",
@@ -1067,8 +1067,8 @@
           },
           "turn": 2,
           "expected_delay_ms": 0,
-          "start_ns": 221537440403708,
-          "end_ns": 221537440414041
+          "start_ns": 2669899202007041,
+          "end_ns": 2669899202010500
         },
         {
           "name": "get_reservation_status",
@@ -1077,8 +1077,8 @@
           },
           "turn": 2,
           "expected_delay_ms": 0,
-          "start_ns": 221538569135791,
-          "end_ns": 221538569140666
+          "start_ns": 2669900014009333,
+          "end_ns": 2669900014013000
         },
         {
           "name": "get_reservation_status",
@@ -1087,8 +1087,8 @@
           },
           "turn": 3,
           "expected_delay_ms": 0,
-          "start_ns": 221541738722208,
-          "end_ns": 221541738726916
+          "start_ns": 2669903001371666,
+          "end_ns": 2669903001374958
         },
         {
           "name": "lookup_inventory",
@@ -1098,17 +1098,17 @@
           },
           "turn": 3,
           "expected_delay_ms": 0,
-          "start_ns": 221541738926166,
-          "end_ns": 221541738928958
+          "start_ns": 2669903001543041,
+          "end_ns": 2669903001545375
         }
       ],
       "skill_sources": [],
-      "prompt_tokens": 4262,
-      "completion_tokens": 516,
-      "total_tokens": 4778,
-      "wall_ms": 10767.951,
-      "model_latency_ms": 10717.338,
-      "framework_overhead_ms": 50.613,
+      "prompt_tokens": 4210,
+      "completion_tokens": 617,
+      "total_tokens": 4827,
+      "wall_ms": 9836.323,
+      "model_latency_ms": 9767.715,
+      "framework_overhead_ms": 68.608,
       "inventory_state": {
         "status": "confirmed",
         "reservation_count": 1,
@@ -1128,40 +1128,40 @@
           "runs": 4,
           "successful_runs": 4,
           "success_rate_pct": 100.0,
-          "mean_total_tokens": 4705.5,
-          "mean_prompt_tokens": 4544.8,
-          "mean_completion_tokens": 160.8,
-          "mean_wall_ms": 3649.37,
+          "mean_total_tokens": 4704.5,
+          "mean_prompt_tokens": 4544.5,
+          "mean_completion_tokens": 160,
+          "mean_wall_ms": 3145.012,
           "mean_model_calls": 2,
           "success_rate_wilson_95_ci_pct": [
             51.0,
             100.0
           ],
           "total_tokens_iqr": [
-            4704.25,
-            4706.75
+            4701.25,
+            4710.25
           ],
           "total_tokens_mean_bootstrap_95_ci": [
-            4704.5,
-            4706.5
+            4701.25,
+            4710.25
           ],
           "wall_ms_iqr": [
-            2635.021,
-            4870.143
+            2501.169,
+            4001.917
           ],
           "wall_ms_mean_bootstrap_95_ci": [
-            2787.015,
-            4694.171
+            2515.751,
+            3987.335
           ],
-          "mean_model_latency_ms": 3498.343,
+          "mean_model_latency_ms": 2722.002,
           "model_latency_ms_mean_bootstrap_95_ci": [
-            2650.477,
-            4645.176
+            2452.908,
+            2884.036
           ],
-          "mean_framework_overhead_ms": 151.027,
+          "mean_framework_overhead_ms": 423.011,
           "framework_overhead_ms_mean_bootstrap_95_ci": [
-            51.797,
-            336.654
+            48.56,
+            1170.401
           ]
         },
         {
@@ -1169,40 +1169,40 @@
           "runs": 4,
           "successful_runs": 4,
           "success_rate_pct": 100.0,
-          "mean_total_tokens": 916.5,
+          "mean_total_tokens": 918.2,
           "mean_prompt_tokens": 757,
-          "mean_completion_tokens": 159.5,
-          "mean_wall_ms": 3025.521,
+          "mean_completion_tokens": 161.2,
+          "mean_wall_ms": 3378.39,
           "mean_model_calls": 2,
           "success_rate_wilson_95_ci_pct": [
             51.0,
             100.0
           ],
           "total_tokens_iqr": [
-            913.25,
-            920.25
+            916.5,
+            919.75
           ],
           "total_tokens_mean_bootstrap_95_ci": [
-            913.5,
+            916.75,
             919.5
           ],
           "wall_ms_iqr": [
-            2263.162,
-            3966.232
+            2270.847,
+            5225.895
           ],
           "wall_ms_mean_bootstrap_95_ci": [
-            2286.726,
-            3764.316
+            2278.253,
+            5218.49
           ],
-          "mean_model_latency_ms": 2712.11,
+          "mean_model_latency_ms": 2589.43,
           "model_latency_ms_mean_bootstrap_95_ci": [
-            2266.844,
-            3157.377
+            2252.591,
+            2902.684
           ],
-          "mean_framework_overhead_ms": 313.41,
+          "mean_framework_overhead_ms": 788.961,
           "framework_overhead_ms_mean_bootstrap_95_ci": [
-            18.084,
-            902.265
+            25.07,
+            2316.003
           ]
         },
         {
@@ -1210,40 +1210,40 @@
           "runs": 4,
           "successful_runs": 4,
           "success_rate_pct": 100.0,
-          "mean_total_tokens": 813.5,
-          "mean_prompt_tokens": 650,
-          "mean_completion_tokens": 163.5,
-          "mean_wall_ms": 3867.723,
+          "mean_total_tokens": 821,
+          "mean_prompt_tokens": 659,
+          "mean_completion_tokens": 162,
+          "mean_wall_ms": 2028.4,
           "mean_model_calls": 2,
           "success_rate_wilson_95_ci_pct": [
             51.0,
             100.0
           ],
           "total_tokens_iqr": [
-            808.25,
-            819.75
+            815.75,
+            824.75
           ],
           "total_tokens_mean_bootstrap_95_ci": [
-            808.5,
-            819.5
+            816.5,
+            824.5
           ],
           "wall_ms_iqr": [
-            2265.995,
-            6667.38
+            1940.073,
+            2129.231
           ],
           "wall_ms_mean_bootstrap_95_ci": [
-            2318.347,
-            6615.028
+            1944.366,
+            2112.435
           ],
-          "mean_model_latency_ms": 3862.499,
+          "mean_model_latency_ms": 2019.807,
           "model_latency_ms_mean_bootstrap_95_ci": [
-            2312.167,
-            6610.142
+            1934.501,
+            2105.113
           ],
-          "mean_framework_overhead_ms": 5.223,
+          "mean_framework_overhead_ms": 8.594,
           "framework_overhead_ms_mean_bootstrap_95_ci": [
-            3.838,
-            6.165
+            6.852,
+            9.954
           ]
         },
         {
@@ -1251,40 +1251,40 @@
           "runs": 4,
           "successful_runs": 4,
           "success_rate_pct": 100.0,
-          "mean_total_tokens": 1667.5,
-          "mean_prompt_tokens": 1506,
-          "mean_completion_tokens": 161.5,
-          "mean_wall_ms": 3131.463,
+          "mean_total_tokens": 1744.2,
+          "mean_prompt_tokens": 1583.8,
+          "mean_completion_tokens": 160.5,
+          "mean_wall_ms": 2427.813,
           "mean_model_calls": 2,
           "success_rate_wilson_95_ci_pct": [
             51.0,
             100.0
           ],
           "total_tokens_iqr": [
-            1665.25,
-            1670.25
+            1739.25,
+            1748.5
           ],
           "total_tokens_mean_bootstrap_95_ci": [
-            1665.5,
-            1669.75
+            1740.25,
+            1748.0
           ],
           "wall_ms_iqr": [
-            2572.203,
-            4026.425
+            2190.121,
+            2611.705
           ],
           "wall_ms_mean_bootstrap_95_ci": [
-            2591.813,
-            3944.062
+            2231.505,
+            2595.93
           ],
-          "mean_model_latency_ms": 3048.729,
+          "mean_model_latency_ms": 2410.553,
           "model_latency_ms_mean_bootstrap_95_ci": [
-            2586.146,
-            3709.003
+            2220.362,
+            2572.575
           ],
-          "mean_framework_overhead_ms": 82.734,
+          "mean_framework_overhead_ms": 17.26,
           "framework_overhead_ms_mean_bootstrap_95_ci": [
-            5.667,
-            235.326
+            11.143,
+            27.696
           ]
         },
         {
@@ -1292,46 +1292,46 @@
           "runs": 4,
           "successful_runs": 4,
           "success_rate_pct": 100.0,
-          "mean_total_tokens": 820.5,
-          "mean_prompt_tokens": 658.8,
-          "mean_completion_tokens": 161.8,
-          "mean_wall_ms": 2955.849,
+          "mean_total_tokens": 823.8,
+          "mean_prompt_tokens": 660.5,
+          "mean_completion_tokens": 163.2,
+          "mean_wall_ms": 2317.676,
           "mean_model_calls": 2,
           "success_rate_wilson_95_ci_pct": [
             51.0,
             100.0
           ],
           "total_tokens_iqr": [
-            814.75,
-            829.75
+            813.5,
+            834.25
           ],
           "total_tokens_mean_bootstrap_95_ci": [
-            814.75,
-            829.75
+            815.0,
+            832.5
           ],
           "wall_ms_iqr": [
-            2619.554,
-            3278.669
+            2170.797,
+            2422.612
           ],
           "wall_ms_mean_bootstrap_95_ci": [
-            2666.51,
-            3245.186
+            2183.468,
+            2410.062
           ],
-          "mean_model_latency_ms": 2936.09,
+          "mean_model_latency_ms": 2298.591,
           "model_latency_ms_mean_bootstrap_95_ci": [
-            2647.812,
-            3224.368
+            2163.769,
+            2392.073
           ],
-          "mean_framework_overhead_ms": 19.758,
+          "mean_framework_overhead_ms": 19.085,
           "framework_overhead_ms_mean_bootstrap_95_ci": [
-            17.34,
-            21.136
+            17.753,
+            20.172
           ]
         }
       ],
       "winner": null,
-      "wall_latency_winner": null,
-      "model_latency_winner": null,
+      "wall_latency_winner": "ish",
+      "model_latency_winner": "ish",
       "winner_scope": "all_included_frameworks",
       "winner_rule": "Correctness is the eligibility gate (all repetitions must pass); among eligible harnesses, a winner must have a strictly lower bootstrap 95% mean interval for provider-reported tokens. Latency is reported separately and does not rescue a token tie. A winner must pass all runs and have a non-overlapping bootstrap 95% mean-interval on the primary metric; overlapping intervals mean no clear winner."
     },
@@ -1342,40 +1342,40 @@
           "runs": 4,
           "successful_runs": 4,
           "success_rate_pct": 100.0,
-          "mean_total_tokens": 4480.5,
-          "mean_prompt_tokens": 4418.8,
-          "mean_completion_tokens": 61.8,
-          "mean_wall_ms": 2622.544,
+          "mean_total_tokens": 4482.5,
+          "mean_prompt_tokens": 4419.8,
+          "mean_completion_tokens": 62.8,
+          "mean_wall_ms": 2271.727,
           "mean_model_calls": 2,
           "success_rate_wilson_95_ci_pct": [
             51.0,
             100.0
           ],
           "total_tokens_iqr": [
-            4477.0,
-            4484.5
+            4479.5,
+            4485.0
           ],
           "total_tokens_mean_bootstrap_95_ci": [
-            4477.0,
-            4484.0
+            4480.0,
+            4485.0
           ],
           "wall_ms_iqr": [
-            2141.057,
-            3317.885
+            2116.715,
+            2455.266
           ],
           "wall_ms_mean_bootstrap_95_ci": [
-            2165.41,
-            3293.532
+            2138.066,
+            2433.915
           ],
-          "mean_model_latency_ms": 2580.475,
+          "mean_model_latency_ms": 2224.209,
           "model_latency_ms_mean_bootstrap_95_ci": [
-            2134.037,
-            3247.586
+            2090.3,
+            2386.113
           ],
-          "mean_framework_overhead_ms": 42.069,
+          "mean_framework_overhead_ms": 47.517,
           "framework_overhead_ms_mean_bootstrap_95_ci": [
-            31.808,
-            53.134
+            46.425,
+            48.274
           ]
         },
         {
@@ -1383,40 +1383,40 @@
           "runs": 4,
           "successful_runs": 4,
           "success_rate_pct": 100.0,
-          "mean_total_tokens": 705.5,
+          "mean_total_tokens": 703.5,
           "mean_prompt_tokens": 641,
-          "mean_completion_tokens": 64.5,
-          "mean_wall_ms": 3028.337,
+          "mean_completion_tokens": 62.5,
+          "mean_wall_ms": 2396.827,
           "mean_model_calls": 2,
           "success_rate_wilson_95_ci_pct": [
             51.0,
             100.0
           ],
           "total_tokens_iqr": [
-            702.5,
-            709.0
+            700.75,
+            706.75
           ],
           "total_tokens_mean_bootstrap_95_ci": [
-            703.0,
-            708.5
+            700.75,
+            706.75
           ],
           "wall_ms_iqr": [
-            2118.485,
-            4516.228
+            2233.067,
+            2533.551
           ],
           "wall_ms_mean_bootstrap_95_ci": [
-            2178.917,
-            4455.796
+            2268.876,
+            2524.778
           ],
-          "mean_model_latency_ms": 3013.274,
+          "mean_model_latency_ms": 2372.204,
           "model_latency_ms_mean_bootstrap_95_ci": [
-            2163.927,
-            4442.628
+            2244.243,
+            2500.164
           ],
-          "mean_framework_overhead_ms": 15.063,
+          "mean_framework_overhead_ms": 24.623,
           "framework_overhead_ms_mean_bootstrap_95_ci": [
-            12.893,
-            19.129
+            24.296,
+            24.941
           ]
         },
         {
@@ -1424,40 +1424,40 @@
           "runs": 4,
           "successful_runs": 4,
           "success_rate_pct": 100.0,
-          "mean_total_tokens": 597.5,
-          "mean_prompt_tokens": 530,
-          "mean_completion_tokens": 67.5,
-          "mean_wall_ms": 2491.205,
+          "mean_total_tokens": 605.5,
+          "mean_prompt_tokens": 537,
+          "mean_completion_tokens": 68.5,
+          "mean_wall_ms": 2204.642,
           "mean_model_calls": 2,
           "success_rate_wilson_95_ci_pct": [
             51.0,
             100.0
           ],
           "total_tokens_iqr": [
-            595.0,
-            600.0
+            602.5,
+            607.0
           ],
           "total_tokens_mean_bootstrap_95_ci": [
-            595.0,
-            600.0
+            602.5,
+            607.0
           ],
           "wall_ms_iqr": [
-            1852.18,
-            3477.2
+            2101.007,
+            2374.249
           ],
           "wall_ms_mean_bootstrap_95_ci": [
-            1906.088,
-            3423.293
+            2102.627,
+            2357.847
           ],
-          "mean_model_latency_ms": 2485.944,
+          "mean_model_latency_ms": 2197.284,
           "model_latency_ms_mean_bootstrap_95_ci": [
-            1900.28,
-            3418.025
+            2095.769,
+            2350.758
           ],
-          "mean_framework_overhead_ms": 5.261,
+          "mean_framework_overhead_ms": 7.358,
           "framework_overhead_ms_mean_bootstrap_95_ci": [
-            4.16,
-            6.177
+            6.857,
+            8.126
           ]
         },
         {
@@ -1465,40 +1465,40 @@
           "runs": 4,
           "successful_runs": 4,
           "success_rate_pct": 100.0,
-          "mean_total_tokens": 1451.8,
-          "mean_prompt_tokens": 1386,
-          "mean_completion_tokens": 65.8,
-          "mean_wall_ms": 2249.698,
+          "mean_total_tokens": 1518.5,
+          "mean_prompt_tokens": 1457.5,
+          "mean_completion_tokens": 61,
+          "mean_wall_ms": 2039.236,
           "mean_model_calls": 2,
           "success_rate_wilson_95_ci_pct": [
             51.0,
             100.0
           ],
           "total_tokens_iqr": [
-            1451.25,
-            1452.0
+            1502.0,
+            1527.5
           ],
           "total_tokens_mean_bootstrap_95_ci": [
-            1451.25,
-            1452.0
+            1502.0,
+            1527.5
           ],
           "wall_ms_iqr": [
-            1892.298,
-            2710.44
+            1816.339,
+            2390.241
           ],
           "wall_ms_mean_bootstrap_95_ci": [
-            1942.91,
-            2659.33
+            1820.548,
+            2349.161
           ],
-          "mean_model_latency_ms": 2243.878,
+          "mean_model_latency_ms": 2030.356,
           "model_latency_ms_mean_bootstrap_95_ci": [
-            1938.042,
-            2653.839
+            1812.033,
+            2339.756
           ],
-          "mean_framework_overhead_ms": 5.82,
+          "mean_framework_overhead_ms": 8.879,
           "framework_overhead_ms_mean_bootstrap_95_ci": [
-            4.747,
-            7.345
+            7.898,
+            9.496
           ]
         },
         {
@@ -1506,44 +1506,44 @@
           "runs": 4,
           "successful_runs": 4,
           "success_rate_pct": 100.0,
-          "mean_total_tokens": 603.5,
-          "mean_prompt_tokens": 535.8,
-          "mean_completion_tokens": 67.8,
-          "mean_wall_ms": 2059.793,
+          "mean_total_tokens": 596,
+          "mean_prompt_tokens": 532.8,
+          "mean_completion_tokens": 63.2,
+          "mean_wall_ms": 2375.857,
           "mean_model_calls": 2,
           "success_rate_wilson_95_ci_pct": [
             51.0,
             100.0
           ],
           "total_tokens_iqr": [
-            599.5,
-            607.0
+            592.5,
+            598.5
           ],
           "total_tokens_mean_bootstrap_95_ci": [
-            600.0,
-            607.0
+            592.5,
+            598.5
           ],
           "wall_ms_iqr": [
-            1879.975,
-            2229.669
+            1940.998,
+            2878.577
           ],
           "wall_ms_mean_bootstrap_95_ci": [
-            1913.171,
-            2206.416
+            1958.183,
+            2861.391
           ],
-          "mean_model_latency_ms": 2039.525,
+          "mean_model_latency_ms": 2358.161,
           "model_latency_ms_mean_bootstrap_95_ci": [
-            1891.89,
-            2187.159
+            1940.946,
+            2843.672
           ],
-          "mean_framework_overhead_ms": 20.269,
+          "mean_framework_overhead_ms": 17.696,
           "framework_overhead_ms_mean_bootstrap_95_ci": [
-            17.876,
-            22.214
+            17.011,
+            18.401
           ]
         }
       ],
-      "winner": null,
+      "winner": "langchain_react",
       "wall_latency_winner": null,
       "model_latency_winner": null,
       "winner_scope": "all_included_frameworks",
@@ -1556,40 +1556,40 @@
           "runs": 4,
           "successful_runs": 4,
           "success_rate_pct": 100.0,
-          "mean_total_tokens": 18061.5,
-          "mean_prompt_tokens": 17662.8,
-          "mean_completion_tokens": 398.8,
-          "mean_wall_ms": 9651.288,
+          "mean_total_tokens": 18079.8,
+          "mean_prompt_tokens": 17661.5,
+          "mean_completion_tokens": 418.2,
+          "mean_wall_ms": 10693.569,
           "mean_model_calls": 7,
           "success_rate_wilson_95_ci_pct": [
             51.0,
             100.0
           ],
           "total_tokens_iqr": [
-            17987.75,
-            18151.25
+            17963.25,
+            18158.5
           ],
           "total_tokens_mean_bootstrap_95_ci": [
-            17989.5,
-            18133.5
+            17975.5,
+            18153.0
           ],
           "wall_ms_iqr": [
-            9202.845,
-            9952.747
+            10036.275,
+            11647.188
           ],
           "wall_ms_mean_bootstrap_95_ci": [
-            9222.38,
-            9933.212
+            10073.604,
+            11522.696
           ],
-          "mean_model_latency_ms": 9555.804,
+          "mean_model_latency_ms": 10568.834,
           "model_latency_ms_mean_bootstrap_95_ci": [
-            9130.344,
-            9823.237
+            9978.541,
+            11340.562
           ],
-          "mean_framework_overhead_ms": 95.484,
+          "mean_framework_overhead_ms": 124.735,
           "framework_overhead_ms_mean_bootstrap_95_ci": [
-            84.441,
-            110.05
+            92.775,
+            183.546
           ]
         },
         {
@@ -1597,40 +1597,40 @@
           "runs": 4,
           "successful_runs": 4,
           "success_rate_pct": 100.0,
-          "mean_total_tokens": 4678.5,
-          "mean_prompt_tokens": 4200.5,
-          "mean_completion_tokens": 478,
-          "mean_wall_ms": 10314.51,
+          "mean_total_tokens": 4713.5,
+          "mean_prompt_tokens": 4198.8,
+          "mean_completion_tokens": 514.8,
+          "mean_wall_ms": 8817.102,
           "mean_model_calls": 7,
           "success_rate_wilson_95_ci_pct": [
             51.0,
             100.0
           ],
           "total_tokens_iqr": [
-            4586.25,
-            4760.25
+            4572.25,
+            4819.75
           ],
           "total_tokens_mean_bootstrap_95_ci": [
-            4595.25,
-            4751.25
+            4597.0,
+            4812.5
           ],
           "wall_ms_iqr": [
-            9697.675,
-            10875.599
+            7606.896,
+            9945.918
           ],
           "wall_ms_mean_bootstrap_95_ci": [
-            9789.303,
-            10839.716
+            7724.817,
+            9909.387
           ],
-          "mean_model_latency_ms": 10268.523,
+          "mean_model_latency_ms": 8746.839,
           "model_latency_ms_mean_bootstrap_95_ci": [
-            9745.855,
-            10828.118
+            7655.149,
+            9838.529
           ],
-          "mean_framework_overhead_ms": 45.987,
+          "mean_framework_overhead_ms": 70.263,
           "framework_overhead_ms_mean_bootstrap_95_ci": [
-            41.199,
-            49.569
+            67.95,
+            72.576
           ]
         },
         {
@@ -1638,40 +1638,40 @@
           "runs": 4,
           "successful_runs": 4,
           "success_rate_pct": 100.0,
-          "mean_total_tokens": 4605.2,
-          "mean_prompt_tokens": 4146.5,
-          "mean_completion_tokens": 458.8,
-          "mean_wall_ms": 11365.52,
+          "mean_total_tokens": 4915.5,
+          "mean_prompt_tokens": 4435.8,
+          "mean_completion_tokens": 479.8,
+          "mean_wall_ms": 9647.579,
           "mean_model_calls": 7,
           "success_rate_wilson_95_ci_pct": [
             51.0,
             100.0
           ],
           "total_tokens_iqr": [
-            4578.0,
-            4620.75
+            4791.5,
+            5009.0
           ],
           "total_tokens_mean_bootstrap_95_ci": [
-            4578.0,
-            4620.75
+            4799.0,
+            5001.5
           ],
           "wall_ms_iqr": [
-            8013.047,
-            16490.729
+            8379.452,
+            11267.835
           ],
           "wall_ms_mean_bootstrap_95_ci": [
-            8280.323,
-            16101.776
+            8426.553,
+            10880.487
           ],
-          "mean_model_latency_ms": 11353.145,
+          "mean_model_latency_ms": 9620.21,
           "model_latency_ms_mean_bootstrap_95_ci": [
-            8268.271,
-            16087.968
+            8401.872,
+            10852.032
           ],
-          "mean_framework_overhead_ms": 12.374,
+          "mean_framework_overhead_ms": 27.369,
           "framework_overhead_ms_mean_bootstrap_95_ci": [
-            11.337,
-            13.525
+            24.681,
+            30.056
           ]
         },
         {
@@ -1679,40 +1679,40 @@
           "runs": 4,
           "successful_runs": 4,
           "success_rate_pct": 100.0,
-          "mean_total_tokens": 7650,
-          "mean_prompt_tokens": 7203,
-          "mean_completion_tokens": 447,
-          "mean_wall_ms": 9148.055,
+          "mean_total_tokens": 8110.2,
+          "mean_prompt_tokens": 7665.8,
+          "mean_completion_tokens": 444.5,
+          "mean_wall_ms": 8411.135,
           "mean_model_calls": 7,
           "success_rate_wilson_95_ci_pct": [
             51.0,
             100.0
           ],
           "total_tokens_iqr": [
-            7588.75,
-            7706.25
+            8060.75,
+            8151.5
           ],
           "total_tokens_mean_bootstrap_95_ci": [
-            7595.25,
-            7699.75
+            8069.5,
+            8151.0
           ],
           "wall_ms_iqr": [
-            8302.963,
-            10168.761
+            7657.437,
+            9222.315
           ],
           "wall_ms_mean_bootstrap_95_ci": [
-            8428.058,
-            10021.665
+            7694.326,
+            9185.426
           ],
-          "mean_model_latency_ms": 9134.88,
+          "mean_model_latency_ms": 8379.565,
           "model_latency_ms_mean_bootstrap_95_ci": [
-            8415.23,
-            10008.18
+            7665.026,
+            9152.234
           ],
-          "mean_framework_overhead_ms": 13.175,
+          "mean_framework_overhead_ms": 31.569,
           "framework_overhead_ms_mean_bootstrap_95_ci": [
-            12.532,
-            13.712
+            29.633,
+            33.506
           ]
         },
         {
@@ -1720,40 +1720,40 @@
           "runs": 4,
           "successful_runs": 4,
           "success_rate_pct": 100.0,
-          "mean_total_tokens": 4614.5,
-          "mean_prompt_tokens": 4149.2,
-          "mean_completion_tokens": 465.2,
-          "mean_wall_ms": 11294.64,
+          "mean_total_tokens": 4639.8,
+          "mean_prompt_tokens": 4170.2,
+          "mean_completion_tokens": 469.5,
+          "mean_wall_ms": 8485.054,
           "mean_model_calls": 7,
           "success_rate_wilson_95_ci_pct": [
             51.0,
             100.0
           ],
           "total_tokens_iqr": [
-            4523.5,
-            4694.5
+            4632.5,
+            4649.25
           ],
           "total_tokens_mean_bootstrap_95_ci": [
-            4537.0,
-            4692.0
+            4633.0,
+            4647.5
           ],
           "wall_ms_iqr": [
-            9907.766,
-            12898.149
+            8053.397,
+            9070.495
           ],
           "wall_ms_mean_bootstrap_95_ci": [
-            9912.349,
-            12893.567
+            8075.551,
+            8964.789
           ],
-          "mean_model_latency_ms": 11243.551,
+          "mean_model_latency_ms": 8441.574,
           "model_latency_ms_mean_bootstrap_95_ci": [
-            9861.19,
-            12843.091
+            8031.687,
+            8921.578
           ],
-          "mean_framework_overhead_ms": 51.089,
+          "mean_framework_overhead_ms": 43.48,
           "framework_overhead_ms_mean_bootstrap_95_ci": [
-            50.476,
-            51.731
+            43.063,
+            44.148
           ]
         }
       ],
@@ -1766,8 +1766,8 @@
   },
   "artifact_provenance": {
     "implementation": "ish",
-    "ish_package_version": "0.1.0",
-    "benchmark_source_sha256": "68a6699f7984b3d8a6146637b707c8616f2c2db9176299a62fdca57b4efa0e2f",
+    "ish_package_version": "0.2.1",
+    "benchmark_source_sha256": "d896ff943ed3867e765c0fe5074f2849f6ffcc7f0b497eb559938dc78beac65c",
     "aggregation": "Means include every observation; correctness controls winner eligibility only."
   }
 }

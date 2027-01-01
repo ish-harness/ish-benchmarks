@@ -1,3 +1,3 @@
 # ish_blackboard
 
-Correct: 4/4. Mean tokens: 3899. Mean wall: 8083.229 ms.
+Correct: 4/4. Mean tokens: 4132.75. Mean wall: 6968.21 ms.

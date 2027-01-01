@@ -1,29 +1,49 @@
 """Framework-native agent builder; shared task policy and measurement live in run.py."""
 
 from __future__ import annotations
-from run import *
+import inspect
 import sys
 from pathlib import Path
+from run import *
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from trace_utils import save_attempt_trace, to_jsonable
 
 FRAMEWORK = "ish_blackboard"
 
 
+def _ish_tools(workload: str, usage: Usage):
+    from ish import Tool
+
+    read_only = workload in {"tool_selection", "independent_signal_fanout"}
+    tools = []
+    for name, description, fn in _fixture_functions(workload, usage):
+        # Same schema the 0.1.0 tool(fn) derived: string params, all required. The full
+        # JSON Schema form keeps the bytes sent to the model unchanged.
+        params = list(inspect.signature(fn).parameters)
+        schema: dict[str, Any] = {"type": "object", "properties": {p: {"type": "string"} for p in params}}
+        if params:
+            schema["required"] = params
+        # Blocking function: the sync fixture (time.sleep) runs off the event loop
+        # so parallel tool calls from one model turn can overlap, as before.
+        tools.append(
+            Tool(
+                name, description, "",
+                lambda arguments, _c, fn=fn: fn(**(arguments or {})),
+                schema=schema, read_only=read_only, mutates=False,
+            )
+        )
+    return tools
+
+
 async def _execute_agent(
     workload: str, endpoint: str, key: str, model_name: str, usage: Usage
 ) -> str:
-    from ish import Agent
-    from ish.context import Context
-    from ish.integrations.models import OpenAIResponsesModel
-    from ish.skills import SkillRegistry
+    from ish import Agent, Context, ModelConfig, ProviderKind
 
-    # Include framework construction and the first call. ISH builds its native
-    # native runner lazily inside Agent.run(), while comparator frameworks build
-    # their execution objects before invoking them.
-    started = time.perf_counter()
-    model = OpenAIResponsesModel(
-        model=model_name,
+    tools = _ish_tools(workload, usage)
+    model_config = ModelConfig(
+        provider=ProviderKind.OPENAI_RESPONSES,
+        name=model_name,
         base_url=endpoint,
         api_key=key,
         timeout=180.0,
@@ -31,47 +51,31 @@ async def _execute_agent(
         max_output_tokens=MAX_OUTPUT_TOKENS,
         **model_request_kwargs(model_name),
     )
-    kwargs: dict[str, Any] = {
-        "context": Context(),
-        "name": "benchmark_agent",
-        "instructions": WORKLOADS[workload]["system"],
-        "model": model,
-        "max_turns": MAX_MODEL_CALLS,
-    }
-    if workload in TOOL_FIXTURES:
-        kwargs["tools"] = _ish_tools(workload, usage)
-    elif workload == "progressive_skills":
-        registry = SkillRegistry(search_paths=[SKILL_DIR])
-        expected = {p.name for p in SKILL_DIR.iterdir() if (p / "SKILL.md").is_file()}
-        loaded = {skill.name for skill in registry.list_skills()}
-        if loaded != expected:
-            raise RuntimeError(
-                f"ISH skill catalog mismatch: expected {len(expected)}, loaded {len(loaded)}"
-            )
-        kwargs["skills"] = registry
-    agent = Agent(**kwargs)
-    # The agent may wrap/replace the provided provider during setup;
-    # instrument the exact instance its Runner invokes.
-    responses = []
-    if workload == "stateful_policy_dialogue":
-        history = None
-        for turn, prompt in enumerate(WORKLOADS[workload]["turns"], start=1):
-            usage.current_turn = turn
-            response = await agent.run(prompt, existing_history=history)
-            history = response.history
-            responses.append(response)
-    else:
-        response = await agent.run(WORKLOADS[workload]["prompt"])
-        responses.append(response)
-    response = responses[-1]
-    for item in responses:
-        usages = getattr(item, "model_usages", []) or []
-        usage.calls += len(usages)
-        usage.prompt_tokens += int(getattr(item, "prompt_tokens", 0) or 0)
-        usage.completion_tokens += int(getattr(item, "completion_tokens", 0) or 0)
-        _record_model_usages(usage, usages, "agent")
-    if workload == "progressive_skills":
-        _record_skill_history(getattr(response, "history", []), usage)
+    # Successor of 0.1.0 `Context()`: a default context (all context tools,
+    # not blackboard_only) mounted on the agent.
+    context = Context()
+    try:
+        response = await Agent(
+            name="benchmark_agent",
+            instructions=WORKLOADS[workload]["system"],
+            model_config=model_config,
+            tools=tools,
+            context=context,
+            max_turns=MAX_MODEL_CALLS,
+        ).run_async(WORKLOADS[workload]["prompt"])
+    finally:
+        context.close()
+    usages = getattr(response, "model_usages", []) or []
+    usage.calls += len(usages)
+    usage.prompt_tokens += int(getattr(response, "prompt_tokens", 0) or 0)
+    usage.completion_tokens += int(getattr(response, "completion_tokens", 0) or 0)
+    for item in usages:
+        usage.add_model_call(
+            "agent",
+            item.prompt_tokens,
+            item.completion_tokens,
+            float(item.latency_ms or 0.0),
+        )
     usage.trace_path = save_attempt_trace(
         root=Path(__file__).resolve().parent, suite="independent_tool_fanout",
         framework=FRAMEWORK, sample_id=workload,
@@ -79,9 +83,9 @@ async def _execute_agent(
                 "prompt": WORKLOADS[workload].get("prompt"), "turns": WORKLOADS[workload].get("turns"),
                 "reasoning_effort": REASONING_EFFORT, "temperature": None,
                 "max_model_calls": MAX_MODEL_CALLS, "max_output_tokens": MAX_OUTPUT_TOKENS,
-                "tools": [str(key) for key in kwargs.get("tools", [])]},
+                "tools": [t.name for t in tools]},
         result={"history": to_jsonable(getattr(response, "history", [])),
-                "model_usages": to_jsonable(getattr(response, "model_usages", [])),
+                "model_usages": to_jsonable(usages),
                 "content": getattr(response, "content", ""),
                 "tool_events": to_jsonable(getattr(usage, "tool_events", []))},
     )
@@ -93,3 +97,14 @@ def build_agent(*args, **kwargs):
         return await _execute_agent(*args, **kwargs)
 
     return execute
+
+
+def _preload_ish_native_library() -> None:
+    """Load the native library when this adapter is imported, as the 0.1.0 extension module did on import,
+    so the one-time load is not timed inside the first measured run."""
+    from ish import Security
+
+    Security.sanitize("")
+
+
+_preload_ish_native_library()
