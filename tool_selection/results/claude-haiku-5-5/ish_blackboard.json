@@ -122,7 +122,7 @@
     {
       "framework": "ish_blackboard",
       "workload": "tool_selection",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063405.221212Z-8b79a780/ish_blackboard-tool_selection.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063405.221212Z-8b79a780/ish_blackboard-tool_selection.json.gz",
       "answer": "Here's the current picture for Oslo:\n\n- **Current weather in Oslo:** 7 °C with light rain.\n- **Oslo forecast, next two days:** High of 12 °C and low of 5 °C. There are no severe weather alerts or warnings.\n- **USD/NOK exchange rate:** 1 USD = 10.8 NOK.",
       "correctness": {
         "passed": true,
@@ -199,7 +199,7 @@
     {
       "framework": "ish_blackboard",
       "workload": "tool_selection",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063413.586914Z-9fcb37ef/ish_blackboard-tool_selection.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063413.586914Z-9fcb37ef/ish_blackboard-tool_selection.json.gz",
       "answer": "Here's the current picture for Oslo:\n\n- **Current weather in Oslo:** 7 °C with light rain.\n- **Oslo forecast for the next two days:** Highs of 12 °C and lows of 5 °C. There are no severe weather alerts or warnings.\n- **USD/NOK exchange rate:** 1 USD = 10.8 NOK.",
       "correctness": {
         "passed": true,
@@ -276,7 +276,7 @@
     {
       "framework": "ish_blackboard",
       "workload": "tool_selection",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063431.510969Z-26642462/ish_blackboard-tool_selection.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063431.510969Z-26642462/ish_blackboard-tool_selection.json.gz",
       "answer": "Here's the current picture for Oslo:\n\n- **Current weather in Oslo:** 7 °C with light rain.\n- **Forecast for the next two days in Oslo:** highs of 12 °C and lows of 5 °C. There are no severe weather alerts.\n- **USD/NOK exchange rate:** 1 USD = 10.8 NOK.",
       "correctness": {
         "passed": true,
@@ -353,7 +353,7 @@
     {
       "framework": "ish_blackboard",
       "workload": "tool_selection",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063439.620601Z-ad6d5723/ish_blackboard-tool_selection.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063439.620601Z-ad6d5723/ish_blackboard-tool_selection.json.gz",
       "answer": "Here's the current picture for Oslo:\n\n- **Current weather in Oslo:** 7 °C with light rain.\n- **Oslo forecast, next two days:** High of 12 °C and low of 5 °C. There are no severe weather alerts or warnings.\n- **USD/NOK exchange rate:** 1 USD = 10.8 NOK.",
       "correctness": {
         "passed": true,
@@ -430,7 +430,7 @@
     {
       "framework": "ish_blackboard",
       "workload": "irrelevant_tool_typed_argument",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063442.488971Z-3d645288/ish_blackboard-irrelevant_tool_typed_argument.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063442.488971Z-3d645288/ish_blackboard-irrelevant_tool_typed_argument.json.gz",
       "answer": "SKU-731 at the NORTH warehouse:\n\n- **Units on hand:** 12\n- **Units reserved:** 3\n- **Reorder threshold:** 5",
       "correctness": {
         "passed": true,
@@ -477,7 +477,7 @@
     {
       "framework": "ish_blackboard",
       "workload": "irrelevant_tool_typed_argument",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063455.906352Z-bb79dc31/ish_blackboard-irrelevant_tool_typed_argument.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063455.906352Z-bb79dc31/ish_blackboard-irrelevant_tool_typed_argument.json.gz",
       "answer": "SKU-731 at the NORTH warehouse:\n\n- **Units on hand:** 12\n- **Units reserved:** 3\n- **Reorder threshold:** 5",
       "correctness": {
         "passed": true,
@@ -524,7 +524,7 @@
     {
       "framework": "ish_blackboard",
       "workload": "irrelevant_tool_typed_argument",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063502.161489Z-bf6671e5/ish_blackboard-irrelevant_tool_typed_argument.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063502.161489Z-bf6671e5/ish_blackboard-irrelevant_tool_typed_argument.json.gz",
       "answer": "SKU-731 at the NORTH warehouse:\n\n- **Units on hand:** 12\n- **Units reserved:** 3\n- **Reorder threshold:** 5",
       "correctness": {
         "passed": true,
@@ -571,7 +571,7 @@
     {
       "framework": "ish_blackboard",
       "workload": "irrelevant_tool_typed_argument",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063507.945217Z-3d968cd5/ish_blackboard-irrelevant_tool_typed_argument.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063507.945217Z-3d968cd5/ish_blackboard-irrelevant_tool_typed_argument.json.gz",
       "answer": "SKU-731 at the NORTH warehouse:\n\n- **Units on hand:** 12\n- **Units reserved:** 3\n- **Reorder threshold:** 5",
       "correctness": {
         "passed": true,
@@ -618,7 +618,7 @@
     {
       "framework": "ish_blackboard",
       "workload": "multi_turn_inventory_action",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063526.829993Z-bfcb4bee/ish_blackboard-multi_turn_inventory_action.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063526.829993Z-bfcb4bee/ish_blackboard-multi_turn_inventory_action.json.gz",
       "answer": "Yes, the reservation for O-2041 has gone through. Its status is \"confirmed.\"\n\nThere are now 6 units of SKU-731 available at NORTH, with 6 reserved in total. That is the 4 that were already reserved plus the 2 for O-2041.\n\nThe order status line says \"6 units reserved\" for O-2041, but that number appears to be the warehouse total. O-2041 itself should hold 2 units, so it's worth checking the order record to confirm.",
       "correctness": {
         "passed": true,
@@ -748,7 +748,7 @@
     {
       "framework": "ish_blackboard",
       "workload": "multi_turn_inventory_action",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063558.245301Z-cb8be797/ish_blackboard-multi_turn_inventory_action.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063558.245301Z-cb8be797/ish_blackboard-multi_turn_inventory_action.json.gz",
       "answer": "Yes, the reservation for O-2041 went through. The status is confirmed.\n\nThere are now 6 units of SKU-731 available at NORTH, with 6 reserved in total. That matches 4 previously reserved plus the 2 for O-2041.\n\nThe order status still says \"6 units reserved\" for O-2041, but this order is for only 2 units. The inventory totals suggest the status line is reporting the SKU-wide count, but I can't verify that from the tools I have. Please check the reservation record for O-2041 to confirm it holds 2 units.",
       "correctness": {
         "passed": true,
@@ -878,7 +878,7 @@
     {
       "framework": "ish_blackboard",
       "workload": "multi_turn_inventory_action",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063712.951789Z-ec2703f6/ish_blackboard-multi_turn_inventory_action.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063712.951789Z-ec2703f6/ish_blackboard-multi_turn_inventory_action.json.gz",
       "answer": "Yes, the reservation for O-2041 has gone through. Its status is confirmed.\n\nSKU-731 at NORTH now has **6 units available** and 6 reserved. The reserved total went from 4 to 6, which matches the 2 units just reserved for O-2041.",
       "correctness": {
         "passed": true,
@@ -1008,7 +1008,7 @@
     {
       "framework": "ish_blackboard",
       "workload": "multi_turn_inventory_action",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063747.624141Z-f56f224c/ish_blackboard-multi_turn_inventory_action.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063747.624141Z-f56f224c/ish_blackboard-multi_turn_inventory_action.json.gz",
       "answer": "Yes, the reservation went through. Order O-2041 shows as confirmed.\n\nThere are **6 units available** for SKU-731 at NORTH now, down from 8. The warehouse shows 6 reserved, up from 4. That change of 2 matches the reservation I made for O-2041.\n\nThe order status still says \"6 units reserved,\" which doesn't match the 2 units for O-2041. Since the warehouse reserved count rose by exactly 2, the status figure is most likely the warehouse-wide total rather than this order's quantity. I can't confirm that from these tools, so someone with access to the reservation record should verify it.",
       "correctness": {
         "passed": true,

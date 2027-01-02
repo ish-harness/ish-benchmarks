@@ -35,7 +35,7 @@
   "results": [
     {
       "framework": "ish",
-      "trace_path": "<repo-root>/tau2_official/results/traces/20270102T064337.000410Z-9c8deca3/ish-6-20270102T064312.json.gz",
+      "trace_path": "<repo-root>/tau2_official/results/claude-haiku-5-5/traces/20270102T064337.000410Z-9c8deca3/ish-6-20270102T064312.json.gz",
       "task_id": "6",
       "released_task_ids": [
         "6"
@@ -833,7 +833,7 @@
     },
     {
       "framework": "ish_blackboard",
-      "trace_path": "<repo-root>/tau2_official/results/traces/20270102T064401.092359Z-760f9f04/ish_blackboard-6-20270102T064337.json.gz",
+      "trace_path": "<repo-root>/tau2_official/results/claude-haiku-5-5/traces/20270102T064401.092359Z-760f9f04/ish_blackboard-6-20270102T064337.json.gz",
       "task_id": "6",
       "released_task_ids": [
         "6"
@@ -1502,7 +1502,7 @@
     },
     {
       "framework": "langchain",
-      "trace_path": "<repo-root>/tau2_official/results/traces/20270102T064428.668619Z-ac4a5749/langchain-6-20270102T064401.json.gz",
+      "trace_path": "<repo-root>/tau2_official/results/claude-haiku-5-5/traces/20270102T064428.668619Z-ac4a5749/langchain-6-20270102T064401.json.gz",
       "task_id": "6",
       "released_task_ids": [
         "6"
@@ -2171,7 +2171,7 @@
     },
     {
       "framework": "deepagents",
-      "trace_path": "<repo-root>/tau2_official/results/traces/20270102T064458.237457Z-67f265cc/deepagents-6-20270102T064428.json.gz",
+      "trace_path": "<repo-root>/tau2_official/results/claude-haiku-5-5/traces/20270102T064458.237457Z-67f265cc/deepagents-6-20270102T064428.json.gz",
       "task_id": "6",
       "released_task_ids": [
         "6"
@@ -2840,7 +2840,7 @@
     },
     {
       "framework": "adk",
-      "trace_path": "<repo-root>/tau2_official/results/traces/20270102T064531.495883Z-f2c1df58/adk-6-20270102T064458.json.gz",
+      "trace_path": "<repo-root>/tau2_official/results/claude-haiku-5-5/traces/20270102T064531.495883Z-f2c1df58/adk-6-20270102T064458.json.gz",
       "task_id": "6",
       "released_task_ids": [
         "6"

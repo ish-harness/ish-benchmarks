@@ -24,7 +24,7 @@
     {
       "framework": "google_adk",
       "repetition": 1,
-      "trace_path": "<repo-root>/large_codebase_agent/results/traces/20270102T063147.261260Z-4ff61e32/google_adk-rep-1.json.gz",
+      "trace_path": "<repo-root>/large_codebase_agent/results/claude-haiku-5-5/traces/20270102T063147.261260Z-4ff61e32/google_adk-rep-1.json.gz",
       "correct": true,
       "tests_passed": true,
       "agent_ran_tests": true,
@@ -48,7 +48,7 @@
     {
       "framework": "google_adk",
       "repetition": 2,
-      "trace_path": "<repo-root>/large_codebase_agent/results/traces/20270102T063220.390487Z-6aefda5d/google_adk-rep-2.json.gz",
+      "trace_path": "<repo-root>/large_codebase_agent/results/claude-haiku-5-5/traces/20270102T063220.390487Z-6aefda5d/google_adk-rep-2.json.gz",
       "correct": true,
       "tests_passed": true,
       "agent_ran_tests": true,
@@ -72,7 +72,7 @@
     {
       "framework": "google_adk",
       "repetition": 3,
-      "trace_path": "<repo-root>/large_codebase_agent/results/traces/20270102T063300.868136Z-a139fc30/google_adk-rep-3.json.gz",
+      "trace_path": "<repo-root>/large_codebase_agent/results/claude-haiku-5-5/traces/20270102T063300.868136Z-a139fc30/google_adk-rep-3.json.gz",
       "correct": true,
       "tests_passed": true,
       "agent_ran_tests": true,
@@ -96,7 +96,7 @@
     {
       "framework": "google_adk",
       "repetition": 4,
-      "trace_path": "<repo-root>/large_codebase_agent/results/traces/20270102T063358.437522Z-28fdd404/google_adk-rep-4.json.gz",
+      "trace_path": "<repo-root>/large_codebase_agent/results/claude-haiku-5-5/traces/20270102T063358.437522Z-28fdd404/google_adk-rep-4.json.gz",
       "correct": true,
       "tests_passed": true,
       "agent_ran_tests": true,

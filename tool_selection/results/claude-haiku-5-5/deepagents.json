@@ -122,7 +122,7 @@
     {
       "framework": "deepagents",
       "workload": "tool_selection",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063410.085592Z-fa7149b0/deepagents-tool_selection.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063410.085592Z-fa7149b0/deepagents-tool_selection.json.gz",
       "answer": "Here's the current picture for Oslo:\n\n**Current weather in Oslo:** 7 °C with light rain.\n\n**Oslo forecast for the next two days:** Highs around 12 °C and lows around 5 °C. There are no severe weather alerts or warnings.\n\n**USD/NOK exchange rate:** 1 USD = 10.8 NOK.",
       "correctness": {
         "passed": true,
@@ -199,7 +199,7 @@
     {
       "framework": "deepagents",
       "workload": "tool_selection",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063417.569474Z-c2910719/deepagents-tool_selection.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063417.569474Z-c2910719/deepagents-tool_selection.json.gz",
       "answer": "Here is the information for Oslo:\n\n- **Current weather:** 7 °C with light rain.\n- **Forecast for the next two days:** Highs of 12 °C and lows of 5 °C. There are no severe weather warnings.\n- **USD/NOK exchange rate:** 1 USD = 10.8 NOK.",
       "correctness": {
         "passed": true,
@@ -276,7 +276,7 @@
     {
       "framework": "deepagents",
       "workload": "tool_selection",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063425.929225Z-fa49a9a2/deepagents-tool_selection.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063425.929225Z-fa49a9a2/deepagents-tool_selection.json.gz",
       "answer": "Here's the current picture for Oslo:\n\n**Current weather in Oslo:** 7 °C with light rain.\n\n**Oslo forecast for the next two days:** Highs around 12 °C and lows around 5 °C. There are no severe weather alerts or warnings.\n\n**USD/NOK exchange rate:** 1 USD = 10.8 NOK.",
       "correctness": {
         "passed": true,
@@ -353,7 +353,7 @@
     {
       "framework": "deepagents",
       "workload": "tool_selection",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063433.715787Z-dd34dd3a/deepagents-tool_selection.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063433.715787Z-dd34dd3a/deepagents-tool_selection.json.gz",
       "answer": "Here's the information for Oslo:\n\n**Current weather:** 7 °C with light rain.\n\n**Forecast for the next two days:** Highs of 12 °C and lows of 5 °C. There are no severe weather alerts.\n\n**USD/NOK exchange rate:** 1 USD = 10.8 NOK.",
       "correctness": {
         "passed": true,
@@ -430,7 +430,7 @@
     {
       "framework": "deepagents",
       "workload": "irrelevant_tool_typed_argument",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063444.144344Z-54abbbfa/deepagents-irrelevant_tool_typed_argument.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063444.144344Z-54abbbfa/deepagents-irrelevant_tool_typed_argument.json.gz",
       "answer": "SKU-731 at the NORTH warehouse:\n\n- **Units on hand:** 12\n- **Units reserved:** 3\n- **Reorder threshold:** 5",
       "correctness": {
         "passed": true,
@@ -477,7 +477,7 @@
     {
       "framework": "deepagents",
       "workload": "irrelevant_tool_typed_argument",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063450.090233Z-4e429cb4/deepagents-irrelevant_tool_typed_argument.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063450.090233Z-4e429cb4/deepagents-irrelevant_tool_typed_argument.json.gz",
       "answer": "SKU-731 at the NORTH warehouse:\n\n- **Units on hand:** 12\n- **Units reserved:** 3\n- **Reorder threshold:** 5",
       "correctness": {
         "passed": true,
@@ -524,7 +524,7 @@
     {
       "framework": "deepagents",
       "workload": "irrelevant_tool_typed_argument",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063504.119739Z-1e0173ee/deepagents-irrelevant_tool_typed_argument.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063504.119739Z-1e0173ee/deepagents-irrelevant_tool_typed_argument.json.gz",
       "answer": "SKU-731 at the NORTH warehouse:\n\n- **Units on hand:** 12\n- **Units reserved:** 3\n- **Reorder threshold:** 5",
       "correctness": {
         "passed": true,
@@ -571,7 +571,7 @@
     {
       "framework": "deepagents",
       "workload": "irrelevant_tool_typed_argument",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063509.578005Z-2dff3ff0/deepagents-irrelevant_tool_typed_argument.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063509.578005Z-2dff3ff0/deepagents-irrelevant_tool_typed_argument.json.gz",
       "answer": "SKU-731 at the NORTH warehouse:\n\n- **Units on hand:** 12\n- **Units reserved:** 3\n- **Reorder threshold:** 5",
       "correctness": {
         "passed": true,
@@ -618,7 +618,7 @@
     {
       "framework": "deepagents",
       "workload": "multi_turn_inventory_action",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063520.169500Z-641b05fd/deepagents-multi_turn_inventory_action.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063520.169500Z-641b05fd/deepagents-multi_turn_inventory_action.json.gz",
       "answer": "Yes, the reservation went through. The status check confirms it, and the inventory now shows 6 units available at NORTH for SKU-731.\n\nThe inventory change matches the 2-unit reservation: before, NORTH had 8 available and 4 reserved. Now it has 6 available and 6 reserved.\n\nThe status line for O-2041 still says \"6 units reserved,\" not 2. The inventory totals suggest that figure is the SKU-wide reserved count at NORTH, not the quantity on this order. I can't confirm the order-level quantity from the tools I have, so it's worth checking O-2041's line item in your order system.",
       "correctness": {
         "passed": true,
@@ -748,7 +748,7 @@
     {
       "framework": "deepagents",
       "workload": "multi_turn_inventory_action",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063633.403837Z-a4a1ebaf/deepagents-multi_turn_inventory_action.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063633.403837Z-a4a1ebaf/deepagents-multi_turn_inventory_action.json.gz",
       "answer": "The reservation went through, but the order status still doesn't match the quantity I reserved.\n\n- **Inventory for SKU-731 at NORTH:** 6 units available and 6 reserved. Before the reservation it was 8 available and 4 reserved, so the reservation took 2 units.\n- **Reservation status for O-2041:** \"confirmed; 6 units reserved; 6 available.\" The order needs 2 units, and I reserved 2. The 6 in this line matches the warehouse-wide reserved total, not the 2 for this order, so the status line may be reporting the warehouse figure rather than O-2041's own quantity.\n\nThe inventory numbers show that 2 units were added to the reserved count. I can't confirm from the system that O-2041 holds exactly 2 units, so the order's reservation record should be checked before anyone relies on it. I haven't made any further reservations.",
       "correctness": {
         "passed": true,
@@ -878,7 +878,7 @@
     {
       "framework": "deepagents",
       "workload": "multi_turn_inventory_action",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063706.037324Z-6e3cefc5/deepagents-multi_turn_inventory_action.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063706.037324Z-6e3cefc5/deepagents-multi_turn_inventory_action.json.gz",
       "answer": "Yes, the reservation went through. Its status is confirmed.\n\nInventory for SKU-731 at NORTH now shows 6 available and 6 reserved. That matches the 2 new units on top of the 4 that were already reserved.\n\nThe order status still says \"6 units reserved\" for O-2041, which doesn't match the 2 units I reserved. The warehouse totals point to the 6 being the warehouse-wide reserved count rather than this order's quantity, but I can't confirm that from these tools. Someone with access to the reservation record should verify that O-2041 holds 2 units.",
       "correctness": {
         "passed": true,
@@ -1008,7 +1008,7 @@
     {
       "framework": "deepagents",
       "workload": "multi_turn_inventory_action",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063739.121574Z-241ce429/deepagents-multi_turn_inventory_action.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063739.121574Z-241ce429/deepagents-multi_turn_inventory_action.json.gz",
       "answer": "Yes, the reservation went through. Its status is confirmed.\n\nAvailable units for SKU-731 at NORTH are now **6**, with 6 reserved. That fits the change: 8 available and 4 reserved before, minus the 2 you just reserved.\n\nThe status lookup for O-2041 still says \"6 units reserved; 6 available.\" Those numbers match the warehouse-wide SKU-731 totals, not the 2 units on this order. The reservation tool confirmed 2 units for O-2041, so the order-level status appears to be reporting the SKU total. I can't tell from these results whether O-2041 holds 2 or 6 units, so it's worth checking with whoever maintains the reservation system.",
       "correctness": {
         "passed": true,

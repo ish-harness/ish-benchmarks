@@ -43,7 +43,7 @@
     {
       "framework": "deepagents",
       "workload": "independent_signal_fanout",
-      "trace_path": "<repo-root>/independent_tool_fanout/results/traces/20270102T063802.789734Z-9f4d7d4f/deepagents-independent_signal_fanout.json.gz",
+      "trace_path": "<repo-root>/independent_tool_fanout/results/claude-haiku-5-5/traces/20270102T063802.789734Z-9f4d7d4f/deepagents-independent_signal_fanout.json.gz",
       "answer": "Payments service health: **one of three signals is over its limit.**\n\n| Signal | Measured | Limit | Status |\n|---|---|---|---|\n| p99 latency | 842 ms | 500 ms | **Exceeds limit** (about 68% over) |\n| Error rate | 1.7% | 2.0% | Within limit (0.3 points below) |\n| Queue depth | 38 | 100 | Within limit |\n\np99 latency is the problem. The error rate is close to its limit, so it's worth watching, but it is not breaching yet.",
       "correctness": {
         "passed": true,
@@ -123,7 +123,7 @@
     {
       "framework": "deepagents",
       "workload": "independent_signal_fanout",
-      "trace_path": "<repo-root>/independent_tool_fanout/results/traces/20270102T063825.896503Z-d016a416/deepagents-independent_signal_fanout.json.gz",
+      "trace_path": "<repo-root>/independent_tool_fanout/results/claude-haiku-5-5/traces/20270102T063825.896503Z-d016a416/deepagents-independent_signal_fanout.json.gz",
       "answer": "The payments service is **not healthy**: p99 latency is over its limit, while error rate and queue depth are within theirs.\n\n| Signal | Current value | Limit | Status |\n|---|---|---|---|\n| p99 latency | 842 ms | 500 ms | **Exceeds limit** (about 68% over) |\n| Error rate | 1.7% | 2.0% | Within limit (0.3 points of headroom) |\n| Queue depth | 38 | 100 | Within limit |\n\nLatency is the only breach. The error rate is close to its limit, so it is worth watching.",
       "correctness": {
         "passed": true,
@@ -203,7 +203,7 @@
     {
       "framework": "deepagents",
       "workload": "independent_signal_fanout",
-      "trace_path": "<repo-root>/independent_tool_fanout/results/traces/20270102T063836.190192Z-57250814/deepagents-independent_signal_fanout.json.gz",
+      "trace_path": "<repo-root>/independent_tool_fanout/results/claude-haiku-5-5/traces/20270102T063836.190192Z-57250814/deepagents-independent_signal_fanout.json.gz",
       "answer": "The payments service is **not healthy**. One of the three signals is over its limit.\n\n| Signal | Current value | Limit | Status |\n|---|---|---|---|\n| p99 latency | 842 ms | 500 ms | **Exceeds limit** (about 68% over) |\n| Error rate | 1.7% | 2.0% | Within limit (0.3 points of headroom) |\n| Queue depth | 38 | 100 | Within limit |\n\np99 latency is the only measurement above its limit. Error rate is close to its threshold, so it's worth watching. Queue depth is well within bounds, which suggests the latency problem is not caused by a backlog.",
       "correctness": {
         "passed": true,
@@ -283,7 +283,7 @@
     {
       "framework": "deepagents",
       "workload": "independent_signal_fanout",
-      "trace_path": "<repo-root>/independent_tool_fanout/results/traces/20270102T063846.755673Z-6f511ff9/deepagents-independent_signal_fanout.json.gz",
+      "trace_path": "<repo-root>/independent_tool_fanout/results/claude-haiku-5-5/traces/20270102T063846.755673Z-6f511ff9/deepagents-independent_signal_fanout.json.gz",
       "answer": "The payments service is **not healthy**: p99 latency is over its limit. The other two signals are within their limits.\n\n| Signal | Measured | Limit | Status |\n|---|---|---|---|\n| p99 latency | 842 ms | 500 ms | **Exceeds limit** (about 68% over) |\n| Error rate | 1.7% | 2.0% | Within limit (0.3 points below) |\n| Queue depth | 38 | 100 | Within limit |\n\nLatency is the only breach. Error rate is close to its limit, so it is worth watching, but it is not currently exceeded.",
       "correctness": {
         "passed": true,

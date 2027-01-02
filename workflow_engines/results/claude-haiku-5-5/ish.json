@@ -22,7 +22,7 @@
     {
       "framework": "ish",
       "repetition": 1,
-      "trace_path": "<repo-root>/workflow_engines/results/traces/20270102T064151.622446Z-c0d50fc9/ish-rep-1.json.gz",
+      "trace_path": "<repo-root>/workflow_engines/results/claude-haiku-5-5/traces/20270102T064151.622446Z-c0d50fc9/ish-rep-1.json.gz",
       "answer": "Here are the requested facts for order ORD-7314:\n\n**Order and shipment details**\n- **Internal order ID:** IN-88231\n- **Status:** Delayed\n- **Destination:** Oslo\n- **Carrier:** NordShip\n- **Latest scan:** Customs hold\n\n**Approved resolution policy (for Delayed orders)**\n- Open a carrier case within 2 hours.\n- Send the customer a delay notice.",
       "correct": true,
       "missing": [],
@@ -57,7 +57,7 @@
     {
       "framework": "ish",
       "repetition": 2,
-      "trace_path": "<repo-root>/workflow_engines/results/traces/20270102T064213.940932Z-2fc452a6/ish-rep-2.json.gz",
+      "trace_path": "<repo-root>/workflow_engines/results/claude-haiku-5-5/traces/20270102T064213.940932Z-2fc452a6/ish-rep-2.json.gz",
       "answer": "**Order ORD-7314 summary**\n\n- **Internal order ID:** IN-88231\n- **Status:** Delayed\n- **Destination:** Oslo\n- **Carrier:** NordShip\n- **Latest scan:** Customs hold\n\n**Approved resolution policy for Delayed orders:** Open a carrier case within 2 hours and send the customer a delay notice.",
       "correct": true,
       "missing": [],
@@ -92,7 +92,7 @@
     {
       "framework": "ish",
       "repetition": 3,
-      "trace_path": "<repo-root>/workflow_engines/results/traces/20270102T064240.598404Z-fcbb2488/ish-rep-3.json.gz",
+      "trace_path": "<repo-root>/workflow_engines/results/claude-haiku-5-5/traces/20270102T064240.598404Z-fcbb2488/ish-rep-3.json.gz",
       "answer": "**Order ORD-7314** (internal ID IN-88231)\n- **Status:** Delayed\n- **Destination:** Oslo\n- **Carrier:** NordShip\n- **Latest scan:** \"Customs hold\"\n\n**Approved resolution policy for delayed orders:** Open a carrier case within 2 hours and send the customer a delay notice.",
       "correct": true,
       "missing": [],
@@ -127,7 +127,7 @@
     {
       "framework": "ish",
       "repetition": 4,
-      "trace_path": "<repo-root>/workflow_engines/results/traces/20270102T064254.409670Z-0a7ddb64/ish-rep-4.json.gz",
+      "trace_path": "<repo-root>/workflow_engines/results/claude-haiku-5-5/traces/20270102T064254.409670Z-0a7ddb64/ish-rep-4.json.gz",
       "answer": "Here are the combined facts for order ORD-7314:\n\n**Order and shipment details**\n- **Order ID:** ORD-7314\n- **Internal order ID:** IN-88231\n- **Status:** Delayed\n- **Destination:** Oslo\n- **Carrier:** NordShip\n- **Latest scan:** Customs hold\n\n**Approved resolution policy (for Delayed orders)**\n- Open a carrier case within 2 hours.\n- Send the customer a delay notice.",
       "correct": true,
       "missing": [],

@@ -24,7 +24,7 @@
     {
       "framework": "deepagents",
       "repetition": 1,
-      "trace_path": "<repo-root>/large_codebase_agent/results/traces/20270102T063140.298602Z-23bf1940/deepagents-rep-1.json.gz",
+      "trace_path": "<repo-root>/large_codebase_agent/results/claude-haiku-5-5/traces/20270102T063140.298602Z-23bf1940/deepagents-rep-1.json.gz",
       "correct": true,
       "tests_passed": true,
       "agent_ran_tests": true,
@@ -47,7 +47,7 @@
     {
       "framework": "deepagents",
       "repetition": 2,
-      "trace_path": "<repo-root>/large_codebase_agent/results/traces/20270102T063206.295775Z-b60ffb53/deepagents-rep-2.json.gz",
+      "trace_path": "<repo-root>/large_codebase_agent/results/claude-haiku-5-5/traces/20270102T063206.295775Z-b60ffb53/deepagents-rep-2.json.gz",
       "correct": true,
       "tests_passed": true,
       "agent_ran_tests": true,
@@ -72,7 +72,7 @@
     {
       "framework": "deepagents",
       "repetition": 3,
-      "trace_path": "<repo-root>/large_codebase_agent/results/traces/20270102T063318.900281Z-1e29a83f/deepagents-rep-3.json.gz",
+      "trace_path": "<repo-root>/large_codebase_agent/results/claude-haiku-5-5/traces/20270102T063318.900281Z-1e29a83f/deepagents-rep-3.json.gz",
       "correct": true,
       "tests_passed": true,
       "agent_ran_tests": true,
@@ -96,7 +96,7 @@
     {
       "framework": "deepagents",
       "repetition": 4,
-      "trace_path": "<repo-root>/large_codebase_agent/results/traces/20270102T063335.909433Z-7cd3fbed/deepagents-rep-4.json.gz",
+      "trace_path": "<repo-root>/large_codebase_agent/results/claude-haiku-5-5/traces/20270102T063335.909433Z-7cd3fbed/deepagents-rep-4.json.gz",
       "correct": true,
       "tests_passed": true,
       "agent_ran_tests": true,

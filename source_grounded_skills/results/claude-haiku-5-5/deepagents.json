@@ -128,7 +128,7 @@
     {
       "framework": "deepagents",
       "workload": "progressive_skills",
-      "trace_path": "<repo-root>/source_grounded_skills/results/traces/20270102T063926.498601Z-5234b411/deepagents-progressive_skills.json.gz",
+      "trace_path": "<repo-root>/source_grounded_skills/results/claude-haiku-5-5/traces/20270102T063926.498601Z-5234b411/deepagents-progressive_skills.json.gz",
       "answer": "{\n  \"facts\": {\n    \"kafka_lag_alert_threshold\": {\n      \"value\": \"5,000 messages (total consumer lag on any partition triggers high-priority alerts)\",\n      \"source\": \"kafka-consumer-lag\",\n      \"evidence\": \"Total consumer lag across any partition must trigger high-priority alerts when exceeding 5,000 messages.\"\n    },\n    \"kafka_rebalance_assignor\": {\n      \"value\": \"CooperativeStickyAssignor\",\n      \"source\": \"kafka-consumer-lag\",\n      \"evidence\": \"Consumer rebalance protocol should use CooperativeStickyAssignor to prevent stop-the-world pauses.\"\n    },\n    \"pgbouncer_pool_mode\": {\n      \"value\": \"transaction\",\n      \"source\": \"postgres",
       "correctness": {
         "passed": false,
@@ -439,7 +439,7 @@
     {
       "framework": "deepagents",
       "workload": "progressive_skills",
-      "trace_path": "<repo-root>/source_grounded_skills/results/traces/20270102T063957.147947Z-9b7b1df7/deepagents-progressive_skills.json.gz",
+      "trace_path": "<repo-root>/source_grounded_skills/results/claude-haiku-5-5/traces/20270102T063957.147947Z-9b7b1df7/deepagents-progressive_skills.json.gz",
       "answer": "```json\n{\n  \"facts\": {\n    \"kafka_lag_alert_threshold\": {\n      \"value\": \"5,000 messages\",\n      \"source\": \"kafka-consumer-lag\",\n      \"evidence\": \"Total consumer lag across any partition must trigger high-priority alerts when exceeding 5,000 messages.\"\n    },\n    \"kafka_rebalance_assignor\": {\n      \"value\": \"CooperativeStickyAssignor\",\n      \"source\": \"kafka-consumer-lag\",\n      \"evidence\": \"Consumer rebalance protocol should use CooperativeStickyAssignor to prevent stop-the-world pauses.\"\n    },\n    \"pgbouncer_pool_mode\": {\n      \"value\": \"transaction\",\n      \"source\": \"postgresql-connection-pooling\",\n      \"evidence\": \"Always use `pool_mode = transaction` for stateless microservices.\"\n    },\n    \"oltp_query_timeout\": {\n      \"value\": \"5s maximum\",\n      \"source\": \"postgresql-connection-",
       "correctness": {
         "passed": false,
@@ -750,7 +750,7 @@
     {
       "framework": "deepagents",
       "workload": "progressive_skills",
-      "trace_path": "<repo-root>/source_grounded_skills/results/traces/20270102T064030.030359Z-b21aa1d8/deepagents-progressive_skills.json.gz",
+      "trace_path": "<repo-root>/source_grounded_skills/results/claude-haiku-5-5/traces/20270102T064030.030359Z-b21aa1d8/deepagents-progressive_skills.json.gz",
       "answer": "```json\n{\n  \"facts\": {\n    \"kafka_lag_alert_thresh",
       "correctness": {
         "passed": false,
@@ -1061,7 +1061,7 @@
     {
       "framework": "deepagents",
       "workload": "progressive_skills",
-      "trace_path": "<repo-root>/source_grounded_skills/results/traces/20270102T064109.144394Z-3382779e/deepagents-progressive_skills.json.gz",
+      "trace_path": "<repo-root>/source_grounded_skills/results/claude-haiku-5-5/traces/20270102T064109.144394Z-3382779e/deepagents-progressive_skills.json.gz",
       "answer": "{\"facts\":{\"kafka_lag_alert_threshold\":{\"value\":\"5000 messages\",\"source\":\"kafka-consumer-lag\",\"evidence\":\"Total consumer lag across any partition must trigger high-priority alerts when exceeding 5,000 messages.\"},\"kafka_rebalance_assignor\":{\"value\":\"CooperativeStickyAssignor\",\"source\":\"kafka-consumer-lag\",\"evidence\":\"Consumer rebalance protocol should use CooperativeStickyAssignor to prevent stop-the-world pauses.\"},\"pgbouncer_pool_mode\":{\"value\":\"transaction\",\"source\":\"postgresql-connection-pooling\",\"evidence\":\"",
       "correctness": {
         "passed": false,

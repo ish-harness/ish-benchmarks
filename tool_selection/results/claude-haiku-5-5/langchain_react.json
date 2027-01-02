@@ -122,7 +122,7 @@
     {
       "framework": "langchain_react",
       "workload": "tool_selection",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063411.751155Z-c187a690/langchain_react-tool_selection.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063411.751155Z-c187a690/langchain_react-tool_selection.json.gz",
       "answer": "Here's the information for Oslo:\n\n- **Current weather:** 7 °C with light rain.\n- **Forecast for the next two days:** Highs of 12 °C and lows of 5 °C. There are no severe weather alerts.\n- **USD/NOK exchange rate:** 1 USD = 10.8 NOK.",
       "correctness": {
         "passed": true,
@@ -199,7 +199,7 @@
     {
       "framework": "langchain_react",
       "workload": "tool_selection",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063419.297434Z-4bd04103/langchain_react-tool_selection.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063419.297434Z-4bd04103/langchain_react-tool_selection.json.gz",
       "answer": "Here is the information for Oslo:\n\n- **Current weather:** 7 °C with light rain.\n- **Forecast for the next two days:** Highs of 12 °C and lows of 5 °C. There are no severe weather alerts.\n- **USD/NOK exchange rate:** 1 USD = 10.8 NOK.",
       "correctness": {
         "passed": true,
@@ -276,7 +276,7 @@
     {
       "framework": "langchain_react",
       "workload": "tool_selection",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063427.667065Z-92bade04/langchain_react-tool_selection.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063427.667065Z-92bade04/langchain_react-tool_selection.json.gz",
       "answer": "Here's the information for Oslo:\n\n- **Current weather:** 7 °C with light rain.\n- **Forecast for the next two days:** Highs of 12 °C and lows of 5 °C. There are no severe weather alerts.\n- **USD/NOK exchange rate:** 1 USD = 10.8 NOK.",
       "correctness": {
         "passed": true,
@@ -353,7 +353,7 @@
     {
       "framework": "langchain_react",
       "workload": "tool_selection",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063435.458667Z-3947b134/langchain_react-tool_selection.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063435.458667Z-3947b134/langchain_react-tool_selection.json.gz",
       "answer": "Here's the information for Oslo:\n\n- **Current weather:** 7 °C with light rain.\n- **Forecast for the next two days:** Highs of 12 °C and lows of 5 °C. There are no severe weather alerts.\n- **USD/NOK exchange rate:** 1 USD = 10.8 NOK.",
       "correctness": {
         "passed": true,
@@ -430,7 +430,7 @@
     {
       "framework": "langchain_react",
       "workload": "irrelevant_tool_typed_argument",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063448.110708Z-18ac003a/langchain_react-irrelevant_tool_typed_argument.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063448.110708Z-18ac003a/langchain_react-irrelevant_tool_typed_argument.json.gz",
       "answer": "SKU-731 at the NORTH warehouse:\n\n- **Units on hand:** 12\n- **Units reserved:** 3\n- **Reorder threshold:** 5",
       "correctness": {
         "passed": true,
@@ -477,7 +477,7 @@
     {
       "framework": "langchain_react",
       "workload": "irrelevant_tool_typed_argument",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063454.656931Z-c19500e6/langchain_react-irrelevant_tool_typed_argument.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063454.656931Z-c19500e6/langchain_react-irrelevant_tool_typed_argument.json.gz",
       "answer": "SKU-731 at the NORTH warehouse:\n\n- **Units on hand:** 12\n- **Units reserved:** 3\n- **Reorder threshold:** 5",
       "correctness": {
         "passed": true,
@@ -524,7 +524,7 @@
     {
       "framework": "langchain_react",
       "workload": "irrelevant_tool_typed_argument",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063500.943461Z-314a27db/langchain_react-irrelevant_tool_typed_argument.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063500.943461Z-314a27db/langchain_react-irrelevant_tool_typed_argument.json.gz",
       "answer": "SKU-731 at the NORTH warehouse:\n\n- **Units on hand:** 12\n- **Units reserved:** 3\n- **Reorder threshold:** 5",
       "correctness": {
         "passed": true,
@@ -571,7 +571,7 @@
     {
       "framework": "langchain_react",
       "workload": "irrelevant_tool_typed_argument",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063506.728790Z-1d77ab90/langchain_react-irrelevant_tool_typed_argument.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063506.728790Z-1d77ab90/langchain_react-irrelevant_tool_typed_argument.json.gz",
       "answer": "SKU-731 at the NORTH warehouse:\n\n- **Units on hand:** 12\n- **Units reserved:** 3\n- **Reorder threshold:** 5",
       "correctness": {
         "passed": true,
@@ -618,7 +618,7 @@
     {
       "framework": "langchain_react",
       "workload": "multi_turn_inventory_action",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063534.143201Z-540da277/langchain_react-multi_turn_inventory_action.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063534.143201Z-540da277/langchain_react-multi_turn_inventory_action.json.gz",
       "answer": "Yes, the reservation went through. The fresh status check for O-2041 shows \"confirmed.\"\n\nThere are now **6 units available** of SKU-731 at NORTH, with 6 reserved. Before the reservation it was 8 available and 4 reserved, so the 2 units were taken from available stock.\n\nThe order status still says \"6 units reserved\" for O-2041, but the order is for 2 units. The inventory numbers suggest the 6 is the warehouse-wide reserved total (4 + 2), not this order's quantity. The status output doesn't say that explicitly, so treat the order-level figure as unclear.",
       "correctness": {
         "passed": true,
@@ -748,7 +748,7 @@
     {
       "framework": "langchain_react",
       "workload": "multi_turn_inventory_action",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063606.423295Z-d0d0f693/langchain_react-multi_turn_inventory_action.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063606.423295Z-d0d0f693/langchain_react-multi_turn_inventory_action.json.gz",
       "answer": "Yes, the reservation has gone through. The status for O-2041 is \"confirmed.\"\n\nThe current NORTH inventory for SKU-731 is 6 available and 6 reserved. That fits the earlier numbers: 4 units were already reserved, and your 2 units brought the total to 6.\n\nThe order status still says \"6 units reserved,\" which doesn't match the 2 units on O-2041 itself. The inventory numbers suggest that figure is the SKU's total at NORTH, not this order's quantity. The status lookup doesn't break it down by order, so I can't confirm the exact split from here. Someone with access to the reservation system should check that O-2041 shows 2 units.",
       "correctness": {
         "passed": true,
@@ -878,7 +878,7 @@
     {
       "framework": "langchain_react",
       "workload": "multi_turn_inventory_action",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063640.943806Z-1d8c6aaa/langchain_react-multi_turn_inventory_action.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063640.943806Z-1d8c6aaa/langchain_react-multi_turn_inventory_action.json.gz",
       "answer": "Yes, the reservation went through. The fresh status check shows O-2041 as confirmed.\n\nInventory at NORTH now shows 6 units available and 6 reserved. Before the reservation it was 8 available and 4 reserved, so the 2 units moved from available to reserved.\n\nThe status line for O-2041 still says \"6 units reserved.\" That matches the warehouse-wide reserved total of 6, not the 2 units for this order, so I'd read it as the warehouse total rather than the order's own quantity.",
       "correctness": {
         "passed": true,
@@ -1008,7 +1008,7 @@
     {
       "framework": "langchain_react",
       "workload": "multi_turn_inventory_action",
-      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063755.700216Z-78aad3e8/langchain_react-multi_turn_inventory_action.json.gz",
+      "trace_path": "<repo-root>/tool_selection/results/claude-haiku-5-5/traces/20270102T063755.700216Z-78aad3e8/langchain_react-multi_turn_inventory_action.json.gz",
       "answer": "Yes, the reservation for O-2041 has gone through. Its status is \"confirmed.\"\n\nSKU-731 at NORTH now has 6 units available and 6 reserved. That's down from 8 available and 4 reserved before the reservation, so the 2 units were taken from available stock.\n\nThe status line still says \"6 units reserved\" for O-2041, which doesn't match the 2 units I reserved for this order. The inventory totals fit the 6 being the SKU-wide reserved count (4 earlier plus 2 now), not this order's quantity. I can't confirm the order-level figure from these tools, so check it with whoever manages the reservation system if you need the exact count for O-2041.",
       "correctness": {
         "passed": true,

@@ -22,7 +22,7 @@
     {
       "framework": "google_adk",
       "repetition": 1,
-      "trace_path": "<repo-root>/workflow_engines/results/traces/20270102T064159.408387Z-fdfbc930/google_adk-rep-1.json.gz",
+      "trace_path": "<repo-root>/workflow_engines/results/claude-haiku-5-5/traces/20270102T064159.408387Z-fdfbc930/google_adk-rep-1.json.gz",
       "answer": "**Order ORD-7314**\n- **Internal order ID:** IN-88231\n- **Status:** Delayed\n- **Destination:** Oslo\n\n**Shipment**\n- **Carrier:** NordShip\n- **Latest scan:** Customs hold\n\n**Approved resolution policy for Delayed orders**\n- Open a carrier case within 2 hours.\n- Send the customer a delay notice.",
       "correct": true,
       "missing": [],
@@ -57,7 +57,7 @@
     {
       "framework": "google_adk",
       "repetition": 2,
-      "trace_path": "<repo-root>/workflow_engines/results/traces/20270102T064218.091535Z-5e7a72c4/google_adk-rep-2.json.gz",
+      "trace_path": "<repo-root>/workflow_engines/results/claude-haiku-5-5/traces/20270102T064218.091535Z-5e7a72c4/google_adk-rep-2.json.gz",
       "answer": "**Order ORD-7314**\n- **Internal order ID:** IN-88231\n- **Status:** Delayed\n- **Destination:** Oslo\n\n**Shipment**\n- **Carrier:** NordShip\n- **Latest scan:** Customs hold\n\n**Approved resolution policy for Delayed orders**\n- Open a carrier case within 2 hours.\n- Send the customer a delay notice.",
       "correct": true,
       "missing": [],
@@ -92,7 +92,7 @@
     {
       "framework": "google_adk",
       "repetition": 3,
-      "trace_path": "<repo-root>/workflow_engines/results/traces/20270102T064231.811327Z-59f8c964/google_adk-rep-3.json.gz",
+      "trace_path": "<repo-root>/workflow_engines/results/claude-haiku-5-5/traces/20270102T064231.811327Z-59f8c964/google_adk-rep-3.json.gz",
       "answer": "Here are all the requested facts together.\n\n**Order ORD-7314**\n- Internal order ID: IN-88231\n- Status: Delayed\n- Destination: Oslo\n\n**Shipment (internal order IN-88231)**\n- Carrier: NordShip\n- Latest scan: \"customs hold\"\n\n**Approved resolution policy for Delayed orders**\n- Open a carrier case within 2 hours.\n- Send the customer a delay notice.",
       "correct": true,
       "missing": [],
@@ -127,7 +127,7 @@
     {
       "framework": "google_adk",
       "repetition": 4,
-      "trace_path": "<repo-root>/workflow_engines/results/traces/20270102T064249.851293Z-11764dcb/google_adk-rep-4.json.gz",
+      "trace_path": "<repo-root>/workflow_engines/results/claude-haiku-5-5/traces/20270102T064249.851293Z-11764dcb/google_adk-rep-4.json.gz",
       "answer": "**Order ORD-7314**\n- **Internal order ID:** IN-88231\n- **Status:** Delayed\n- **Destination:** Oslo\n\n**Shipment**\n- **Carrier:** NordShip\n- **Latest scan:** Customs hold\n\n**Approved resolution policy for Delayed orders**\n- Open a carrier case within 2 hours.\n- Send the customer a delay notice.",
       "correct": true,
       "missing": [],

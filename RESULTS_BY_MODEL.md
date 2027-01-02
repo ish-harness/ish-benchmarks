@@ -115,3 +115,4 @@ Two models, the same suites. **gpt-5.6-luna** results were measured with ISH 0.2
 - Token counts include thinking and cached input. ISH marks prompts for caching on Claude and the other adapters do not, so billed cost is not comparable across frameworks.
 - ISH ran with provider `anthropic`; the others used their own Claude libraries (`langchain-anthropic` 1.9.3, Google ADK 2.17.1, `anthropic` 2.25.0). The τ² simulated user and judges used Anthropic's OpenAI-compatible endpoint.
 - To reproduce: `git apply claude-haiku-5-5-adapters.patch`, then set `AZURE_AI_ENDPOINT=https://api.anthropic.com/v1`, `AZURE_AI_KEY` to your Claude key and `AZURE_AI_MODEL=claude-haiku-5-5`, and run each suite with `ish-harness==0.2.3`.
+- Traces for every Haiku run are in each suite's `results/claude-haiku-5-5/traces/`, with local paths replaced.

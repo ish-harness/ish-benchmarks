@@ -43,7 +43,7 @@
     {
       "framework": "langchain_react",
       "workload": "independent_signal_fanout",
-      "trace_path": "<repo-root>/independent_tool_fanout/results/traces/20270102T063810.078717Z-c0b7e2e2/langchain_react-independent_signal_fanout.json.gz",
+      "trace_path": "<repo-root>/independent_tool_fanout/results/claude-haiku-5-5/traces/20270102T063810.078717Z-c0b7e2e2/langchain_react-independent_signal_fanout.json.gz",
       "answer": "The payments service is **not healthy**: p99 latency is over its limit.\n\n| Signal | Current value | Limit | Status |\n|---|---|---|---|\n| p99 latency | 842 ms | 500 ms | **Exceeds limit** (about 68% over) |\n| Error rate | 1.7% | 2.0% | Within limit (0.3 points of headroom) |\n| Queue depth | 38 | 100 | Within limit |\n\nLatency is the only measurement over its limit. The error rate is close to its threshold, so it's worth watching.",
       "correctness": {
         "passed": true,
@@ -123,7 +123,7 @@
     {
       "framework": "langchain_react",
       "workload": "independent_signal_fanout",
-      "trace_path": "<repo-root>/independent_tool_fanout/results/traces/20270102T063820.647813Z-184a5366/langchain_react-independent_signal_fanout.json.gz",
+      "trace_path": "<repo-root>/independent_tool_fanout/results/claude-haiku-5-5/traces/20270102T063820.647813Z-184a5366/langchain_react-independent_signal_fanout.json.gz",
       "answer": "**Payments service health: one of three signals is over its limit.**\n\n| Signal | Current value | Limit | Status |\n|---|---|---|---|\n| p99 latency | 842 ms | 500 ms | **Exceeds limit** (about 68% over) |\n| Error rate | 1.7% | 2.0% | Within limit |\n| Queue depth | 38 | 100 | Within limit |\n\nThe p99 latency is the problem. The error rate is close to its limit at 1.7%, so it is worth watching. Queue depth has plenty of headroom.",
       "correctness": {
         "passed": true,
@@ -203,7 +203,7 @@
     {
       "framework": "langchain_react",
       "workload": "independent_signal_fanout",
-      "trace_path": "<repo-root>/independent_tool_fanout/results/traces/20270102T063830.761833Z-adede10f/langchain_react-independent_signal_fanout.json.gz",
+      "trace_path": "<repo-root>/independent_tool_fanout/results/claude-haiku-5-5/traces/20270102T063830.761833Z-adede10f/langchain_react-independent_signal_fanout.json.gz",
       "answer": "**Payments service health: one of three signals is over its limit.**\n\n| Signal | Current | Limit | Status |\n|---|---|---|---|\n| p99 latency | 842 ms | 500 ms | **Exceeds limit** (68% over) |\n| Error rate | 1.7% | 2.0% | Within limit (0.3 points of headroom) |\n| Queue depth | 38 | 100 | Within limit |\n\nThe p99 latency is the problem. Error rate is close to its limit, so it is worth watching, but it is not over. Queue depth is well within its limit.",
       "correctness": {
         "passed": true,
@@ -283,7 +283,7 @@
     {
       "framework": "langchain_react",
       "workload": "independent_signal_fanout",
-      "trace_path": "<repo-root>/independent_tool_fanout/results/traces/20270102T063840.974920Z-76bac61a/langchain_react-independent_signal_fanout.json.gz",
+      "trace_path": "<repo-root>/independent_tool_fanout/results/claude-haiku-5-5/traces/20270102T063840.974920Z-76bac61a/langchain_react-independent_signal_fanout.json.gz",
       "answer": "The payments service is **unhealthy on latency**. One of the three measurements exceeds its limit.\n\n| Signal | Current value | Limit | Status |\n|---|---|---|---|\n| p99 latency | 842 ms | 500 ms | **Exceeds limit** (about 68% over) |\n| Error rate | 1.7% | 2.0% | Within limit (0.3 points of headroom) |\n| Queue depth | 38 | 100 | Within limit |\n\nThe p99 latency breach is the main issue. The error rate is close to its limit, so it is worth watching, but it is not currently breached.",
       "correctness": {
         "passed": true,

@@ -24,7 +24,7 @@
     {
       "framework": "ish",
       "repetition": 1,
-      "trace_path": "<repo-root>/large_codebase_agent/results/traces/20270102T063128.041314Z-76e7e115/ish-rep-1.json.gz",
+      "trace_path": "<repo-root>/large_codebase_agent/results/claude-haiku-5-5/traces/20270102T063128.041314Z-76e7e115/ish-rep-1.json.gz",
       "correct": true,
       "tests_passed": true,
       "agent_ran_tests": true,
@@ -48,7 +48,7 @@
     {
       "framework": "ish",
       "repetition": 2,
-      "trace_path": "<repo-root>/large_codebase_agent/results/traces/20270102T063213.944805Z-59150d1b/ish-rep-2.json.gz",
+      "trace_path": "<repo-root>/large_codebase_agent/results/claude-haiku-5-5/traces/20270102T063213.944805Z-59150d1b/ish-rep-2.json.gz",
       "correct": true,
       "tests_passed": true,
       "agent_ran_tests": true,
@@ -72,7 +72,7 @@
     {
       "framework": "ish",
       "repetition": 3,
-      "trace_path": "<repo-root>/large_codebase_agent/results/traces/20270102T063244.135931Z-62a282e5/ish-rep-3.json.gz",
+      "trace_path": "<repo-root>/large_codebase_agent/results/claude-haiku-5-5/traces/20270102T063244.135931Z-62a282e5/ish-rep-3.json.gz",
       "correct": true,
       "tests_passed": true,
       "agent_ran_tests": true,
@@ -96,7 +96,7 @@
     {
       "framework": "ish",
       "repetition": 4,
-      "trace_path": "<repo-root>/large_codebase_agent/results/traces/20270102T063351.816973Z-5670f955/ish-rep-4.json.gz",
+      "trace_path": "<repo-root>/large_codebase_agent/results/claude-haiku-5-5/traces/20270102T063351.816973Z-5670f955/ish-rep-4.json.gz",
       "correct": true,
       "tests_passed": true,
       "agent_ran_tests": true,

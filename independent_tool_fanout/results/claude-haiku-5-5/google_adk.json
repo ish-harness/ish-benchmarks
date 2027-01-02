@@ -43,7 +43,7 @@
     {
       "framework": "google_adk",
       "workload": "independent_signal_fanout",
-      "trace_path": "<repo-root>/independent_tool_fanout/results/traces/20270102T063813.865658Z-4f61bc2a/google_adk-independent_signal_fanout.json.gz",
+      "trace_path": "<repo-root>/independent_tool_fanout/results/claude-haiku-5-5/traces/20270102T063813.865658Z-4f61bc2a/google_adk-independent_signal_fanout.json.gz",
       "answer": "Payments service health: one of the three signals is over its limit.\n\n| Signal | Current value | Limit | Status |\n|---|---|---|---|\n| p99 latency | 842 ms | 500 ms | **Exceeds limit** (+342 ms, about 68% over) |\n| Error rate | 1.7% | 2.0% | Within limit (0.3 points of headroom) |\n| Queue depth | 38 | 100 | Within limit |\n\nThe p99 latency is the problem. Error rate is close to its limit, so it is worth watching, but it has not exceeded it.",
       "correctness": {
         "passed": true,
@@ -123,7 +123,7 @@
     {
       "framework": "google_adk",
       "workload": "independent_signal_fanout",
-      "trace_path": "<repo-root>/independent_tool_fanout/results/traces/20270102T063823.161084Z-1dbfe48f/google_adk-independent_signal_fanout.json.gz",
+      "trace_path": "<repo-root>/independent_tool_fanout/results/claude-haiku-5-5/traces/20270102T063823.161084Z-1dbfe48f/google_adk-independent_signal_fanout.json.gz",
       "answer": "Payments service health: **one of three signals is over its limit.**\n\n| Signal | Current value | Limit | Status |\n|---|---|---|---|\n| p99 latency | 842 ms | 500 ms | **Exceeds limit** (about 68% over) |\n| Error rate | 1.7% | 2.0% | Within limit |\n| Queue depth | 38 | 100 | Within limit |\n\nThe p99 latency is the problem. The error rate is close to its limit at 1.7% of 2.0%, so it's worth watching, but it is not currently breaching.",
       "correctness": {
         "passed": true,
@@ -203,7 +203,7 @@
     {
       "framework": "google_adk",
       "workload": "independent_signal_fanout",
-      "trace_path": "<repo-root>/independent_tool_fanout/results/traces/20270102T063833.273774Z-2d5122df/google_adk-independent_signal_fanout.json.gz",
+      "trace_path": "<repo-root>/independent_tool_fanout/results/claude-haiku-5-5/traces/20270102T063833.273774Z-2d5122df/google_adk-independent_signal_fanout.json.gz",
       "answer": "Payments service health check results:\n\n| Signal | Current value | Limit | Status |\n|---|---|---|---|\n| p99 latency | 842 ms | 500 ms | **Exceeds limit** |\n| Error rate | 1.7% | 2.0% | Within limit |\n| Queue depth | 38 | 100 | Within limit |\n\n**One measurement exceeds its limit:** p99 latency is 842 ms, about 68% above the 500 ms limit. Error rate (1.7%) and queue depth (38) are both within their limits. The error rate is close to its 2.0% limit, so it's worth watching. The latency problem is not yet accompanied by a queue backlog or elevated errors.",
       "correctness": {
         "passed": true,
@@ -283,7 +283,7 @@
     {
       "framework": "google_adk",
       "workload": "independent_signal_fanout",
-      "trace_path": "<repo-root>/independent_tool_fanout/results/traces/20270102T063843.869249Z-e6eda201/google_adk-independent_signal_fanout.json.gz",
+      "trace_path": "<repo-root>/independent_tool_fanout/results/claude-haiku-5-5/traces/20270102T063843.869249Z-e6eda201/google_adk-independent_signal_fanout.json.gz",
       "answer": "Payments service health: one of the three signals is over its limit.\n\n| Signal | Current | Limit | Status |\n|---|---|---|---|\n| p99 latency | 842 ms | 500 ms | **Exceeds limit** (about 68% over) |\n| Error rate | 1.7% | 2.0% | Within limit |\n| Queue depth | 38 | 100 | Within limit |\n\np99 latency is the problem. Error rate is close to its limit at 1.7%, so it is worth watching. Queue depth has plenty of headroom.",
       "correctness": {
         "passed": true,

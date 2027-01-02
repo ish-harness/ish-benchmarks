@@ -43,7 +43,7 @@
     {
       "framework": "ish_blackboard",
       "workload": "independent_signal_fanout",
-      "trace_path": "<repo-root>/independent_tool_fanout/results/traces/20270102T063805.233569Z-767d888e/ish_blackboard-independent_signal_fanout.json.gz",
+      "trace_path": "<repo-root>/independent_tool_fanout/results/claude-haiku-5-5/traces/20270102T063805.233569Z-767d888e/ish_blackboard-independent_signal_fanout.json.gz",
       "answer": "Payments service health: one of the three signals is over its limit.\n\n| Signal | Measured | Limit | Status |\n|---|---|---|---|\n| p99 latency | 842 ms | 500 ms | **Exceeds limit** (about 68% over) |\n| Error rate | 1.7% | 2.0% | Within limit (0.3 points of headroom) |\n| Queue depth | 38 | 100 | Within limit |\n\np99 latency is the problem. The error rate is close to its limit, so it is worth watching.",
       "correctness": {
         "passed": true,
@@ -123,7 +123,7 @@
     {
       "framework": "ish_blackboard",
       "workload": "independent_signal_fanout",
-      "trace_path": "<repo-root>/independent_tool_fanout/results/traces/20270102T063816.075656Z-ca10f74a/ish_blackboard-independent_signal_fanout.json.gz",
+      "trace_path": "<repo-root>/independent_tool_fanout/results/claude-haiku-5-5/traces/20270102T063816.075656Z-ca10f74a/ish_blackboard-independent_signal_fanout.json.gz",
       "answer": "Payments service health: one of the three signals is over its limit.\n\n| Signal | Measured | Limit | Status |\n|---|---|---|---|\n| p99 latency | 842 ms | 500 ms | **Exceeds limit** (about 68% over) |\n| Error rate | 1.7% | 2.0% | Within limit |\n| Queue depth | 38 | 100 | Within limit |\n\np99 latency is the only breach. The error rate is close to its limit, with 0.3 percentage points of headroom.",
       "correctness": {
         "passed": true,
@@ -203,7 +203,7 @@
     {
       "framework": "ish_blackboard",
       "workload": "independent_signal_fanout",
-      "trace_path": "<repo-root>/independent_tool_fanout/results/traces/20270102T063838.416139Z-81e96c67/ish_blackboard-independent_signal_fanout.json.gz",
+      "trace_path": "<repo-root>/independent_tool_fanout/results/claude-haiku-5-5/traces/20270102T063838.416139Z-81e96c67/ish_blackboard-independent_signal_fanout.json.gz",
       "answer": "Payments service health: one of the three signals is over its limit.\n\n| Signal | Current value | Limit | Status |\n|---|---|---|---|\n| p99 latency | 842 ms | 500 ms | **Exceeds limit** (about 68% over) |\n| Error rate | 1.7% | 2.0% | Within limit (0.3 points of headroom) |\n| Queue depth | 38 | 100 | Within limit |\n\nLatency is the problem. The error rate is close to its limit, so it is worth watching, but it is currently compliant.",
       "correctness": {
         "passed": true,
@@ -283,7 +283,7 @@
     {
       "framework": "ish_blackboard",
       "workload": "independent_signal_fanout",
-      "trace_path": "<repo-root>/independent_tool_fanout/results/traces/20270102T063848.862399Z-ccdb1660/ish_blackboard-independent_signal_fanout.json.gz",
+      "trace_path": "<repo-root>/independent_tool_fanout/results/claude-haiku-5-5/traces/20270102T063848.862399Z-ccdb1660/ish_blackboard-independent_signal_fanout.json.gz",
       "answer": "The payments service is **unhealthy on latency**. One of the three measurements exceeds its limit.\n\n| Signal | Measured | Limit | Status |\n|---|---|---|---|\n| p99 latency | 842 ms | 500 ms | **Exceeds limit** (about 68% over) |\n| Error rate | 1.7% | 2.0% | Within limit (0.3 points of headroom) |\n| Queue depth | 38 | 100 | Within limit |\n\nThe error rate is close to its limit, so it is worth watching. The latency breach is the main concern.",
       "correctness": {
         "passed": true,

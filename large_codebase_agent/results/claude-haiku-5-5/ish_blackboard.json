@@ -24,7 +24,7 @@
     {
       "framework": "ish_blackboard",
       "repetition": 1,
-      "trace_path": "<repo-root>/large_codebase_agent/results/traces/20270102T063155.209404Z-574adcb7/ish_blackboard-rep-1.json.gz",
+      "trace_path": "<repo-root>/large_codebase_agent/results/claude-haiku-5-5/traces/20270102T063155.209404Z-574adcb7/ish_blackboard-rep-1.json.gz",
       "correct": true,
       "tests_passed": true,
       "agent_ran_tests": true,
@@ -48,7 +48,7 @@
     {
       "framework": "ish_blackboard",
       "repetition": 2,
-      "trace_path": "<repo-root>/large_codebase_agent/results/traces/20270102T063229.330741Z-acac6eed/ish_blackboard-rep-2.json.gz",
+      "trace_path": "<repo-root>/large_codebase_agent/results/claude-haiku-5-5/traces/20270102T063229.330741Z-acac6eed/ish_blackboard-rep-2.json.gz",
       "correct": true,
       "tests_passed": true,
       "agent_ran_tests": true,
@@ -72,7 +72,7 @@
     {
       "framework": "ish_blackboard",
       "repetition": 3,
-      "trace_path": "<repo-root>/large_codebase_agent/results/traces/20270102T063309.838213Z-80103dc3/ish_blackboard-rep-3.json.gz",
+      "trace_path": "<repo-root>/large_codebase_agent/results/claude-haiku-5-5/traces/20270102T063309.838213Z-80103dc3/ish_blackboard-rep-3.json.gz",
       "correct": true,
       "tests_passed": true,
       "agent_ran_tests": true,
@@ -96,7 +96,7 @@
     {
       "framework": "ish_blackboard",
       "repetition": 4,
-      "trace_path": "<repo-root>/large_codebase_agent/results/traces/20270102T063327.215269Z-b7837287/ish_blackboard-rep-4.json.gz",
+      "trace_path": "<repo-root>/large_codebase_agent/results/claude-haiku-5-5/traces/20270102T063327.215269Z-b7837287/ish_blackboard-rep-4.json.gz",
       "correct": true,
       "tests_passed": true,
       "agent_ran_tests": true,
