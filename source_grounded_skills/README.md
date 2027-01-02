@@ -10,11 +10,11 @@ Retrieve relevant skills, ignore decoys, and ground answers in skill files.
 
 DeepAgents receives the shared skill catalog through `create_deep_agent(skills=...)` and its native skills middleware. The benchmark does not add custom skill-list or skill-read tools to DeepAgents; its filesystem backend is rooted at a per-run copy of the same fixture catalog for isolation. The callbacks that record skill reads are measurement only.
 
-ISH is installed separately from PyPI as `ish-harness==0.2.1` (import name `ish`; the pre-release `ish` 0.1.0 must not be installed):
+ISH is installed separately from PyPI as `ish-harness==0.2.3` (import name `ish`; the pre-release `ish` 0.1.0 must not be installed):
 
 ```sh
 uv sync --frozen --python 3.13
-uv pip install --python .venv/bin/python ish-harness==0.2.1
+uv pip install --python .venv/bin/python ish-harness==0.2.3
 ```
 
 Configure `AZURE_AI_ENDPOINT`, `AZURE_AI_KEY`, and `AZURE_AI_MODEL` in this module's `.env` or the process environment. To load the repository root `.env` explicitly, run `uv run --no-sync --env-file ../../.env python run.py`; with a module `.env` or exported variables, use `uv run --no-sync python run.py`. Results are written under `results/`.

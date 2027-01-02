@@ -27,7 +27,7 @@ environment before running:
 
 ```sh
 uv sync --frozen --python 3.12
-uv pip install --python .venv/bin/python ish-harness==0.2.1
+uv pip install --python .venv/bin/python ish-harness==0.2.3
 TAU2_DATA_DIR=/path/to/tau2-bench/data uv run --no-sync --python 3.12 --env-file ../../.env python run.py
 ```
 

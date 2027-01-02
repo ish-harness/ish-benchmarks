@@ -8,11 +8,11 @@ Compare native dependency workflows with identical task prompts and fixtures.
 
 All workflows use the same model endpoint, medium reasoning effort, omitted temperature, 1,024-token output ceiling, zero retries, 180-second request timeout, and nine-call ceiling per workflow. The workflow structures remain framework-native; stage task text is supplied as user input and each adapter receives the exact shared system instruction.
 
-ISH is installed separately from PyPI as `ish-harness==0.2.1` (import name `ish`; the pre-release `ish` 0.1.0 must not be installed):
+ISH is installed separately from PyPI as `ish-harness==0.2.3` (import name `ish`; the pre-release `ish` 0.1.0 must not be installed):
 
 ```sh
 uv sync --frozen --python 3.13
-uv pip install --python .venv/bin/python ish-harness==0.2.1
+uv pip install --python .venv/bin/python ish-harness==0.2.3
 ```
 
 Configure `AZURE_AI_ENDPOINT`, `AZURE_AI_KEY`, and `AZURE_AI_MODEL` in this module's `.env` or the process environment. To load the repository root `.env` explicitly, run `uv run --no-sync --env-file ../../.env python run.py`; with a module `.env` or exported variables, use `uv run --no-sync python run.py`. Results are written under `results/`.

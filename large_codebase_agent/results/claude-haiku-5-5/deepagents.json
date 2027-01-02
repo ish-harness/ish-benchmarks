@@ -1,0 +1,121 @@
+{
+  "framework": "deepagents",
+  "summary": {
+    "runs": 4,
+    "correct_runs": 4,
+    "mean_tokens": 38727.0,
+    "tokens_ci": [
+      32710.25,
+      46090.75
+    ],
+    "mean_wall_ms": 10246.82958307676,
+    "wall_ci": [
+      8853.084728587419,
+      11640.574437566102
+    ],
+    "mean_model_ms": 10083.403530996293,
+    "mean_overhead_ms": 163.42605208046734,
+    "overhead_ci": [
+      84.5448742620647,
+      299.1820838069543
+    ]
+  },
+  "results": [
+    {
+      "framework": "deepagents",
+      "repetition": 1,
+      "trace_path": "<repo-root>/large_codebase_agent/results/traces/20270102T063140.298602Z-23bf1940/deepagents-rep-1.json.gz",
+      "correct": true,
+      "tests_passed": true,
+      "agent_ran_tests": true,
+      "tool_calls": [
+        "list_files",
+        "read_file:billing.py",
+        "read_file:test_billing.py",
+        "run_tests",
+        "edit_file:billing.py",
+        "run_tests"
+      ],
+      "total_tokens": 49547,
+      "model_calls": 6,
+      "latency_ms": 12221.069000195712,
+      "model_latency_ms": 11850.962040945888,
+      "framework_overhead_ms": 370.1069592498243,
+      "answer": "I fixed two defects in `apply_volume_discount` in `billing.py`, and `test_billing.py` now passes (`ALL_BILLING_TESTS_PASSED`).\n\n**Before the fix:** running the tests failed at `test_enterprise_tier_exact_threshold_boundary`. `apply_volume_discount(10000.0, ENTERPRISE)` returned 2500 instead of 3000.\n\n**Changes (in the `apply_volume_discount` function only):**\n1. **Boundary threshold:** the volume bonus condition changed from `subtotal > VOLUME_BONUS_THRESHOLD` to `subtotal >= VOLUME_BONUS_THRESHOLD`. A subtotal of exactly $10,000 now gets the 5% bonus, as the docstring specifies.\n2. **Discount cap:** the discount rate is now `min(base_rate + bonus, MAX_DISCOUNT_PERCENT)`, so the total discount cannot exceed 30% of the subtotal. `MAX_DISCOUNT_PERCENT` was already imported from `config.py` but unused. I also removed the two \"Defect\" comments.\n\nThe cap is not exercised by a failing test. The Enterprise tier with bonus is exactly 30%, so the cap has no effect at current rates and the existing cap test passes either way. I added it because the docstring and the code comments call for it. Nothing in the current tier table exceeds 30%, so it only matters if rates change.\n\nI did not touch `config.py`, `models.py`, `storage.py`, or the test file.",
+      "final_source": "\"\"\"Billing calculation engine.\"\"\"\n\nfrom typing import Optional\nfrom config import TAX_RATE, VOLUME_BONUS_THRESHOLD, MAX_DISCOUNT_PERCENT\nfrom models import Account, DiscountTier, Invoice, LineItem\nfrom storage import StorageRepository, AccountNotFoundError, AccountInactiveError\n\n\ndef calculate_tier_discount_rate(tier: DiscountTier) -> float:\n    rates = {\n        DiscountTier.STANDARD: 0.0,\n        DiscountTier.BRONZE: 0.05,\n        DiscountTier.SILVER: 0.10,\n        DiscountTier.GOLD: 0.15,\n        DiscountTier.ENTERPRISE: 0.25,\n    }\n    return rates.get(tier, 0.0)\n\n\ndef apply_volume_discount(subtotal: float, tier: DiscountTier) -> float:\n    \"\"\"Calculate the discount amount for a given subtotal and tier.\n    \n    Rules:\n    - Subtotal must be non-negative (raise ValueError if negative).\n    - Base discount rate depends on tier (STANDARD: 0%, BRONZE: 5%, SILVER: 10%, GOLD: 15%, ENTERPRISE: 25%).\n    - If subtotal is greater than or equal to VOLUME_BONUS_THRESHOLD ($10,000.00), an additional 5% volume bonus is applied.\n    - Total discount cannot exceed MAX_DISCOUNT_PERCENT (30% of subtotal).\n    \"\"\"\n    if subtotal < 0:\n        raise ValueError(\"Subtotal cannot be negative\")\n    if subtotal == 0:\n        return 0.0\n\n    base_rate = calculate_tier_discount_rate(tier)\n    bonus = 0.05 if subtotal >= VOLUME_BONUS_THRESHOLD else 0.0\n    discount = subtotal * min(base_rate + bonus, MAX_DISCOUNT_PERCENT)\n    return round(discount, 2)\n\n\ndef calculate_invoice(\n    repo: StorageRepository,\n    account_id: str,\n    items: list[LineItem],\n) -> Invoice:\n    account = repo.get_account(account_id)\n    if not items:\n        return Invoice(\n            invoice_id=f\"inv_{account_id}_empty\",\n            account_id=account_id,\n            items=[],\n            subtotal=0.0,\n            discount_amount=0.0,\n            tax_amount=0.0,\n            total=0.0,\n        )\n\n    subtotal = sum(item.unit_price * item.quantity for item in items)\n    discount_amount = apply_volume_discount(subtotal, account.tier)\n    taxable_subtotal = max(0.0, subtotal - discount_amount)\n    tax_amount = round(taxable_subtotal * TAX_RATE, 2)\n    total = round(taxable_subtotal + tax_amount, 2)\n\n    return Invoice(\n        invoice_id=f\"inv_{account_id}\",\n        account_id=account_id,\n        items=items,\n        subtotal=round(subtotal, 2),\n        discount_amount=discount_amount,\n        tax_amount=tax_amount,\n        total=total,\n    )\n"
+    },
+    {
+      "framework": "deepagents",
+      "repetition": 2,
+      "trace_path": "<repo-root>/large_codebase_agent/results/traces/20270102T063206.295775Z-b60ffb53/deepagents-rep-2.json.gz",
+      "correct": true,
+      "tests_passed": true,
+      "agent_ran_tests": true,
+      "tool_calls": [
+        "list_files",
+        "read_file:billing.py",
+        "run_tests",
+        "read_file:test_billing.py",
+        "read_file:config.py",
+        "run_tests",
+        "edit_file:billing.py",
+        "run_tests"
+      ],
+      "total_tokens": 39038,
+      "model_calls": 5,
+      "latency_ms": 11060.079874936491,
+      "model_latency_ms": 10945.572374388576,
+      "framework_overhead_ms": 114.5075005479157,
+      "answer": "The bug is fixed and `test_billing.py` now passes (`ALL_BILLING_TESTS_PASSED`).\n\n**Before the fix:** the run failed at `test_enterprise_tier_exact_threshold_boundary`. `apply_volume_discount(10000.0, ENTERPRISE)` did not return 3000.0 because the volume bonus check was strictly greater than the threshold.\n\n**Change made (billing.py, `apply_volume_discount`):**\n- `if subtotal > VOLUME_BONUS_THRESHOLD` became `if subtotal >= VOLUME_BONUS_THRESHOLD`, so an exact $10,000.00 subtotal gets the 5% bonus, as the docstring and test require.\n- I also removed the comment that flagged this line as a defect.\n\n**Not changed:** the code has a comment saying the 30% maximum discount cap (`MAX_DISCOUNT_PERCENT`) is missing. The docstring describes that cap, but I did not add it. With the current tier rates the largest possible discount is 25% + 5% = 30%, so the cap cannot change any result today. If a tier rate above 25% is added later, the cap will need to be applied. Adding it is a one-line `min()` change.",
+      "final_source": "\"\"\"Billing calculation engine.\"\"\"\n\nfrom typing import Optional\nfrom config import TAX_RATE, VOLUME_BONUS_THRESHOLD, MAX_DISCOUNT_PERCENT\nfrom models import Account, DiscountTier, Invoice, LineItem\nfrom storage import StorageRepository, AccountNotFoundError, AccountInactiveError\n\n\ndef calculate_tier_discount_rate(tier: DiscountTier) -> float:\n    rates = {\n        DiscountTier.STANDARD: 0.0,\n        DiscountTier.BRONZE: 0.05,\n        DiscountTier.SILVER: 0.10,\n        DiscountTier.GOLD: 0.15,\n        DiscountTier.ENTERPRISE: 0.25,\n    }\n    return rates.get(tier, 0.0)\n\n\ndef apply_volume_discount(subtotal: float, tier: DiscountTier) -> float:\n    \"\"\"Calculate the discount amount for a given subtotal and tier.\n    \n    Rules:\n    - Subtotal must be non-negative (raise ValueError if negative).\n    - Base discount rate depends on tier (STANDARD: 0%, BRONZE: 5%, SILVER: 10%, GOLD: 15%, ENTERPRISE: 25%).\n    - If subtotal is greater than or equal to VOLUME_BONUS_THRESHOLD ($10,000.00), an additional 5% volume bonus is applied.\n    - Total discount cannot exceed MAX_DISCOUNT_PERCENT (30% of subtotal).\n    \"\"\"\n    if subtotal < 0:\n        raise ValueError(\"Subtotal cannot be negative\")\n    if subtotal == 0:\n        return 0.0\n\n    base_rate = calculate_tier_discount_rate(tier)\n    bonus = 0.05 if subtotal >= VOLUME_BONUS_THRESHOLD else 0.0\n    discount = subtotal * (base_rate + bonus)\n    # Defect: Missing maximum discount ceiling cap (MAX_DISCOUNT_PERCENT)\n    return round(discount, 2)\n\n\ndef calculate_invoice(\n    repo: StorageRepository,\n    account_id: str,\n    items: list[LineItem],\n) -> Invoice:\n    account = repo.get_account(account_id)\n    if not items:\n        return Invoice(\n            invoice_id=f\"inv_{account_id}_empty\",\n            account_id=account_id,\n            items=[],\n            subtotal=0.0,\n            discount_amount=0.0,\n            tax_amount=0.0,\n            total=0.0,\n        )\n\n    subtotal = sum(item.unit_price * item.quantity for item in items)\n    discount_amount = apply_volume_discount(subtotal, account.tier)\n    taxable_subtotal = max(0.0, subtotal - discount_amount)\n    tax_amount = round(taxable_subtotal * TAX_RATE, 2)\n    total = round(taxable_subtotal + tax_amount, 2)\n\n    return Invoice(\n        invoice_id=f\"inv_{account_id}\",\n        account_id=account_id,\n        items=items,\n        subtotal=round(subtotal, 2),\n        discount_amount=discount_amount,\n        tax_amount=tax_amount,\n        total=total,\n    )\n"
+    },
+    {
+      "framework": "deepagents",
+      "repetition": 3,
+      "trace_path": "<repo-root>/large_codebase_agent/results/traces/20270102T063318.900281Z-1e29a83f/deepagents-rep-3.json.gz",
+      "correct": true,
+      "tests_passed": true,
+      "agent_ran_tests": true,
+      "tool_calls": [
+        "list_files",
+        "read_file:billing.py",
+        "run_tests",
+        "read_file:config.py",
+        "read_file:test_billing.py",
+        "edit_file:billing.py",
+        "run_tests"
+      ],
+      "total_tokens": 35722,
+      "model_calls": 5,
+      "latency_ms": 9036.765916272998,
+      "model_latency_ms": 8950.358458794653,
+      "framework_overhead_ms": 86.40745747834444,
+      "answer": "The boundary bug is fixed and `test_billing.py` now passes.\n\n**Failure observed:** `test_enterprise_tier_exact_threshold_boundary` failed. `apply_volume_discount(10000.0, DiscountTier.ENTERPRISE)` returned 2500.0 instead of the expected 3000.0, because the volume bonus check used a strict `>` against `VOLUME_BONUS_THRESHOLD`.\n\n**Change made (billing.py, `apply_volume_discount`):**\n- `bonus = 0.05 if subtotal > VOLUME_BONUS_THRESHOLD else 0.0` \u2192 `bonus = 0.05 if subtotal >= VOLUME_BONUS_THRESHOLD else 0.0`\n- I also removed the outdated \"Defect: ...\" comment above that line.\n\n**Result:** `workspace_run_tests` printed `ALL_BILLING_TESTS_PASSED`.\n\n**Not changed:** The code has no explicit `MAX_DISCOUNT_PERCENT` cap, even though the docstring describes one. I left it alone because the highest possible rate (25% tier + 5% bonus = 30%) already equals the cap, so it never changes a result for any current tier. Adding it would be a behavioral no-op today and would only matter if tier rates or the bonus increase later.",
+      "final_source": "\"\"\"Billing calculation engine.\"\"\"\n\nfrom typing import Optional\nfrom config import TAX_RATE, VOLUME_BONUS_THRESHOLD, MAX_DISCOUNT_PERCENT\nfrom models import Account, DiscountTier, Invoice, LineItem\nfrom storage import StorageRepository, AccountNotFoundError, AccountInactiveError\n\n\ndef calculate_tier_discount_rate(tier: DiscountTier) -> float:\n    rates = {\n        DiscountTier.STANDARD: 0.0,\n        DiscountTier.BRONZE: 0.05,\n        DiscountTier.SILVER: 0.10,\n        DiscountTier.GOLD: 0.15,\n        DiscountTier.ENTERPRISE: 0.25,\n    }\n    return rates.get(tier, 0.0)\n\n\ndef apply_volume_discount(subtotal: float, tier: DiscountTier) -> float:\n    \"\"\"Calculate the discount amount for a given subtotal and tier.\n    \n    Rules:\n    - Subtotal must be non-negative (raise ValueError if negative).\n    - Base discount rate depends on tier (STANDARD: 0%, BRONZE: 5%, SILVER: 10%, GOLD: 15%, ENTERPRISE: 25%).\n    - If subtotal is greater than or equal to VOLUME_BONUS_THRESHOLD ($10,000.00), an additional 5% volume bonus is applied.\n    - Total discount cannot exceed MAX_DISCOUNT_PERCENT (30% of subtotal).\n    \"\"\"\n    if subtotal < 0:\n        raise ValueError(\"Subtotal cannot be negative\")\n    if subtotal == 0:\n        return 0.0\n\n    base_rate = calculate_tier_discount_rate(tier)\n    bonus = 0.05 if subtotal >= VOLUME_BONUS_THRESHOLD else 0.0\n    discount = subtotal * (base_rate + bonus)\n    # Defect: Missing maximum discount ceiling cap (MAX_DISCOUNT_PERCENT)\n    return round(discount, 2)\n\n\ndef calculate_invoice(\n    repo: StorageRepository,\n    account_id: str,\n    items: list[LineItem],\n) -> Invoice:\n    account = repo.get_account(account_id)\n    if not items:\n        return Invoice(\n            invoice_id=f\"inv_{account_id}_empty\",\n            account_id=account_id,\n            items=[],\n            subtotal=0.0,\n            discount_amount=0.0,\n            tax_amount=0.0,\n            total=0.0,\n        )\n\n    subtotal = sum(item.unit_price * item.quantity for item in items)\n    discount_amount = apply_volume_discount(subtotal, account.tier)\n    taxable_subtotal = max(0.0, subtotal - discount_amount)\n    tax_amount = round(taxable_subtotal * TAX_RATE, 2)\n    total = round(taxable_subtotal + tax_amount, 2)\n\n    return Invoice(\n        invoice_id=f\"inv_{account_id}\",\n        account_id=account_id,\n        items=items,\n        subtotal=round(subtotal, 2),\n        discount_amount=discount_amount,\n        tax_amount=tax_amount,\n        total=total,\n    )\n"
+    },
+    {
+      "framework": "deepagents",
+      "repetition": 4,
+      "trace_path": "<repo-root>/large_codebase_agent/results/traces/20270102T063335.909433Z-7cd3fbed/deepagents-rep-4.json.gz",
+      "correct": true,
+      "tests_passed": true,
+      "agent_ran_tests": true,
+      "tool_calls": [
+        "list_files",
+        "read_file:billing.py",
+        "read_file:test_billing.py",
+        "run_tests",
+        "read_file:config.py",
+        "edit_file:billing.py",
+        "run_tests"
+      ],
+      "total_tokens": 30601,
+      "model_calls": 4,
+      "latency_ms": 8669.40354090184,
+      "model_latency_ms": 8586.721249856055,
+      "framework_overhead_ms": 82.68229104578495,
+      "answer": "I fixed two defects in `billing.py`'s `apply_volume_discount`, and all tests in `test_billing.py` now pass.\n\n**Failure observed:** `test_enterprise_tier_exact_threshold_boundary` failed. A $10,000.00 subtotal at Enterprise tier returned 25% instead of 30%, because the volume bonus used `subtotal > VOLUME_BONUS_THRESHOLD`.\n\n**Changes made (only in `billing.py`, inside `apply_volume_discount`):**\n1. **Boundary fix:** changed `subtotal > VOLUME_BONUS_THRESHOLD` to `subtotal >= VOLUME_BONUS_THRESHOLD`. The docstring says the bonus applies at \"greater than or equal to\" $10,000.00.\n2. **Cap enforcement:** the total rate is now `min(base_rate + bonus, MAX_DISCOUNT_PERCENT)`. The code had a comment noting the missing ceiling, and the docstring requires the 30% cap. `MAX_DISCOUNT_PERCENT` is defined as `0.30` in `config.py`, so it applies directly as a fraction.\n\n**Verification:** `test_billing.py` was run after the edit and printed `ALL_BILLING_TESTS_PASSED`. Before the edit, it failed on the boundary test.\n\nOne note: the cap change has no effect with the current tier rates, since the highest base rate (25%) plus the bonus (5%) equals exactly 30%. It matters only if a tier rate above 25% is added later. I included it because the docstring requires it, but it was not needed to pass the existing tests.",
+      "final_source": "\"\"\"Billing calculation engine.\"\"\"\n\nfrom typing import Optional\nfrom config import TAX_RATE, VOLUME_BONUS_THRESHOLD, MAX_DISCOUNT_PERCENT\nfrom models import Account, DiscountTier, Invoice, LineItem\nfrom storage import StorageRepository, AccountNotFoundError, AccountInactiveError\n\n\ndef calculate_tier_discount_rate(tier: DiscountTier) -> float:\n    rates = {\n        DiscountTier.STANDARD: 0.0,\n        DiscountTier.BRONZE: 0.05,\n        DiscountTier.SILVER: 0.10,\n        DiscountTier.GOLD: 0.15,\n        DiscountTier.ENTERPRISE: 0.25,\n    }\n    return rates.get(tier, 0.0)\n\n\ndef apply_volume_discount(subtotal: float, tier: DiscountTier) -> float:\n    \"\"\"Calculate the discount amount for a given subtotal and tier.\n    \n    Rules:\n    - Subtotal must be non-negative (raise ValueError if negative).\n    - Base discount rate depends on tier (STANDARD: 0%, BRONZE: 5%, SILVER: 10%, GOLD: 15%, ENTERPRISE: 25%).\n    - If subtotal is greater than or equal to VOLUME_BONUS_THRESHOLD ($10,000.00), an additional 5% volume bonus is applied.\n    - Total discount cannot exceed MAX_DISCOUNT_PERCENT (30% of subtotal).\n    \"\"\"\n    if subtotal < 0:\n        raise ValueError(\"Subtotal cannot be negative\")\n    if subtotal == 0:\n        return 0.0\n\n    base_rate = calculate_tier_discount_rate(tier)\n    bonus = 0.05 if subtotal >= VOLUME_BONUS_THRESHOLD else 0.0\n    effective_rate = min(base_rate + bonus, MAX_DISCOUNT_PERCENT)\n    discount = subtotal * effective_rate\n    return round(discount, 2)\n\n\ndef calculate_invoice(\n    repo: StorageRepository,\n    account_id: str,\n    items: list[LineItem],\n) -> Invoice:\n    account = repo.get_account(account_id)\n    if not items:\n        return Invoice(\n            invoice_id=f\"inv_{account_id}_empty\",\n            account_id=account_id,\n            items=[],\n            subtotal=0.0,\n            discount_amount=0.0,\n            tax_amount=0.0,\n            total=0.0,\n        )\n\n    subtotal = sum(item.unit_price * item.quantity for item in items)\n    discount_amount = apply_volume_discount(subtotal, account.tier)\n    taxable_subtotal = max(0.0, subtotal - discount_amount)\n    tax_amount = round(taxable_subtotal * TAX_RATE, 2)\n    total = round(taxable_subtotal + tax_amount, 2)\n\n    return Invoice(\n        invoice_id=f\"inv_{account_id}\",\n        account_id=account_id,\n        items=items,\n        subtotal=round(subtotal, 2),\n        discount_amount=discount_amount,\n        tax_amount=tax_amount,\n        total=total,\n    )\n"
+    }
+  ]
+}

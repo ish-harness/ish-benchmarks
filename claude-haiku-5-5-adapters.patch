@@ -1,0 +1,964 @@
+diff --git a/coding_agent/deepagents_agent.py b/coding_agent/deepagents_agent.py
+index 0f582dd..d98576d 100644
+--- a/coding_agent/deepagents_agent.py
++++ b/coding_agent/deepagents_agent.py
+@@ -18,7 +18,7 @@ async def _execute_agent(
+     from deepagents import create_deep_agent
+     from deepagents.backends.filesystem import FilesystemBackend
+     from langchain_core.callbacks.base import BaseCallbackHandler
+-    from langchain_openai import ChatOpenAI
++    from langchain_anthropic import ChatAnthropic
+     # Each repetition gets a disposable source workspace and independent tests.
+ 
+     class Meter(BaseCallbackHandler):
+@@ -62,18 +62,7 @@ async def _execute_agent(
+                     )
+                     usage["model_calls"] += 1
+ 
+-    model = ChatOpenAI(
+-        model=model_name,
+-        base_url=endpoint,
+-        api_key=key,
+-        default_headers={"api-key": key},
+-        use_responses_api=True,
+-        store=False,
+-        **model_request_kwargs(model_name),
+-        max_tokens=MAX_OUTPUT_TOKENS,
+-        request_timeout=180.0,
+-        max_retries=0,
+-    )
++    model = ChatAnthropic(model=model_name, api_key=key, max_retries=0, default_request_timeout=180.0, max_tokens=MAX_OUTPUT_TOKENS)
+     agent = create_deep_agent(
+         model=model,
+         tools=h.functions(),
+diff --git a/coding_agent/google_adk_agent.py b/coding_agent/google_adk_agent.py
+index 47189f7..97a8921 100644
+--- a/coding_agent/google_adk_agent.py
++++ b/coding_agent/google_adk_agent.py
+@@ -16,24 +16,13 @@ async def _execute_agent(
+     usage: dict[str, Any],
+ ) -> str:
+     from google.adk.agents import Agent
+-    from google.adk.integrations.openai import OpenAIResponsesLlm
++    from google.adk.models.anthropic_llm import AnthropicLlm
+     from google.adk.runners import InMemoryRunner
+     from google.genai import types
+-    from openai import AsyncOpenAI
++    from anthropic import AsyncAnthropic
+ 
+-    client = AsyncOpenAI(
+-        api_key=key,
+-        base_url=endpoint,
+-        timeout=180.0,
+-        max_retries=0,
+-        default_headers={"api-key": key},
+-    )
+-    model = OpenAIResponsesLlm(
+-        model=model_name,
+-        client=client,
+-        reasoning={"effort": "medium"},
+-        store=False,
+-    )
++    client = AsyncAnthropic(api_key=key, timeout=180.0, max_retries=0)
++    model = AnthropicLlm(model=model_name, client=client)
+     original_generate = model.generate_content_async
+     model_call_count = 0
+     model_exchanges = []
+diff --git a/coding_agent/ish_agent.py b/coding_agent/ish_agent.py
+index 8061868..2d06ad9 100644
+--- a/coding_agent/ish_agent.py
++++ b/coding_agent/ish_agent.py
+@@ -43,7 +43,7 @@ async def _execute_agent(
+     agent = Agent(
+         name="coding_benchmark",
+         model_config=ModelConfig(
+-            provider=ProviderKind.OPENAI_RESPONSES,
++            provider=ProviderKind.ANTHROPIC,
+             name=model_name,
+             base_url=endpoint,
+             api_key=key,
+diff --git a/coding_agent/ish_blackboard_agent.py b/coding_agent/ish_blackboard_agent.py
+index 7ea5795..86a63fe 100644
+--- a/coding_agent/ish_blackboard_agent.py
++++ b/coding_agent/ish_blackboard_agent.py
+@@ -43,7 +43,7 @@ async def _execute_agent(
+     agent = Agent(
+         name="coding_benchmark",
+         model_config=ModelConfig(
+-            provider=ProviderKind.OPENAI_RESPONSES,
++            provider=ProviderKind.ANTHROPIC,
+             name=model_name,
+             base_url=endpoint,
+             api_key=key,
+diff --git a/coding_agent/langchain_react_agent.py b/coding_agent/langchain_react_agent.py
+index a12d728..6ca024c 100644
+--- a/coding_agent/langchain_react_agent.py
++++ b/coding_agent/langchain_react_agent.py
+@@ -18,7 +18,7 @@ async def _execute_agent(
+     from langchain.agents import create_agent
+     from langchain_core.callbacks.base import BaseCallbackHandler
+     from langchain_core.tools import StructuredTool
+-    from langchain_openai import ChatOpenAI
++    from langchain_anthropic import ChatAnthropic
+ 
+     class Meter(BaseCallbackHandler):
+         def __init__(self):
+@@ -61,18 +61,7 @@ async def _execute_agent(
+                     )
+                     usage["model_calls"] += 1
+ 
+-    model = ChatOpenAI(
+-        model=model_name,
+-        base_url=endpoint,
+-        api_key=key,
+-        default_headers={"api-key": key},
+-        use_responses_api=True,
+-        store=False,
+-        **model_request_kwargs(model_name),
+-        max_tokens=MAX_OUTPUT_TOKENS,
+-        request_timeout=180.0,
+-        max_retries=0,
+-    )
++    model = ChatAnthropic(model=model_name, api_key=key, max_retries=0, default_request_timeout=180.0, max_tokens=MAX_OUTPUT_TOKENS)
+     tools = [StructuredTool.from_function(f) for f in h.functions()]
+     agent = create_agent(model=model, tools=tools, system_prompt=SYSTEM)
+     meter = Meter()
+diff --git a/independent_tool_fanout/deepagents_agent.py b/independent_tool_fanout/deepagents_agent.py
+index f887f6b..3911aec 100644
+--- a/independent_tool_fanout/deepagents_agent.py
++++ b/independent_tool_fanout/deepagents_agent.py
+@@ -15,7 +15,7 @@ async def _execute_agent(
+ ) -> str:
+     from deepagents import create_deep_agent
+     from langchain_core.callbacks.base import BaseCallbackHandler
+-    from langchain_openai import ChatOpenAI
++    from langchain_anthropic import ChatAnthropic
+ 
+     class Meter(BaseCallbackHandler):
+         def __init__(self):
+@@ -85,18 +85,7 @@ async def _execute_agent(
+                         usage.skill_sources.append(match.group(1))
+ 
+     meter = Meter()
+-    model = ChatOpenAI(
+-        model=model_name,
+-        base_url=endpoint,
+-        api_key=key,
+-        default_headers={"api-key": key},
+-        use_responses_api=True,
+-        store=False,
+-        **model_request_kwargs(model_name),
+-        max_tokens=MAX_OUTPUT_TOKENS,
+-        request_timeout=180.0,
+-        max_retries=0,
+-    )
++    model = ChatAnthropic(model=model_name, api_key=key, max_retries=0, default_request_timeout=180.0, max_tokens=MAX_OUTPUT_TOKENS)
+     tools = (
+         [fn for _, _, fn in _fixture_functions(workload, usage)]
+         if workload in TOOL_FIXTURES
+diff --git a/independent_tool_fanout/google_adk_agent.py b/independent_tool_fanout/google_adk_agent.py
+index fed0de4..54e68d3 100644
+--- a/independent_tool_fanout/google_adk_agent.py
++++ b/independent_tool_fanout/google_adk_agent.py
+@@ -14,27 +14,16 @@ async def _execute_agent(
+     workload: str, endpoint: str, key: str, model_name: str, usage: Usage
+ ) -> str:
+     from google.adk.agents import Agent
+-    from google.adk.integrations.openai import OpenAIResponsesLlm
++    from google.adk.models.anthropic_llm import AnthropicLlm
+     from google.adk.runners import InMemoryRunner
+     from google.adk.tools.skill_toolset import SkillDiscoveryMode, SkillToolset
+     from google.adk.skills import load_skill_from_dir
+-    from openai import AsyncOpenAI
++    from anthropic import AsyncAnthropic
+     from google.genai import types
+ 
+     started = time.perf_counter()
+-    client = AsyncOpenAI(
+-        api_key=key,
+-        base_url=endpoint,
+-        timeout=180.0,
+-        max_retries=0,
+-        default_headers={"api-key": key},
+-    )
+-    llm = OpenAIResponsesLlm(
+-        model=model_name,
+-        client=client,
+-        reasoning={"effort": "medium"},
+-        store=False,
+-    )
++    client = AsyncAnthropic(api_key=key, timeout=180.0, max_retries=0)
++    llm = AnthropicLlm(model=model_name, client=client)
+     instrument_adk_model(llm, usage)
+     tools: list[Any] = _adk_tools(workload, usage) if workload in TOOL_FIXTURES else []
+     seen_invocations: dict[str, int] = {}
+diff --git a/independent_tool_fanout/ish_agent.py b/independent_tool_fanout/ish_agent.py
+index 90b968e..66d4627 100644
+--- a/independent_tool_fanout/ish_agent.py
++++ b/independent_tool_fanout/ish_agent.py
+@@ -42,7 +42,7 @@ async def _execute_agent(
+ 
+     tools = _ish_tools(workload, usage)
+     model_config = ModelConfig(
+-        provider=ProviderKind.OPENAI_RESPONSES,
++        provider=ProviderKind.ANTHROPIC,
+         name=model_name,
+         base_url=endpoint,
+         api_key=key,
+diff --git a/independent_tool_fanout/ish_blackboard_agent.py b/independent_tool_fanout/ish_blackboard_agent.py
+index f408589..c67fed3 100644
+--- a/independent_tool_fanout/ish_blackboard_agent.py
++++ b/independent_tool_fanout/ish_blackboard_agent.py
+@@ -42,7 +42,7 @@ async def _execute_agent(
+ 
+     tools = _ish_tools(workload, usage)
+     model_config = ModelConfig(
+-        provider=ProviderKind.OPENAI_RESPONSES,
++        provider=ProviderKind.ANTHROPIC,
+         name=model_name,
+         base_url=endpoint,
+         api_key=key,
+diff --git a/independent_tool_fanout/langchain_react_agent.py b/independent_tool_fanout/langchain_react_agent.py
+index 5da4d45..b719836 100644
+--- a/independent_tool_fanout/langchain_react_agent.py
++++ b/independent_tool_fanout/langchain_react_agent.py
+@@ -15,7 +15,7 @@ async def _execute_agent(
+ ) -> str:
+     from langchain.agents import create_agent
+     from langchain_core.callbacks.base import BaseCallbackHandler
+-    from langchain_openai import ChatOpenAI
++    from langchain_anthropic import ChatAnthropic
+ 
+     started = time.perf_counter()
+ 
+@@ -69,18 +69,7 @@ async def _execute_agent(
+                     usage.add_model_call("agent", prompt_tokens, completion_tokens)
+ 
+     meter = Meter()
+-    model = ChatOpenAI(
+-        model=model_name,
+-        base_url=endpoint,
+-        api_key=key,
+-        default_headers={"api-key": key},
+-        use_responses_api=True,
+-        store=False,
+-        **model_request_kwargs(model_name),
+-        max_tokens=MAX_OUTPUT_TOKENS,
+-        request_timeout=180.0,
+-        max_retries=0,
+-    )
++    model = ChatAnthropic(model=model_name, api_key=key, max_retries=0, default_request_timeout=180.0, max_tokens=MAX_OUTPUT_TOKENS)
+     tools = _language_tools(workload, usage) if workload in TOOL_FIXTURES else []
+     if workload == "progressive_skills":
+         tools = _langgraph_skill_tools(usage)
+diff --git a/large_codebase_agent/deepagents_agent.py b/large_codebase_agent/deepagents_agent.py
+index 05d7375..6fd10c3 100644
+--- a/large_codebase_agent/deepagents_agent.py
++++ b/large_codebase_agent/deepagents_agent.py
+@@ -25,7 +25,7 @@ async def _execute_agent(
+     from deepagents import create_deep_agent
+     from deepagents.backends.filesystem import FilesystemBackend
+     from langchain_core.callbacks.base import BaseCallbackHandler
+-    from langchain_openai import ChatOpenAI
++    from langchain_anthropic import ChatAnthropic
+ 
+     class Meter(BaseCallbackHandler):
+         def _start(self, **kwargs: Any) -> None:
+@@ -58,18 +58,7 @@ async def _execute_agent(
+                     usage["total_tokens"] += int(meta.get("input_tokens", 0)) + int(meta.get("output_tokens", 0))
+                     usage["model_calls"] += 1
+ 
+-    model = ChatOpenAI(
+-        model=model_name,
+-        base_url=endpoint,
+-        api_key=key,
+-        default_headers={"api-key": key},
+-        use_responses_api=True,
+-        store=False,
+-        **model_request_kwargs(model_name),
+-        max_tokens=MAX_OUTPUT_TOKENS,
+-        request_timeout=180.0,
+-        max_retries=0,
+-    )
++    model = ChatAnthropic(model=model_name, api_key=key, max_retries=0, default_request_timeout=180.0, max_tokens=MAX_OUTPUT_TOKENS)
+     agent = create_deep_agent(
+         model=model,
+         tools=h.functions(),
+diff --git a/large_codebase_agent/google_adk_agent.py b/large_codebase_agent/google_adk_agent.py
+index 41fc0ce..4abbb18 100644
+--- a/large_codebase_agent/google_adk_agent.py
++++ b/large_codebase_agent/google_adk_agent.py
+@@ -30,24 +30,13 @@ async def _execute_agent(
+     usage: dict[str, Any],
+ ) -> str:
+     from google.adk.agents import Agent
+-    from google.adk.integrations.openai import OpenAIResponsesLlm
++    from google.adk.models.anthropic_llm import AnthropicLlm
+     from google.adk.runners import InMemoryRunner
+     from google.genai import types
+-    from openai import AsyncOpenAI
++    from anthropic import AsyncAnthropic
+ 
+-    client = AsyncOpenAI(
+-        api_key=key,
+-        base_url=endpoint,
+-        timeout=180.0,
+-        max_retries=0,
+-        default_headers={"api-key": key},
+-    )
+-    model = OpenAIResponsesLlm(
+-        model=model_name,
+-        client=client,
+-        reasoning={"effort": "medium"},
+-        store=False,
+-    )
++    client = AsyncAnthropic(api_key=key, timeout=180.0, max_retries=0)
++    model = AnthropicLlm(model=model_name, client=client)
+     original_generate = model.generate_content_async
+     model_call_count = 0
+     model_exchanges = []
+diff --git a/large_codebase_agent/ish_agent.py b/large_codebase_agent/ish_agent.py
+index 5422be0..8772ce8 100644
+--- a/large_codebase_agent/ish_agent.py
++++ b/large_codebase_agent/ish_agent.py
+@@ -43,7 +43,7 @@ async def _execute_agent(
+     agent = Agent(
+         name="coding_benchmark",
+         model_config=ModelConfig(
+-            provider=ProviderKind.OPENAI_RESPONSES,
++            provider=ProviderKind.ANTHROPIC,
+             name=model_name,
+             base_url=endpoint,
+             api_key=key,
+diff --git a/large_codebase_agent/ish_blackboard_agent.py b/large_codebase_agent/ish_blackboard_agent.py
+index db5ca57..f5e4522 100644
+--- a/large_codebase_agent/ish_blackboard_agent.py
++++ b/large_codebase_agent/ish_blackboard_agent.py
+@@ -47,7 +47,7 @@ async def _execute_agent(
+     agent = Agent(
+         name="coding_benchmark",
+         model_config=ModelConfig(
+-            provider=ProviderKind.OPENAI_RESPONSES,
++            provider=ProviderKind.ANTHROPIC,
+             name=model_name,
+             base_url=endpoint,
+             api_key=key,
+diff --git a/large_codebase_agent/langchain_react_agent.py b/large_codebase_agent/langchain_react_agent.py
+index f6d0e3e..d849005 100644
+--- a/large_codebase_agent/langchain_react_agent.py
++++ b/large_codebase_agent/langchain_react_agent.py
+@@ -25,7 +25,7 @@ async def _execute_agent(
+     from langchain.agents import create_agent
+     from langchain_core.callbacks.base import BaseCallbackHandler
+     from langchain_core.tools import StructuredTool
+-    from langchain_openai import ChatOpenAI
++    from langchain_anthropic import ChatAnthropic
+ 
+     class Meter(BaseCallbackHandler):
+         def _start(self, **kwargs: Any) -> None:
+@@ -58,18 +58,7 @@ async def _execute_agent(
+                     usage["total_tokens"] += int(meta.get("input_tokens", 0)) + int(meta.get("output_tokens", 0))
+                     usage["model_calls"] += 1
+ 
+-    model = ChatOpenAI(
+-        model=model_name,
+-        base_url=endpoint,
+-        api_key=key,
+-        default_headers={"api-key": key},
+-        use_responses_api=True,
+-        store=False,
+-        **model_request_kwargs(model_name),
+-        max_tokens=MAX_OUTPUT_TOKENS,
+-        request_timeout=180.0,
+-        max_retries=0,
+-    )
++    model = ChatAnthropic(model=model_name, api_key=key, max_retries=0, default_request_timeout=180.0, max_tokens=MAX_OUTPUT_TOKENS)
+     tools = [StructuredTool.from_function(f) for f in h.functions()]
+     agent = create_agent(model=model, tools=tools, system_prompt=SYSTEM)
+     result = await agent.ainvoke(
+diff --git a/longbench/deepagents_agent.py b/longbench/deepagents_agent.py
+index bfb47b2..01d2a93 100644
+--- a/longbench/deepagents_agent.py
++++ b/longbench/deepagents_agent.py
+@@ -22,7 +22,7 @@ async def execute_task(
+ ) -> str:
+     from deepagents import create_deep_agent
+     from langchain_core.callbacks.base import BaseCallbackHandler
+-    from langchain_openai import ChatOpenAI
++    from langchain_anthropic import ChatAnthropic
+ 
+     trace_enabled = bool(usage.get("capture_trace_enabled"))
+ 
+@@ -105,17 +105,7 @@ async def execute_task(
+                     "error": str(error),
+                 })
+ 
+-    model = ChatOpenAI(
+-        model=model_name,
+-        base_url=endpoint,
+-        api_key=key,
+-        default_headers={"api-key": key},
+-        reasoning={"effort": "medium"},
+-        use_responses_api=True,
+-        store=False,
+-        request_timeout=180.0,
+-        max_retries=3,
+-    )
++    model = ChatAnthropic(model=model_name, api_key=key, max_retries=3, default_request_timeout=180.0)
+     agent = create_deep_agent(model=model, tools=tools_list, system_prompt=system_instruction)
+     meter = Meter()
+     trace_capture = None
+diff --git a/longbench/google_adk_agent.py b/longbench/google_adk_agent.py
+index a1c3481..c606a77 100644
+--- a/longbench/google_adk_agent.py
++++ b/longbench/google_adk_agent.py
+@@ -21,24 +21,13 @@ async def execute_task(
+     usage: dict[str, Any],
+ ) -> str:
+     from google.adk.agents import Agent
+-    from google.adk.integrations.openai import OpenAIResponsesLlm
++    from google.adk.models.anthropic_llm import AnthropicLlm
+     from google.adk.agents.run_config import RunConfig
+     from google.adk.runners import InMemoryRunner
+-    from openai import AsyncOpenAI
++    from anthropic import AsyncAnthropic
+ 
+-    client = AsyncOpenAI(
+-        api_key=key,
+-        base_url=endpoint,
+-        timeout=180.0,
+-        max_retries=3,
+-        default_headers={"api-key": key},
+-    )
+-    model = OpenAIResponsesLlm(
+-        model=model_name,
+-        client=client,
+-        reasoning={"effort": "medium"},
+-        store=False,
+-    )
++    client = AsyncAnthropic(api_key=key, timeout=180.0, max_retries=3)
++    model = AnthropicLlm(model=model_name, client=client)
+     original_generate = model.generate_content_async
+     trace_enabled = bool(usage.get("capture_trace_enabled"))
+     model_exchanges: list[dict[str, Any]] = []
+diff --git a/longbench/ish_agent.py b/longbench/ish_agent.py
+index 98bc796..4443e40 100644
+--- a/longbench/ish_agent.py
++++ b/longbench/ish_agent.py
+@@ -59,7 +59,7 @@ async def execute_task(
+         instructions=system_instruction,
+         max_turns=max_model_calls,
+         model_config=ModelConfig(
+-            provider=ProviderKind.OPENAI_RESPONSES,
++            provider=ProviderKind.ANTHROPIC,
+             name=model_name,
+             base_url=endpoint,
+             api_key=key,
+diff --git a/longbench/ish_blackboard_agent.py b/longbench/ish_blackboard_agent.py
+index 6e1a856..dd5ff35 100644
+--- a/longbench/ish_blackboard_agent.py
++++ b/longbench/ish_blackboard_agent.py
+@@ -62,7 +62,7 @@ async def execute_task(
+             max_turns=max_model_calls,
+             context=context,
+             model_config=ModelConfig(
+-                provider=ProviderKind.OPENAI_RESPONSES,
++                provider=ProviderKind.ANTHROPIC,
+                 name=model_name,
+                 base_url=endpoint,
+                 api_key=key,
+diff --git a/longbench/langchain_react_agent.py b/longbench/langchain_react_agent.py
+index 044b40c..c59f3e9 100644
+--- a/longbench/langchain_react_agent.py
++++ b/longbench/langchain_react_agent.py
+@@ -23,7 +23,7 @@ async def execute_task(
+     from langchain.agents import create_agent
+     from langchain_core.callbacks.base import BaseCallbackHandler
+     from langchain_core.tools import StructuredTool
+-    from langchain_openai import ChatOpenAI
++    from langchain_anthropic import ChatAnthropic
+ 
+     trace_enabled = bool(usage.get("capture_trace_enabled"))
+ 
+@@ -106,17 +106,7 @@ async def execute_task(
+                     "error": str(error),
+                 })
+ 
+-    model = ChatOpenAI(
+-        model=model_name,
+-        base_url=endpoint,
+-        api_key=key,
+-        default_headers={"api-key": key},
+-        reasoning={"effort": "medium"},
+-        use_responses_api=True,
+-        store=False,
+-        request_timeout=180.0,
+-        max_retries=3,
+-    )
++    model = ChatAnthropic(model=model_name, api_key=key, max_retries=3, default_request_timeout=180.0)
+     tools = [StructuredTool.from_function(f) for f in tools_list]
+     agent = create_agent(model=model, tools=tools, system_prompt=system_instruction)
+     meter = Meter()
+diff --git a/source_grounded_skills/deepagents_agent.py b/source_grounded_skills/deepagents_agent.py
+index b561828..eb97eee 100644
+--- a/source_grounded_skills/deepagents_agent.py
++++ b/source_grounded_skills/deepagents_agent.py
+@@ -16,7 +16,7 @@ async def _execute_agent(
+     from deepagents import create_deep_agent
+     from deepagents.backends.filesystem import FilesystemBackend
+     from langchain_core.callbacks.base import BaseCallbackHandler
+-    from langchain_openai import ChatOpenAI
++    from langchain_anthropic import ChatAnthropic
+     from tempfile import TemporaryDirectory
+     import shutil
+ 
+@@ -109,18 +109,7 @@ async def _execute_agent(
+             backend_root = Path(temp_root)
+             skill_paths = []
+         backend = FilesystemBackend(root_dir=backend_root, virtual_mode=True)
+-        model = ChatOpenAI(
+-            model=model_name,
+-            base_url=endpoint,
+-            api_key=key,
+-            default_headers={"api-key": key},
+-            use_responses_api=True,
+-            store=False,
+-            **model_request_kwargs(model_name),
+-            max_tokens=MAX_OUTPUT_TOKENS,
+-            request_timeout=180.0,
+-            max_retries=0,
+-        )
++        model = ChatAnthropic(model=model_name, api_key=key, max_retries=0, default_request_timeout=180.0, max_tokens=MAX_OUTPUT_TOKENS)
+         tools = (
+             [fn for _, _, fn in _fixture_functions(workload, usage)]
+             if workload in TOOL_FIXTURES
+diff --git a/source_grounded_skills/google_adk_agent.py b/source_grounded_skills/google_adk_agent.py
+index 3385531..a394beb 100644
+--- a/source_grounded_skills/google_adk_agent.py
++++ b/source_grounded_skills/google_adk_agent.py
+@@ -14,27 +14,16 @@ async def _execute_agent(
+     workload: str, endpoint: str, key: str, model_name: str, usage: Usage
+ ) -> str:
+     from google.adk.agents import Agent
+-    from google.adk.integrations.openai import OpenAIResponsesLlm
++    from google.adk.models.anthropic_llm import AnthropicLlm
+     from google.adk.runners import InMemoryRunner
+     from google.adk.tools.skill_toolset import SkillDiscoveryMode, SkillToolset
+     from google.adk.skills import load_skill_from_dir
+     from google.genai import types
+-    from openai import AsyncOpenAI
++    from anthropic import AsyncAnthropic
+ 
+     started = time.perf_counter()
+-    client = AsyncOpenAI(
+-        api_key=key,
+-        base_url=endpoint,
+-        timeout=180.0,
+-        max_retries=0,
+-        default_headers={"api-key": key},
+-    )
+-    llm = OpenAIResponsesLlm(
+-        model=model_name,
+-        client=client,
+-        reasoning={"effort": "medium"},
+-        store=False,
+-    )
++    client = AsyncAnthropic(api_key=key, timeout=180.0, max_retries=0)
++    llm = AnthropicLlm(model=model_name, client=client)
+     instrument_adk_model(llm, usage)
+     tools: list[Any] = _adk_tools(workload, usage) if workload in TOOL_FIXTURES else []
+     seen_invocations: dict[str, int] = {}
+diff --git a/source_grounded_skills/ish_agent.py b/source_grounded_skills/ish_agent.py
+index 142c413..346f5d2 100644
+--- a/source_grounded_skills/ish_agent.py
++++ b/source_grounded_skills/ish_agent.py
+@@ -19,7 +19,7 @@ async def _execute_agent(
+     # frameworks build their execution objects before invoking them.
+     started = time.perf_counter()
+     model_config = ModelConfig(
+-        provider=ProviderKind.OPENAI_RESPONSES,
++        provider=ProviderKind.ANTHROPIC,
+         name=model_name,
+         base_url=endpoint,
+         api_key=key,
+diff --git a/source_grounded_skills/ish_blackboard_agent.py b/source_grounded_skills/ish_blackboard_agent.py
+index 824f068..7e12e2d 100644
+--- a/source_grounded_skills/ish_blackboard_agent.py
++++ b/source_grounded_skills/ish_blackboard_agent.py
+@@ -19,7 +19,7 @@ async def _execute_agent(
+     # frameworks build their execution objects before invoking them.
+     started = time.perf_counter()
+     model_config = ModelConfig(
+-        provider=ProviderKind.OPENAI_RESPONSES,
++        provider=ProviderKind.ANTHROPIC,
+         name=model_name,
+         base_url=endpoint,
+         api_key=key,
+diff --git a/source_grounded_skills/langchain_react_agent.py b/source_grounded_skills/langchain_react_agent.py
+index 8979b6d..89df1ae 100644
+--- a/source_grounded_skills/langchain_react_agent.py
++++ b/source_grounded_skills/langchain_react_agent.py
+@@ -15,7 +15,7 @@ async def _execute_agent(
+ ) -> str:
+     from langchain.agents import create_agent
+     from langchain_core.callbacks.base import BaseCallbackHandler
+-    from langchain_openai import ChatOpenAI
++    from langchain_anthropic import ChatAnthropic
+ 
+     started = time.perf_counter()
+ 
+@@ -69,18 +69,7 @@ async def _execute_agent(
+                     usage.add_model_call("agent", prompt_tokens, completion_tokens)
+ 
+     meter = Meter()
+-    model = ChatOpenAI(
+-        model=model_name,
+-        base_url=endpoint,
+-        api_key=key,
+-        default_headers={"api-key": key},
+-        use_responses_api=True,
+-        store=False,
+-        **model_request_kwargs(model_name),
+-        max_tokens=MAX_OUTPUT_TOKENS,
+-        request_timeout=180.0,
+-        max_retries=0,
+-    )
++    model = ChatAnthropic(model=model_name, api_key=key, max_retries=0, default_request_timeout=180.0, max_tokens=MAX_OUTPUT_TOKENS)
+     tools = _language_tools(workload, usage) if workload in TOOL_FIXTURES else []
+     if workload == "progressive_skills":
+         tools = _langgraph_skill_tools(usage)
+diff --git a/tau2_official/adk_agent.py b/tau2_official/adk_agent.py
+index a569bdc..b096e22 100644
+--- a/tau2_official/adk_agent.py
++++ b/tau2_official/adk_agent.py
+@@ -25,24 +25,13 @@ class Adapter(FrameworkAdapter):
+     async def invoke_native(self, prompt, functions, cloned_tools):
+         from trace_utils import to_jsonable
+         from google.adk.agents import Agent
+-        from google.adk.integrations.openai import OpenAIResponsesLlm
++        from google.adk.models.anthropic_llm import AnthropicLlm
+         from google.adk.runners import InMemoryRunner
+         from google.genai import types
+-        from openai import AsyncOpenAI
++        from anthropic import AsyncAnthropic
+ 
+-        client = AsyncOpenAI(
+-            api_key=self.api_key,
+-            base_url=self.endpoint,
+-            timeout=AGENT_TIMEOUT_SECONDS,
+-            max_retries=0,
+-            default_headers={"api-key": self.api_key},
+-        )
+-        model = OpenAIResponsesLlm(
+-            model=self.model_name,
+-            client=client,
+-            reasoning={"effort": "medium"},
+-            store=False,
+-        )
++        client = AsyncAnthropic(api_key=self.api_key, timeout=AGENT_TIMEOUT_SECONDS, max_retries=0)
++        model = AnthropicLlm(model=self.model_name, client=client)
+         metrics = {"model_ms": [], "input_tokens": 0, "output_tokens": 0}
+         metrics["model_exchanges"] = []
+         original = model.generate_content_async
+diff --git a/tau2_official/deepagents_agent.py b/tau2_official/deepagents_agent.py
+index 328b473..be94864 100644
+--- a/tau2_official/deepagents_agent.py
++++ b/tau2_official/deepagents_agent.py
+@@ -26,7 +26,7 @@ class Adapter(FrameworkAdapter):
+         from deepagents import create_deep_agent
+         from langchain_core.callbacks.base import BaseCallbackHandler
+         from langchain_core.tools import StructuredTool
+-        from langchain_openai import ChatOpenAI
++        from langchain_anthropic import ChatAnthropic
+ 
+         metrics = {"model_ms": [], "input_tokens": 0, "output_tokens": 0}
+         metrics["model_exchanges"] = []
+@@ -78,18 +78,7 @@ class Adapter(FrameworkAdapter):
+                     with BUDGET.lock:
+                         BUDGET.reserved -= current[1]
+ 
+-        model = ChatOpenAI(
+-            model=self.model_name,
+-            base_url=self.endpoint,
+-            api_key=self.api_key,
+-            default_headers={"api-key": self.api_key},
+-            reasoning={"effort": "medium"},
+-            use_responses_api=True,
+-            store=False,
+-            max_tokens=MAX_OUTPUT_TOKENS,
+-            max_retries=0,
+-            timeout=AGENT_TIMEOUT_SECONDS,
+-        )
++        model = ChatAnthropic(model=self.model_name, api_key=self.api_key, max_retries=0, default_request_timeout=AGENT_TIMEOUT_SECONDS, max_tokens=MAX_OUTPUT_TOKENS)
+         self_model_name = self.model_name
+         agent = create_deep_agent(
+             model=model,
+diff --git a/tau2_official/ish_agent.py b/tau2_official/ish_agent.py
+index 2a9c294..5e2f447 100644
+--- a/tau2_official/ish_agent.py
++++ b/tau2_official/ish_agent.py
+@@ -59,7 +59,7 @@ class Adapter(FrameworkAdapter):
+             expires_at_unix=4102444800.0,
+         )
+         model = ModelConfig(
+-            provider=ProviderKind.OPENAI_RESPONSES,
++            provider=ProviderKind.ANTHROPIC,
+             name=self.model_name,
+             base_url=self.endpoint,
+             api_key=self.api_key,
+diff --git a/tau2_official/ish_blackboard_agent.py b/tau2_official/ish_blackboard_agent.py
+index 253ba26..05404f8 100644
+--- a/tau2_official/ish_blackboard_agent.py
++++ b/tau2_official/ish_blackboard_agent.py
+@@ -59,7 +59,7 @@ class Adapter(FrameworkAdapter):
+             expires_at_unix=4102444800.0,
+         )
+         model = ModelConfig(
+-            provider=ProviderKind.OPENAI_RESPONSES,
++            provider=ProviderKind.ANTHROPIC,
+             name=self.model_name,
+             base_url=self.endpoint,
+             api_key=self.api_key,
+diff --git a/tau2_official/langchain_agent.py b/tau2_official/langchain_agent.py
+index f9631dc..bfcaf6c 100644
+--- a/tau2_official/langchain_agent.py
++++ b/tau2_official/langchain_agent.py
+@@ -26,7 +26,7 @@ class Adapter(FrameworkAdapter):
+         from langchain.agents import create_agent
+         from langchain_core.callbacks.base import BaseCallbackHandler
+         from langchain_core.tools import StructuredTool
+-        from langchain_openai import ChatOpenAI
++        from langchain_anthropic import ChatAnthropic
+ 
+         metrics = {"model_ms": [], "input_tokens": 0, "output_tokens": 0}
+         metrics["model_exchanges"] = []
+@@ -79,18 +79,7 @@ class Adapter(FrameworkAdapter):
+                     with BUDGET.lock:
+                         BUDGET.reserved -= current[1]
+ 
+-        model = ChatOpenAI(
+-            model=self.model_name,
+-            base_url=self.endpoint,
+-            api_key=self.api_key,
+-            default_headers={"api-key": self.api_key},
+-            reasoning={"effort": "medium"},
+-            use_responses_api=True,
+-            store=False,
+-            max_tokens=MAX_OUTPUT_TOKENS,
+-            max_retries=0,
+-            timeout=AGENT_TIMEOUT_SECONDS,
+-        )
++        model = ChatAnthropic(model=self.model_name, api_key=self.api_key, max_retries=0, default_request_timeout=AGENT_TIMEOUT_SECONDS, max_tokens=MAX_OUTPUT_TOKENS)
+         self_model_name = self.model_name
+         agent = create_agent(
+             model=model,
+diff --git a/tool_selection/deepagents_agent.py b/tool_selection/deepagents_agent.py
+index 16dddf9..db2d1bb 100644
+--- a/tool_selection/deepagents_agent.py
++++ b/tool_selection/deepagents_agent.py
+@@ -15,7 +15,7 @@ async def _execute_agent(
+ ) -> str:
+     from deepagents import create_deep_agent
+     from langchain_core.callbacks.base import BaseCallbackHandler
+-    from langchain_openai import ChatOpenAI
++    from langchain_anthropic import ChatAnthropic
+ 
+     class Meter(BaseCallbackHandler):
+         def __init__(self):
+@@ -90,18 +90,7 @@ async def _execute_agent(
+                         usage.skill_sources.append(match.group(1))
+ 
+     meter = Meter()
+-    model = ChatOpenAI(
+-        model=model_name,
+-        base_url=endpoint,
+-        api_key=key,
+-        default_headers={"api-key": key},
+-        use_responses_api=True,
+-        store=False,
+-        **model_request_kwargs(model_name),
+-        max_tokens=MAX_OUTPUT_TOKENS,
+-        timeout=REQUEST_TIMEOUT_SECONDS,
+-        max_retries=0,
+-    )
++    model = ChatAnthropic(model=model_name, api_key=key, max_retries=0, default_request_timeout=REQUEST_TIMEOUT_SECONDS, max_tokens=MAX_OUTPUT_TOKENS)
+     tools = (
+         [fn for _, _, fn in _fixture_functions(workload, usage)]
+         if workload in TOOL_FIXTURES
+diff --git a/tool_selection/google_adk_agent.py b/tool_selection/google_adk_agent.py
+index 1d07765..eb51e95 100644
+--- a/tool_selection/google_adk_agent.py
++++ b/tool_selection/google_adk_agent.py
+@@ -14,27 +14,16 @@ async def _execute_agent(
+     workload: str, endpoint: str, key: str, model_name: str, usage: Usage
+ ) -> str:
+     from google.adk.agents import Agent
+-    from google.adk.integrations.openai import OpenAIResponsesLlm
++    from google.adk.models.anthropic_llm import AnthropicLlm
+     from google.adk.runners import InMemoryRunner
+     from google.adk.tools.skill_toolset import SkillDiscoveryMode, SkillToolset
+     from google.adk.skills import load_skill_from_dir
+-    from openai import AsyncOpenAI
++    from anthropic import AsyncAnthropic
+     from google.genai import types
+ 
+     started = time.perf_counter()
+-    client = AsyncOpenAI(
+-        api_key=key,
+-        base_url=endpoint,
+-        timeout=REQUEST_TIMEOUT_SECONDS,
+-        max_retries=0,
+-        default_headers={"api-key": key},
+-    )
+-    llm = OpenAIResponsesLlm(
+-        model=model_name,
+-        client=client,
+-        reasoning={"effort": "medium"},
+-        store=False,
+-    )
++    client = AsyncAnthropic(api_key=key, timeout=REQUEST_TIMEOUT_SECONDS, max_retries=0)
++    llm = AnthropicLlm(model=model_name, client=client)
+     instrument_adk_model(llm, usage)
+     tools: list[Any] = _adk_tools(workload, usage) if workload in TOOL_FIXTURES else []
+     def before_tool_callback(tool: Any, args: dict[str, Any], context: Any) -> None:
+diff --git a/tool_selection/ish_agent.py b/tool_selection/ish_agent.py
+index 3c0f97f..9690784 100644
+--- a/tool_selection/ish_agent.py
++++ b/tool_selection/ish_agent.py
+@@ -32,7 +32,7 @@ async def _execute_agent(
+     # build their execution objects before invoking them.
+     tools = _ish_tools(workload, usage)
+     model_config = ModelConfig(
+-        provider=ProviderKind.OPENAI_RESPONSES,
++        provider=ProviderKind.ANTHROPIC,
+         name=model_name,
+         base_url=endpoint,
+         api_key=key,
+diff --git a/tool_selection/ish_blackboard_agent.py b/tool_selection/ish_blackboard_agent.py
+index a067a69..7b2b503 100644
+--- a/tool_selection/ish_blackboard_agent.py
++++ b/tool_selection/ish_blackboard_agent.py
+@@ -32,7 +32,7 @@ async def _execute_agent(
+     # build their execution objects before invoking them.
+     tools = _ish_tools(workload, usage)
+     model_config = ModelConfig(
+-        provider=ProviderKind.OPENAI_RESPONSES,
++        provider=ProviderKind.ANTHROPIC,
+         name=model_name,
+         base_url=endpoint,
+         api_key=key,
+diff --git a/tool_selection/langchain_react_agent.py b/tool_selection/langchain_react_agent.py
+index 3997025..18f96e7 100644
+--- a/tool_selection/langchain_react_agent.py
++++ b/tool_selection/langchain_react_agent.py
+@@ -15,7 +15,7 @@ async def _execute_agent(
+ ) -> str:
+     from langchain.agents import create_agent
+     from langchain_core.callbacks.base import BaseCallbackHandler
+-    from langchain_openai import ChatOpenAI
++    from langchain_anthropic import ChatAnthropic
+ 
+     started = time.perf_counter()
+ 
+@@ -74,18 +74,7 @@ async def _execute_agent(
+                     usage.add_model_call("agent", prompt_tokens, completion_tokens)
+ 
+     meter = Meter()
+-    model = ChatOpenAI(
+-        model=model_name,
+-        base_url=endpoint,
+-        api_key=key,
+-        default_headers={"api-key": key},
+-        use_responses_api=True,
+-        store=False,
+-        **model_request_kwargs(model_name),
+-        max_tokens=MAX_OUTPUT_TOKENS,
+-        timeout=REQUEST_TIMEOUT_SECONDS,
+-        max_retries=0,
+-    )
++    model = ChatAnthropic(model=model_name, api_key=key, max_retries=0, default_request_timeout=REQUEST_TIMEOUT_SECONDS, max_tokens=MAX_OUTPUT_TOKENS)
+     tools = _language_tools(workload, usage) if workload in TOOL_FIXTURES else []
+     if workload == "progressive_skills":
+         tools = _langgraph_skill_tools(usage)
+diff --git a/workflow_engines/google_adk_workflow.py b/workflow_engines/google_adk_workflow.py
+index 5049ccc..ee9620e 100644
+--- a/workflow_engines/google_adk_workflow.py
++++ b/workflow_engines/google_adk_workflow.py
+@@ -7,27 +7,16 @@ from typing import Any
+ 
+ def build_workflow(ctx: dict[str, Any]):
+     from google.adk import Agent, Workflow
+-    from google.adk.integrations.openai import OpenAIResponsesLlm
++    from google.adk.models.anthropic_llm import AnthropicLlm
+     from google.adk.runners import InMemoryRunner
+-    from openai import AsyncOpenAI
++    from anthropic import AsyncAnthropic
+     from google.genai import types
+     from run import MAX_MODEL_CALLS, MAX_OUTPUT_TOKENS
+ 
+     usage = ctx["usage"]
+     tools = ctx["tools"]
+-    client = AsyncOpenAI(
+-        api_key=ctx["key"],
+-        base_url=ctx["endpoint"],
+-        timeout=180.0,
+-        max_retries=0,
+-        default_headers={"api-key": ctx["key"]},
+-    )
+-    model = OpenAIResponsesLlm(
+-        model=ctx["model_name"],
+-        client=client,
+-        reasoning={"effort": "medium"},
+-        store=False,
+-    )
++    client = AsyncAnthropic(api_key=ctx["key"], timeout=180.0, max_retries=0)
++    model = AnthropicLlm(model=ctx["model_name"], client=client)
+     original = model.generate_content_async
+     model_call_count = 0
+     model_exchanges = []
+diff --git a/workflow_engines/ish_workflow.py b/workflow_engines/ish_workflow.py
+index 1e79f20..bde132e 100644
+--- a/workflow_engines/ish_workflow.py
++++ b/workflow_engines/ish_workflow.py
+@@ -30,7 +30,7 @@ def build_workflow(ctx: dict[str, Any], *, blackboard: bool = False):
+ 
+     def model_config() -> ModelConfig:
+         return ModelConfig(
+-            provider=ProviderKind.OPENAI_RESPONSES,
++            provider=ProviderKind.ANTHROPIC,
+             name=ctx["model_name"],
+             base_url=ctx["endpoint"],
+             api_key=ctx["key"],
+diff --git a/workflow_engines/langgraph_workflow.py b/workflow_engines/langgraph_workflow.py
+index f5b4294..703f7a6 100644
+--- a/workflow_engines/langgraph_workflow.py
++++ b/workflow_engines/langgraph_workflow.py
+@@ -20,7 +20,7 @@ def build_workflow(ctx: dict[str, Any]):
+     from langchain_core.messages import HumanMessage, SystemMessage
+     from langchain_core.runnables import RunnableConfig
+     from langchain_core.tools import StructuredTool
+-    from langchain_openai import ChatOpenAI
++    from langchain_anthropic import ChatAnthropic
+     from langgraph.graph import END, START, StateGraph
+     from langgraph.prebuilt import ToolNode
+     from run import MAX_MODEL_CALLS, MAX_OUTPUT_TOKENS
+@@ -66,18 +66,7 @@ def build_workflow(ctx: dict[str, Any]):
+                 usage.prompt_tokens += int(metadata.get("input_tokens", 0) or 0)
+                 usage.completion_tokens += int(metadata.get("output_tokens", 0) or 0)
+ 
+-    model = ChatOpenAI(
+-        model=ctx["model_name"],
+-        base_url=ctx["endpoint"],
+-        api_key=ctx["key"],
+-        default_headers={"api-key": ctx["key"]},
+-        use_responses_api=True,
+-        store=False,
+-        request_timeout=180.0,
+-        max_retries=0,
+-        max_tokens=MAX_OUTPUT_TOKENS,
+-        **ctx["model_options"],
+-    )
++    model = ChatAnthropic(model=ctx["model_name"], api_key=ctx["key"], max_retries=0, default_request_timeout=180.0, max_tokens=MAX_OUTPUT_TOKENS)
+     meter = Meter()
+     names = ("lookup_order", "lookup_shipment", "lookup_resolution_policy")
+     keys = ("order", "shipment", "answer")

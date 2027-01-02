@@ -1,0 +1,172 @@
+{
+  "benchmark": "native dependent order workflow",
+  "framework": "langgraph",
+  "generated_at": "2027-01-02T06:43:02.829177+00:00",
+  "model": "claude-haiku-5-5",
+  "endpoint_host": "api.anthropic.com",
+  "model_options": {
+    "reasoning_effort": "medium"
+  },
+  "requested_temperature": null,
+  "max_output_tokens_per_call": 1024,
+  "max_model_calls_per_workflow": 9,
+  "retry_attempts": 0,
+  "request_timeout_seconds": 180,
+  "repetitions": 4,
+  "workflow": [
+    "order",
+    "shipment",
+    "resolution policy"
+  ],
+  "results": [
+    {
+      "framework": "langgraph",
+      "repetition": 1,
+      "trace_path": "<repo-root>/workflow_engines/results/traces/20270102T064209.629770Z-a3c1566b/langgraph-rep-1.json.gz",
+      "answer": "[{'signature': 'CAQS6gcKEAgkGAI4AUIIdGhpbmtpbmcSDEE4aeJPWCJN5/u3vxoMyCFh1XERwOpP93XIIjCp9ow9FhoxjzLGJzMpqysm046Yl0jc0muJkZz0M7h8FwUOeUqRmZ7tL8uSdIl8xnEqhwfaz0PRMsDXbXSWdohTJJ/GNci/M11psQe+tOoGplNK+YO/ZkpBRru6ICHOYLcmqjLBj9hdRY3JQvEZveWEvCfdiRwQR7kqTomhQB75q7sCgoAkwseQbNvcWeFGfuqtrI2jG4YxsKLEUTs1E80UUxPAEwW7+rC34EIA4ypy01yf3IYm4uo8Qtqogaa1scZcCGPd8WE6swUSH0LKQM21nTkN+hg8bXOTW+v2TM5+JPXCq8Oq4v14sy1zlSqNzi+EvWa57ddtjE6RGOTos08AZ+02HghH4FaptVKeQgDy3I7DEN5V2YMTSkdLtHftZWqaG1jSK7cXyEn56tRLtpjNvHaKPQOvGHfcnyn50ISqpNHrHnQpOtAfwSMz7vnJZAi80iUWMFTaAdBgUosO+QyiFlRWS4veznVnC2Vj9ptzOMWYucd4gLzh8QeJYnJ7NEqBUxCZKcDua/HzIOLYRfOxPtGI6KZoHYJ9DGGO0a0YCwvDAyMECug3jitC/0MNOtIJlW5Ix1DUfxFzy99LUS+jLLN19I7t36XnVcl+Ach3MpVQdiTxB7X2/fM7BYiIi6tqo7TxR9ucjT7okbLy7UuVXg8BLd/QdSysPojqJW7uxlG24j/8NTyrcVDtPXpWkqxgaAe87tXPfkTKIF9jOyPzyC5OwbBNQAkP6qtDH2BNeEi41m9zkD2S6bGp3kJs0/2GVfazEqMtdMWfBHjuOUVUPFSdI9cJ00UAqpcsPc8zW+79yt77KfTGw03TgVvabbKhLkl4JfjDoM+vFEAHqHL9c8Z+ZY0PHcWAHt2hRKb5p4ZX8X4P32TtOcAALa6MqHp6F2ABJ9r+Z+Ytl9imanqUZcJJ91CMowSeNxsHa0l2FfJ2hbbAWtqy2tBZNuB1rg0oYBKRqRIc+zlvey5FJqqknsrCKXM5YZidIZtSFzv/aaPLHhMhhha/VHwuzsl3XLk+7+yAvVUS+xxrIejUb87AY7b5A7/Iv+8iTipcldfpfB5NzrxtmekmkuIka5baLidUcoH+6oFBt+vwSt+94rvEwDePoxN7ctXVuaIpPYpgw+EzUav2U8+wlK2t6+ZmzlAltaHzyKIwsTMNSdDQDIUSvYyHpcpk8AaYF3uONNDXp/syIblRguAfwGTcPNU7kmOEZGw8D3VajS7MfsF2Cd//vl/DjJK3WaiPQFyQ44J2mto5c8dZPp7tw3kYAQ==', 'thinking': '', 'type': 'thinking'}, {'text': '**Order ORD-7314**\\n- **Internal order ID:** IN-88231\\n- **Status:** Delayed\\n- **Destination:** Oslo\\n\\n**Shipment (internal order IN-88231)**\\n- **Carrier:** NordShip\\n- **Latest scan:** Customs hold\\n\\n**Approved resolution policy for Delayed orders**\\n- Open a carrier case within 2 hours.\\n- Send the customer a delay notice.', 'type': 'text'}]",
+      "correct": true,
+      "missing": [],
+      "tool_calls": [
+        {
+          "name": "lookup_order",
+          "arguments": {
+            "order_reference": "ORD-7314"
+          }
+        },
+        {
+          "name": "lookup_shipment",
+          "arguments": {
+            "internal_order_id": "IN-88231"
+          }
+        },
+        {
+          "name": "lookup_resolution_policy",
+          "arguments": {
+            "status": "Delayed"
+          }
+        }
+      ],
+      "model_calls": 6,
+      "prompt_tokens": 2159,
+      "completion_tokens": 533,
+      "total_tokens": 2692,
+      "wall_ms": 4445.442,
+      "model_latency_ms": 4433.292,
+      "framework_overhead_ms": 12.15
+    },
+    {
+      "framework": "langgraph",
+      "repetition": 2,
+      "trace_path": "<repo-root>/workflow_engines/results/traces/20270102T064222.391916Z-a952b035/langgraph-rep-2.json.gz",
+      "answer": "Here is the full picture for order ORD-7314.\n\n**Order details**\n- **Internal order ID:** IN-88231\n- **Status:** Delayed\n- **Destination:** Oslo\n\n**Shipment details**\n- **Carrier:** NordShip\n- **Latest scan:** On customs hold\n\n**Approved resolution policy (for Delayed orders)**\n- Open a carrier case within 2 hours.\n- Send the customer a delay notice.",
+      "correct": true,
+      "missing": [],
+      "tool_calls": [
+        {
+          "name": "lookup_order",
+          "arguments": {
+            "order_reference": "ORD-7314"
+          }
+        },
+        {
+          "name": "lookup_shipment",
+          "arguments": {
+            "internal_order_id": "IN-88231"
+          }
+        },
+        {
+          "name": "lookup_resolution_policy",
+          "arguments": {
+            "status": "Delayed"
+          }
+        }
+      ],
+      "model_calls": 6,
+      "prompt_tokens": 2165,
+      "completion_tokens": 423,
+      "total_tokens": 2588,
+      "wall_ms": 4293.965,
+      "model_latency_ms": 4286.088,
+      "framework_overhead_ms": 7.877
+    },
+    {
+      "framework": "langgraph",
+      "repetition": 3,
+      "trace_path": "<repo-root>/workflow_engines/results/traces/20270102T064236.478900Z-58a475f1/langgraph-rep-3.json.gz",
+      "answer": "[{'signature': 'CAQSmAgKEAgkGAI4AUIIdGhpbmtpbmcSDOU2KWz6Z596HWL2ohoM1eS9xIIx2Ek/50h5IjATumV2X78BWcd1AnZRFO82d8kv9ahMI8g3TbJqNQXC/wf17eabitwFbSuPzDzHGR8qtQebOB90wFvNfX6esn091wD4yC0tHBbTCKBQw7+eNayL5A/imAGu89etrMdC0ao0nevM97cq4d4GJ6vbykwvVzMSnijQ6YMaWEaTY9qvRKxizy4Yj9K7f252pdvjMQDVyZfzCw+DRxw5qdFlotR0w+hO9ijq/qJ8QbOFSbacXPIrnBe+Dzfxw+KNq2kOZZ8xfhmkuiZDNCNKK4gw5uxIzyjkmY7/COoZQuwQtp3U6K+GQCEZE/04sDKP7qfp6QbJG792xE8IvJfsrRwONQirIPCOEFeGXs+xphRpBAdXJ1opNauCtbCBroXnR8knhZ+51WxQyAYrc89uCfTBG1PBKrdvUaluumiaFg69pni3vo82WecDRxMVV8viQsRdWzEq78A8gGZWCQ5b/10jj23augD/ec2d1P8aqadplRJx4wQY5hBpeDYj26MJLBeAh0T9cUERb/FeSvpNmJg7VaPpq8AeYCrP3M4aRD4V58l21wTh7EIJl25QRfNTgNrdY8NbxBQXn8wX5i/PNCKTdfwzj8QMD3SXR5xqE1tTaa7Wi4Y7QGrFenfqMkfoYcE6G70kjsKSzD/mrI7EcvBiyTPE2qywcIDeQIKoOFYEjSlvum8lsGHUhdpN3liQlJ3fHk7bG7is5dFjmcvZNipMv/1OtjXAOBrFRc4HAv4zMpexstyoSSgmdQ3cO8BQpyl7lJqXWbcjoCKf60c3cQmE0DOUrvFu1qUV60aIPZZmVfk1QT98nskx9RdGJHdEVS7AhBLU9X1SzB4NC4mYMlhleNeNgZEZveEmeNkYD3ZE/idGzrokpkZYGJn1StFE31c4ZNftZluaWnJ9EdXfkRYSwXULCh+F96AwSAXdvql7gJDfpM5QhueBPoSUBH097K6ItIKNR6eUyZLk8zIqXqHn9Cr0u5A0j81I81dIGpfwlY+GhzsvQjraU1qZhK644GBYopPB41RnsL483y8I01bPHmloQhaV2BnUz61VcYwluoqhNEnyJOOxALTNCqiTFd8y8x9ZzDHlUigmQriE+oStabHz1Jn8x0jSTlht5qA8koTLGURz5PZxh4pEXiga7+Vtk9m/xb8WXsNVpg2Bzb9cUrEbwhTDspUxPb8ZN+imEqejMyu3pc/tHvmYbky//CHiWaST1d63LWOevCjWaEsZQ50mxY8UO1TTFAhm83TRvznlNEU9i+r+3xfHi9P/pRERoXVa0cwgo8q994tpNDzV+XwOx36Rb2VwFObrkRvH4M3P/QTT+HEYfzOCGAE=', 'thinking': '', 'type': 'thinking'}, {'text': '**Order ORD-7314**\\n- **Internal order ID:** IN-88231\\n- **Status:** Delayed\\n- **Destination:** Oslo\\n- **Carrier:** NordShip\\n- **Latest scan:** Customs hold\\n\\n**Approved resolution policy for delayed orders:** Open a carrier case within 2 hours and send the customer a delay notice.', 'type': 'text'}]",
+      "correct": true,
+      "missing": [],
+      "tool_calls": [
+        {
+          "name": "lookup_order",
+          "arguments": {
+            "order_reference": "ORD-7314"
+          }
+        },
+        {
+          "name": "lookup_shipment",
+          "arguments": {
+            "internal_order_id": "IN-88231"
+          }
+        },
+        {
+          "name": "lookup_resolution_policy",
+          "arguments": {
+            "status": "Delayed"
+          }
+        }
+      ],
+      "model_calls": 6,
+      "prompt_tokens": 2169,
+      "completion_tokens": 531,
+      "total_tokens": 2700,
+      "wall_ms": 4661.253,
+      "model_latency_ms": 4653.566,
+      "framework_overhead_ms": 7.687
+    },
+    {
+      "framework": "langgraph",
+      "repetition": 4,
+      "trace_path": "<repo-root>/workflow_engines/results/traces/20270102T064258.357216Z-cc4deb2a/langgraph-rep-4.json.gz",
+      "answer": "Here are the facts for order ORD-7314, along with the approved resolution policy.\n\n**Order and shipment details**\n- **Order ID:** ORD-7314\n- **Internal order ID:** IN-88231\n- **Status:** Delayed\n- **Destination:** Oslo\n- **Carrier:** NordShip\n- **Latest scan:** Customs hold, which is consistent with the Delayed status and the Oslo destination\n\n**Approved resolution policy (for Delayed orders)**\n- Open a carrier case within 2 hours.\n- Send the customer a delay notice.",
+      "correct": true,
+      "missing": [],
+      "tool_calls": [
+        {
+          "name": "lookup_order",
+          "arguments": {
+            "order_reference": "ORD-7314"
+          }
+        },
+        {
+          "name": "lookup_shipment",
+          "arguments": {
+            "internal_order_id": "IN-88231"
+          }
+        },
+        {
+          "name": "lookup_resolution_policy",
+          "arguments": {
+            "status": "Delayed"
+          }
+        }
+      ],
+      "model_calls": 6,
+      "prompt_tokens": 2217,
+      "completion_tokens": 491,
+      "total_tokens": 2708,
+      "wall_ms": 3926.832,
+      "model_latency_ms": 3907.198,
+      "framework_overhead_ms": 19.634
+    }
+  ],
+  "summary": {
+    "runs": 4,
+    "correct_runs": 4,
+    "correctness_pct": 100.0,
+    "mean_total_tokens": 2672,
+    "mean_wall_ms": 4331.873,
+    "mean_model_latency_ms": 4320.036,
+    "mean_framework_overhead_ms": 11.837
+  }
+}

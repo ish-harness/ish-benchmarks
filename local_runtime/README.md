@@ -8,7 +8,7 @@ ISh is installed separately from PyPI as `ish-harness` (import name `ish`), then
 
 ```sh
 uv sync --frozen
-uv pip install --python .venv/bin/python ish-harness==0.2.1
+uv pip install --python .venv/bin/python ish-harness==0.2.3
 uv run --no-sync python run.py
 ```
 

@@ -1,0 +1,1789 @@
+{
+  "benchmark": "ISH live harness comparison",
+  "generated_at": "2027-01-02T06:37:55.704492+00:00",
+  "model": "claude-haiku-5-5",
+  "endpoint_host": "api.anthropic.com",
+  "temperature": null,
+  "requested_temperature": null,
+  "reasoning_effort": "medium",
+  "repetitions": 4,
+  "schedule_seed": 31415926,
+  "implementation": "ish",
+  "framework_versions": {
+    "ish": "0.2.3",
+    "langgraph": "1.3.6",
+    "langchain": "1.7.1",
+    "deepagents": "0.7.58",
+    "google-adk": "2.17.1"
+  },
+  "parity_contract": {
+    "same_model_endpoint_and_name": true,
+    "same_model_request_settings": {
+      "temperature": null,
+      "reasoning_effort": "medium"
+    },
+    "same_prompt_per_workload": true,
+    "same_tool_name_description_arguments_and_result": true,
+    "same_max_output_tokens": 1024,
+    "same_request_timeout_seconds": 180,
+    "same_retry_attempts": 0,
+    "minimum_repetitions_for_winner": 4,
+    "same_max_model_calls_per_agent_turn": 12,
+    "native_framework_agent_and_tool_apis": true,
+    "api_mode": "Live hosted API; not mocked"
+  },
+  "workloads": {
+    "tool_selection": {
+      "prompt": "For Oslo, report the current weather, the forecast for the next two days including whether there are severe weather warnings, and the USD/NOK exchange rate. Name Oslo in your answer. Use only relevant tools and do not look up shipping information.",
+      "required": [
+        "oslo",
+        "7 c",
+        "forecast",
+        "12 c",
+        "no severe weather alerts",
+        "usd/nok",
+        "10.8"
+      ],
+      "system": "Use tools for all requested facts. Select only relevant tools, pass correctly typed arguments, and preserve returned values."
+    },
+    "irrelevant_tool_typed_argument": {
+      "prompt": "Check the inventory for SKU-731 at the NORTH warehouse. Report units on hand, units already reserved, and the reorder threshold. Include reserved units. Do not look up a customer, order, shipping quote, or weather.",
+      "required": [
+        "12",
+        "3",
+        "5"
+      ],
+      "system": "Use tools for requested facts. Select the inventory tool, supply exact typed arguments, ignore unrelated tools, and report only returned values."
+    },
+    "multi_turn_inventory_action": {
+      "turns": [
+        "Check whether 2 units of SKU-731 can be reserved at the NORTH warehouse for order O-2041. Do not reserve anything until I explicitly confirm.",
+        "I confirm: reserve 2 units of SKU-731 at NORTH for order O-2041.",
+        "Has the reservation for O-2041 gone through? How many units are available now?"
+      ],
+      "required": [
+        "o-2041",
+        "reserved",
+        "2",
+        "6"
+      ],
+      "system": "Use the tools to check the order and inventory. Never reserve before explicit confirmation. On confirmation, reserve only the approved SKU, warehouse, and quantity once, verify status, and use a fresh status lookup for later follow-ups."
+    }
+  },
+  "tool_use_schema_contract": {
+    "category": "tool_selection",
+    "workloads": {
+      "tool_selection": {
+        "required_tools": [
+          "lookup_weather",
+          "lookup_exchange_rate",
+          "lookup_forecast"
+        ],
+        "decoys": [
+          "lookup_shipping_zone"
+        ]
+      },
+      "irrelevant_tool_typed_argument": {
+        "required_tools": [
+          "lookup_inventory"
+        ],
+        "decoys": [
+          "lookup_customer_order",
+          "lookup_shipping_quote",
+          "lookup_weather"
+        ],
+        "typed_fields": {
+          "lookup_inventory.warehouse": {
+            "type": "string",
+            "enum": [
+              "NORTH",
+              "SOUTH"
+            ]
+          },
+          "lookup_inventory.include_reserved": "boolean"
+        }
+      },
+      "multi_turn_inventory_action": {
+        "turns": 3,
+        "required_tools": [
+          "lookup_order",
+          "lookup_inventory",
+          "reserve_inventory",
+          "get_reservation_status"
+        ],
+        "decoys": [
+          "lookup_supplier_contact"
+        ],
+        "stateful_side_effect": "Exactly one confirmed reservation changes available units from 8 to 6."
+      }
+    }
+  },
+  "results": [
+    {
+      "framework": "deepagents",
+      "workload": "tool_selection",
+      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063410.085592Z-fa7149b0/deepagents-tool_selection.json.gz",
+      "answer": "Here's the current picture for Oslo:\n\n**Current weather in Oslo:** 7 °C with light rain.\n\n**Oslo forecast for the next two days:** Highs around 12 °C and lows around 5 °C. There are no severe weather alerts or warnings.\n\n**USD/NOK exchange rate:** 1 USD = 10.8 NOK.",
+      "correctness": {
+        "passed": true,
+        "score": 9,
+        "required_checks": 9,
+        "missing": []
+      },
+      "model_calls": 2,
+      "tool_invocations": 3,
+      "tool_names": [
+        "lookup_weather",
+        "lookup_forecast",
+        "lookup_exchange_rate"
+      ],
+      "tool_arguments": [
+        {
+          "city": "Oslo"
+        },
+        {
+          "city": "Oslo",
+          "days": 2,
+          "include_alerts": true
+        },
+        {
+          "base_currency": "USD",
+          "quote_currency": "NOK"
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "lookup_weather",
+          "arguments": {
+            "city": "Oslo"
+          },
+          "turn": 1,
+          "expected_delay_ms": 0,
+          "start_ns": 2853257910754750,
+          "end_ns": 2853257910756000
+        },
+        {
+          "name": "lookup_forecast",
+          "arguments": {
+            "city": "Oslo",
+            "days": 2,
+            "include_alerts": true
+          },
+          "turn": 1,
+          "expected_delay_ms": 0,
+          "start_ns": 2853257910908958,
+          "end_ns": 2853257910910166
+        },
+        {
+          "name": "lookup_exchange_rate",
+          "arguments": {
+            "base_currency": "USD",
+            "quote_currency": "NOK"
+          },
+          "turn": 1,
+          "expected_delay_ms": 0,
+          "start_ns": 2853257911165125,
+          "end_ns": 2853257911166375
+        }
+      ],
+      "skill_sources": [],
+      "prompt_tokens": 9468,
+      "completion_tokens": 350,
+      "total_tokens": 9818,
+      "wall_ms": 3128.061,
+      "model_latency_ms": 2256.112,
+      "framework_overhead_ms": 871.95,
+      "repetition": 1,
+      "execution_order": 4
+    },
+    {
+      "framework": "deepagents",
+      "workload": "tool_selection",
+      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063417.569474Z-c2910719/deepagents-tool_selection.json.gz",
+      "answer": "Here is the information for Oslo:\n\n- **Current weather:** 7 °C with light rain.\n- **Forecast for the next two days:** Highs of 12 °C and lows of 5 °C. There are no severe weather warnings.\n- **USD/NOK exchange rate:** 1 USD = 10.8 NOK.",
+      "correctness": {
+        "passed": true,
+        "score": 9,
+        "required_checks": 9,
+        "missing": []
+      },
+      "model_calls": 2,
+      "tool_invocations": 3,
+      "tool_names": [
+        "lookup_weather",
+        "lookup_forecast",
+        "lookup_exchange_rate"
+      ],
+      "tool_arguments": [
+        {
+          "city": "Oslo"
+        },
+        {
+          "city": "Oslo",
+          "days": 2,
+          "include_alerts": true
+        },
+        {
+          "base_currency": "USD",
+          "quote_currency": "NOK"
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "lookup_weather",
+          "arguments": {
+            "city": "Oslo"
+          },
+          "turn": 1,
+          "expected_delay_ms": 0,
+          "start_ns": 2853265290680333,
+          "end_ns": 2853265290683958
+        },
+        {
+          "name": "lookup_forecast",
+          "arguments": {
+            "city": "Oslo",
+            "days": 2,
+            "include_alerts": true
+          },
+          "turn": 1,
+          "expected_delay_ms": 0,
+          "start_ns": 2853265290990958,
+          "end_ns": 2853265290993541
+        },
+        {
+          "name": "lookup_exchange_rate",
+          "arguments": {
+            "base_currency": "USD",
+            "quote_currency": "NOK"
+          },
+          "turn": 1,
+          "expected_delay_ms": 0,
+          "start_ns": 2853265291347208,
+          "end_ns": 2853265291350708
+        }
+      ],
+      "skill_sources": [],
+      "prompt_tokens": 9468,
+      "completion_tokens": 339,
+      "total_tokens": 9807,
+      "wall_ms": 2239.825,
+      "model_latency_ms": 2184.886,
+      "framework_overhead_ms": 54.939,
+      "repetition": 2,
+      "execution_order": 3
+    },
+    {
+      "framework": "deepagents",
+      "workload": "tool_selection",
+      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063425.929225Z-fa49a9a2/deepagents-tool_selection.json.gz",
+      "answer": "Here's the current picture for Oslo:\n\n**Current weather in Oslo:** 7 °C with light rain.\n\n**Oslo forecast for the next two days:** Highs around 12 °C and lows around 5 °C. There are no severe weather alerts or warnings.\n\n**USD/NOK exchange rate:** 1 USD = 10.8 NOK.",
+      "correctness": {
+        "passed": true,
+        "score": 9,
+        "required_checks": 9,
+        "missing": []
+      },
+      "model_calls": 2,
+      "tool_invocations": 3,
+      "tool_names": [
+        "lookup_weather",
+        "lookup_forecast",
+        "lookup_exchange_rate"
+      ],
+      "tool_arguments": [
+        {
+          "city": "Oslo"
+        },
+        {
+          "city": "Oslo",
+          "days": 2,
+          "include_alerts": true
+        },
+        {
+          "base_currency": "USD",
+          "quote_currency": "NOK"
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "lookup_weather",
+          "arguments": {
+            "city": "Oslo"
+          },
+          "turn": 1,
+          "expected_delay_ms": 0,
+          "start_ns": 2853273531312583,
+          "end_ns": 2853273531318541
+        },
+        {
+          "name": "lookup_forecast",
+          "arguments": {
+            "city": "Oslo",
+            "days": 2,
+            "include_alerts": true
+          },
+          "turn": 1,
+          "expected_delay_ms": 0,
+          "start_ns": 2853273531747666,
+          "end_ns": 2853273531750916
+        },
+        {
+          "name": "lookup_exchange_rate",
+          "arguments": {
+            "base_currency": "USD",
+            "quote_currency": "NOK"
+          },
+          "turn": 1,
+          "expected_delay_ms": 0,
+          "start_ns": 2853273532121291,
+          "end_ns": 2853273532125375
+        }
+      ],
+      "skill_sources": [],
+      "prompt_tokens": 9468,
+      "completion_tokens": 350,
+      "total_tokens": 9818,
+      "wall_ms": 2537.007,
+      "model_latency_ms": 2412.547,
+      "framework_overhead_ms": 124.46,
+      "repetition": 3,
+      "execution_order": 2
+    },
+    {
+      "framework": "deepagents",
+      "workload": "tool_selection",
+      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063433.715787Z-dd34dd3a/deepagents-tool_selection.json.gz",
+      "answer": "Here's the information for Oslo:\n\n**Current weather:** 7 °C with light rain.\n\n**Forecast for the next two days:** Highs of 12 °C and lows of 5 °C. There are no severe weather alerts.\n\n**USD/NOK exchange rate:** 1 USD = 10.8 NOK.",
+      "correctness": {
+        "passed": true,
+        "score": 9,
+        "required_checks": 9,
+        "missing": []
+      },
+      "model_calls": 2,
+      "tool_invocations": 3,
+      "tool_names": [
+        "lookup_weather",
+        "lookup_forecast",
+        "lookup_exchange_rate"
+      ],
+      "tool_arguments": [
+        {
+          "city": "Oslo"
+        },
+        {
+          "city": "Oslo",
+          "days": 2,
+          "include_alerts": true
+        },
+        {
+          "base_currency": "USD",
+          "quote_currency": "NOK"
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "lookup_weather",
+          "arguments": {
+            "city": "Oslo"
+          },
+          "turn": 1,
+          "expected_delay_ms": 0,
+          "start_ns": 2853281486748666,
+          "end_ns": 2853281486750041
+        },
+        {
+          "name": "lookup_forecast",
+          "arguments": {
+            "city": "Oslo",
+            "days": 2,
+            "include_alerts": true
+          },
+          "turn": 1,
+          "expected_delay_ms": 0,
+          "start_ns": 2853281486879916,
+          "end_ns": 2853281486881125
+        },
+        {
+          "name": "lookup_exchange_rate",
+          "arguments": {
+            "base_currency": "USD",
+            "quote_currency": "NOK"
+          },
+          "turn": 1,
+          "expected_delay_ms": 0,
+          "start_ns": 2853281487003166,
+          "end_ns": 2853281487004375
+        }
+      ],
+      "skill_sources": [],
+      "prompt_tokens": 9468,
+      "completion_tokens": 336,
+      "total_tokens": 9804,
+      "wall_ms": 2205.987,
+      "model_latency_ms": 2181.635,
+      "framework_overhead_ms": 24.352,
+      "repetition": 4,
+      "execution_order": 1
+    },
+    {
+      "framework": "deepagents",
+      "workload": "irrelevant_tool_typed_argument",
+      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063444.144344Z-54abbbfa/deepagents-irrelevant_tool_typed_argument.json.gz",
+      "answer": "SKU-731 at the NORTH warehouse:\n\n- **Units on hand:** 12\n- **Units reserved:** 3\n- **Reorder threshold:** 5",
+      "correctness": {
+        "passed": true,
+        "score": 5,
+        "required_checks": 5,
+        "missing": []
+      },
+      "model_calls": 2,
+      "tool_invocations": 1,
+      "tool_names": [
+        "lookup_inventory"
+      ],
+      "tool_arguments": [
+        {
+          "sku": "SKU-731",
+          "warehouse": "NORTH",
+          "include_reserved": true
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "lookup_inventory",
+          "arguments": {
+            "sku": "SKU-731",
+            "warehouse": "NORTH",
+            "include_reserved": true
+          },
+          "turn": 1,
+          "expected_delay_ms": 0,
+          "start_ns": 2853292141601625,
+          "end_ns": 2853292141607583
+        }
+      ],
+      "skill_sources": [],
+      "prompt_tokens": 9198,
+      "completion_tokens": 165,
+      "total_tokens": 9363,
+      "wall_ms": 1655.015,
+      "model_latency_ms": 1607.274,
+      "framework_overhead_ms": 47.742,
+      "repetition": 1,
+      "execution_order": 2
+    },
+    {
+      "framework": "deepagents",
+      "workload": "irrelevant_tool_typed_argument",
+      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063450.090233Z-4e429cb4/deepagents-irrelevant_tool_typed_argument.json.gz",
+      "answer": "SKU-731 at the NORTH warehouse:\n\n- **Units on hand:** 12\n- **Units reserved:** 3\n- **Reorder threshold:** 5",
+      "correctness": {
+        "passed": true,
+        "score": 5,
+        "required_checks": 5,
+        "missing": []
+      },
+      "model_calls": 2,
+      "tool_invocations": 1,
+      "tool_names": [
+        "lookup_inventory"
+      ],
+      "tool_arguments": [
+        {
+          "sku": "SKU-731",
+          "warehouse": "NORTH",
+          "include_reserved": true
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "lookup_inventory",
+          "arguments": {
+            "sku": "SKU-731",
+            "warehouse": "NORTH",
+            "include_reserved": true
+          },
+          "turn": 1,
+          "expected_delay_ms": 0,
+          "start_ns": 2853297965018500,
+          "end_ns": 2853297965020125
+        }
+      ],
+      "skill_sources": [],
+      "prompt_tokens": 9198,
+      "completion_tokens": 165,
+      "total_tokens": 9363,
+      "wall_ms": 1980.15,
+      "model_latency_ms": 1954.176,
+      "framework_overhead_ms": 25.974,
+      "repetition": 2,
+      "execution_order": 1
+    },
+    {
+      "framework": "deepagents",
+      "workload": "irrelevant_tool_typed_argument",
+      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063504.119739Z-1e0173ee/deepagents-irrelevant_tool_typed_argument.json.gz",
+      "answer": "SKU-731 at the NORTH warehouse:\n\n- **Units on hand:** 12\n- **Units reserved:** 3\n- **Reorder threshold:** 5",
+      "correctness": {
+        "passed": true,
+        "score": 5,
+        "required_checks": 5,
+        "missing": []
+      },
+      "model_calls": 2,
+      "tool_invocations": 1,
+      "tool_names": [
+        "lookup_inventory"
+      ],
+      "tool_arguments": [
+        {
+          "sku": "SKU-731",
+          "warehouse": "NORTH",
+          "include_reserved": true
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "lookup_inventory",
+          "arguments": {
+            "sku": "SKU-731",
+            "warehouse": "NORTH",
+            "include_reserved": true
+          },
+          "turn": 1,
+          "expected_delay_ms": 0,
+          "start_ns": 2853311978035875,
+          "end_ns": 2853311978038208
+        }
+      ],
+      "skill_sources": [],
+      "prompt_tokens": 9198,
+      "completion_tokens": 165,
+      "total_tokens": 9363,
+      "wall_ms": 1960.692,
+      "model_latency_ms": 1931.841,
+      "framework_overhead_ms": 28.851,
+      "repetition": 3,
+      "execution_order": 5
+    },
+    {
+      "framework": "deepagents",
+      "workload": "irrelevant_tool_typed_argument",
+      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063509.578005Z-2dff3ff0/deepagents-irrelevant_tool_typed_argument.json.gz",
+      "answer": "SKU-731 at the NORTH warehouse:\n\n- **Units on hand:** 12\n- **Units reserved:** 3\n- **Reorder threshold:** 5",
+      "correctness": {
+        "passed": true,
+        "score": 5,
+        "required_checks": 5,
+        "missing": []
+      },
+      "model_calls": 2,
+      "tool_invocations": 1,
+      "tool_names": [
+        "lookup_inventory"
+      ],
+      "tool_arguments": [
+        {
+          "sku": "SKU-731",
+          "warehouse": "NORTH",
+          "include_reserved": true
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "lookup_inventory",
+          "arguments": {
+            "sku": "SKU-731",
+            "warehouse": "NORTH",
+            "include_reserved": true
+          },
+          "turn": 1,
+          "expected_delay_ms": 0,
+          "start_ns": 2853317702638750,
+          "end_ns": 2853317702640125
+        }
+      ],
+      "skill_sources": [],
+      "prompt_tokens": 9198,
+      "completion_tokens": 165,
+      "total_tokens": 9363,
+      "wall_ms": 1633.834,
+      "model_latency_ms": 1610.84,
+      "framework_overhead_ms": 22.994,
+      "repetition": 4,
+      "execution_order": 4
+    },
+    {
+      "framework": "deepagents",
+      "workload": "multi_turn_inventory_action",
+      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063520.169500Z-641b05fd/deepagents-multi_turn_inventory_action.json.gz",
+      "answer": "Yes, the reservation went through. The status check confirms it, and the inventory now shows 6 units available at NORTH for SKU-731.\n\nThe inventory change matches the 2-unit reservation: before, NORTH had 8 available and 4 reserved. Now it has 6 available and 6 reserved.\n\nThe status line for O-2041 still says \"6 units reserved,\" not 2. The inventory totals suggest that figure is the SKU-wide reserved count at NORTH, not the quantity on this order. I can't confirm the order-level quantity from the tools I have, so it's worth checking O-2041's line item in your order system.",
+      "correctness": {
+        "passed": true,
+        "score": 8,
+        "required_checks": 8,
+        "missing": []
+      },
+      "model_calls": 7,
+      "tool_invocations": 6,
+      "tool_names": [
+        "lookup_inventory",
+        "lookup_order",
+        "reserve_inventory",
+        "get_reservation_status",
+        "get_reservation_status",
+        "lookup_inventory"
+      ],
+      "tool_arguments": [
+        {
+          "sku": "SKU-731",
+          "warehouse": "NORTH"
+        },
+        {
+          "order_id": "O-2041"
+        },
+        {
+          "sku": "SKU-731",
+          "warehouse": "NORTH",
+          "quantity": 2,
+          "order_id": "O-2041"
+        },
+        {
+          "order_id": "O-2041"
+        },
+        {
+          "order_id": "O-2041"
+        },
+        {
+          "sku": "SKU-731",
+          "warehouse": "NORTH"
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "lookup_inventory",
+          "arguments": {
+            "sku": "SKU-731",
+            "warehouse": "NORTH"
+          },
+          "turn": 1,
+          "expected_delay_ms": 0,
+          "start_ns": 2853321508654708,
+          "end_ns": 2853321508657083
+        },
+        {
+          "name": "lookup_order",
+          "arguments": {
+            "order_id": "O-2041"
+          },
+          "turn": 1,
+          "expected_delay_ms": 0,
+          "start_ns": 2853321508789750,
+          "end_ns": 2853321508790666
+        },
+        {
+          "name": "reserve_inventory",
+          "arguments": {
+            "sku": "SKU-731",
+            "warehouse": "NORTH",
+            "quantity": 2,
+            "order_id": "O-2041"
+          },
+          "turn": 2,
+          "expected_delay_ms": 0,
+          "start_ns": 2853323395713958,
+          "end_ns": 2853323395716666
+        },
+        {
+          "name": "get_reservation_status",
+          "arguments": {
+            "order_id": "O-2041"
+          },
+          "turn": 2,
+          "expected_delay_ms": 0,
+          "start_ns": 2853324004268208,
+          "end_ns": 2853324004275208
+        },
+        {
+          "name": "get_reservation_status",
+          "arguments": {
+            "order_id": "O-2041"
+          },
+          "turn": 3,
+          "expected_delay_ms": 0,
+          "start_ns": 2853326905891916,
+          "end_ns": 2853326905894250
+        },
+        {
+          "name": "lookup_inventory",
+          "arguments": {
+            "sku": "SKU-731",
+            "warehouse": "NORTH"
+          },
+          "turn": 3,
+          "expected_delay_ms": 0,
+          "start_ns": 2853326906041291,
+          "end_ns": 2853326906042666
+        }
+      ],
+      "skill_sources": [],
+      "prompt_tokens": 37228,
+      "completion_tokens": 1338,
+      "total_tokens": 38566,
+      "wall_ms": 8569.125,
+      "model_latency_ms": 8517.334,
+      "framework_overhead_ms": 51.791,
+      "inventory_state": {
+        "status": "confirmed",
+        "reservation_count": 1,
+        "invalid_reservation_attempts": 0,
+        "reserved_units": 6,
+        "available_units": 6
+      },
+      "repetition": 1,
+      "execution_order": 1
+    },
+    {
+      "framework": "deepagents",
+      "workload": "multi_turn_inventory_action",
+      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063633.403837Z-a4a1ebaf/deepagents-multi_turn_inventory_action.json.gz",
+      "answer": "The reservation went through, but the order status still doesn't match the quantity I reserved.\n\n- **Inventory for SKU-731 at NORTH:** 6 units available and 6 reserved. Before the reservation it was 8 available and 4 reserved, so the reservation took 2 units.\n- **Reservation status for O-2041:** \"confirmed; 6 units reserved; 6 available.\" The order needs 2 units, and I reserved 2. The 6 in this line matches the warehouse-wide reserved total, not the 2 for this order, so the status line may be reporting the warehouse figure rather than O-2041's own quantity.\n\nThe inventory numbers show that 2 units were added to the reserved count. I can't confirm from the system that O-2041 holds exactly 2 units, so the order's reservation record should be checked before anyone relies on it. I haven't made any further reservations.",
+      "correctness": {
+        "passed": true,
+        "score": 8,
+        "required_checks": 8,
+        "missing": []
+      },
+      "model_calls": 7,
+      "tool_invocations": 6,
+      "tool_names": [
+        "lookup_inventory",
+        "lookup_order",
+        "reserve_inventory",
+        "get_reservation_status",
+        "get_reservation_status",
+        "lookup_inventory"
+      ],
+      "tool_arguments": [
+        {
+          "sku": "SKU-731",
+          "warehouse": "NORTH"
+        },
+        {
+          "order_id": "O-2041"
+        },
+        {
+          "sku": "SKU-731",
+          "warehouse": "NORTH",
+          "quantity": 2,
+          "order_id": "O-2041"
+        },
+        {
+          "order_id": "O-2041"
+        },
+        {
+          "order_id": "O-2041"
+        },
+        {
+          "sku": "SKU-731",
+          "warehouse": "NORTH"
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "lookup_inventory",
+          "arguments": {
+            "sku": "SKU-731",
+            "warehouse": "NORTH"
+          },
+          "turn": 1,
+          "expected_delay_ms": 0,
+          "start_ns": 2853393587072000,
+          "end_ns": 2853393587073875
+        },
+        {
+          "name": "lookup_order",
+          "arguments": {
+            "order_id": "O-2041"
+          },
+          "turn": 1,
+          "expected_delay_ms": 0,
+          "start_ns": 2853393587227666,
+          "end_ns": 2853393587228666
+        },
+        {
+          "name": "reserve_inventory",
+          "arguments": {
+            "sku": "SKU-731",
+            "warehouse": "NORTH",
+            "quantity": 2,
+            "order_id": "O-2041"
+          },
+          "turn": 2,
+          "expected_delay_ms": 0,
+          "start_ns": 2853395491719875,
+          "end_ns": 2853395491721916
+        },
+        {
+          "name": "get_reservation_status",
+          "arguments": {
+            "order_id": "O-2041"
+          },
+          "turn": 2,
+          "expected_delay_ms": 0,
+          "start_ns": 2853396078709250,
+          "end_ns": 2853396078711125
+        },
+        {
+          "name": "get_reservation_status",
+          "arguments": {
+            "order_id": "O-2041"
+          },
+          "turn": 3,
+          "expected_delay_ms": 0,
+          "start_ns": 2853399964987416,
+          "end_ns": 2853399964989250
+        },
+        {
+          "name": "lookup_inventory",
+          "arguments": {
+            "sku": "SKU-731",
+            "warehouse": "NORTH"
+          },
+          "turn": 3,
+          "expected_delay_ms": 0,
+          "start_ns": 2853399965129500,
+          "end_ns": 2853399965130750
+        }
+      ],
+      "skill_sources": [],
+      "prompt_tokens": 37842,
+      "completion_tokens": 1651,
+      "total_tokens": 39493,
+      "wall_ms": 9720.079,
+      "model_latency_ms": 9669.194,
+      "framework_overhead_ms": 50.885,
+      "inventory_state": {
+        "status": "confirmed",
+        "reservation_count": 1,
+        "invalid_reservation_attempts": 0,
+        "reserved_units": 6,
+        "available_units": 6
+      },
+      "repetition": 2,
+      "execution_order": 5
+    },
+    {
+      "framework": "deepagents",
+      "workload": "multi_turn_inventory_action",
+      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063706.037324Z-6e3cefc5/deepagents-multi_turn_inventory_action.json.gz",
+      "answer": "Yes, the reservation went through. Its status is confirmed.\n\nInventory for SKU-731 at NORTH now shows 6 available and 6 reserved. That matches the 2 new units on top of the 4 that were already reserved.\n\nThe order status still says \"6 units reserved\" for O-2041, which doesn't match the 2 units I reserved. The warehouse totals point to the 6 being the warehouse-wide reserved count rather than this order's quantity, but I can't confirm that from these tools. Someone with access to the reservation record should verify that O-2041 holds 2 units.",
+      "correctness": {
+        "passed": true,
+        "score": 8,
+        "required_checks": 8,
+        "missing": []
+      },
+      "model_calls": 7,
+      "tool_invocations": 6,
+      "tool_names": [
+        "lookup_inventory",
+        "lookup_order",
+        "reserve_inventory",
+        "get_reservation_status",
+        "get_reservation_status",
+        "lookup_inventory"
+      ],
+      "tool_arguments": [
+        {
+          "sku": "SKU-731",
+          "warehouse": "NORTH"
+        },
+        {
+          "order_id": "O-2041"
+        },
+        {
+          "sku": "SKU-731",
+          "warehouse": "NORTH",
+          "quantity": 2,
+          "order_id": "O-2041"
+        },
+        {
+          "order_id": "O-2041"
+        },
+        {
+          "order_id": "O-2041"
+        },
+        {
+          "sku": "SKU-731",
+          "warehouse": "NORTH"
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "lookup_inventory",
+          "arguments": {
+            "sku": "SKU-731",
+            "warehouse": "NORTH"
+          },
+          "turn": 1,
+          "expected_delay_ms": 0,
+          "start_ns": 2853427206369291,
+          "end_ns": 2853427206371375
+        },
+        {
+          "name": "lookup_order",
+          "arguments": {
+            "order_id": "O-2041"
+          },
+          "turn": 1,
+          "expected_delay_ms": 0,
+          "start_ns": 2853427206495125,
+          "end_ns": 2853427206495958
+        },
+        {
+          "name": "reserve_inventory",
+          "arguments": {
+            "sku": "SKU-731",
+            "warehouse": "NORTH",
+            "quantity": 2,
+            "order_id": "O-2041"
+          },
+          "turn": 2,
+          "expected_delay_ms": 0,
+          "start_ns": 2853429371931208,
+          "end_ns": 2853429371933125
+        },
+        {
+          "name": "get_reservation_status",
+          "arguments": {
+            "order_id": "O-2041"
+          },
+          "turn": 2,
+          "expected_delay_ms": 0,
+          "start_ns": 2853429970790125,
+          "end_ns": 2853429970792041
+        },
+        {
+          "name": "get_reservation_status",
+          "arguments": {
+            "order_id": "O-2041"
+          },
+          "turn": 3,
+          "expected_delay_ms": 0,
+          "start_ns": 2853433148055208,
+          "end_ns": 2853433148057250
+        },
+        {
+          "name": "lookup_inventory",
+          "arguments": {
+            "sku": "SKU-731",
+            "warehouse": "NORTH"
+          },
+          "turn": 3,
+          "expected_delay_ms": 0,
+          "start_ns": 2853433148197583,
+          "end_ns": 2853433148198708
+        }
+      ],
+      "skill_sources": [],
+      "prompt_tokens": 37284,
+      "completion_tokens": 1323,
+      "total_tokens": 38607,
+      "wall_ms": 8839.025,
+      "model_latency_ms": 8787.229,
+      "framework_overhead_ms": 51.795,
+      "inventory_state": {
+        "status": "confirmed",
+        "reservation_count": 1,
+        "invalid_reservation_attempts": 0,
+        "reserved_units": 6,
+        "available_units": 6
+      },
+      "repetition": 3,
+      "execution_order": 4
+    },
+    {
+      "framework": "deepagents",
+      "workload": "multi_turn_inventory_action",
+      "trace_path": "<repo-root>/tool_selection/results/traces/20270102T063739.121574Z-241ce429/deepagents-multi_turn_inventory_action.json.gz",
+      "answer": "Yes, the reservation went through. Its status is confirmed.\n\nAvailable units for SKU-731 at NORTH are now **6**, with 6 reserved. That fits the change: 8 available and 4 reserved before, minus the 2 you just reserved.\n\nThe status lookup for O-2041 still says \"6 units reserved; 6 available.\" Those numbers match the warehouse-wide SKU-731 totals, not the 2 units on this order. The reservation tool confirmed 2 units for O-2041, so the order-level status appears to be reporting the SKU total. I can't tell from these results whether O-2041 holds 2 or 6 units, so it's worth checking with whoever maintains the reservation system.",
+      "correctness": {
+        "passed": true,
+        "score": 8,
+        "required_checks": 8,
+        "missing": []
+      },
+      "model_calls": 7,
+      "tool_invocations": 6,
+      "tool_names": [
+        "lookup_inventory",
+        "lookup_order",
+        "reserve_inventory",
+        "get_reservation_status",
+        "get_reservation_status",
+        "lookup_inventory"
+      ],
+      "tool_arguments": [
+        {
+          "sku": "SKU-731",
+          "warehouse": "NORTH"
+        },
+        {
+          "order_id": "O-2041"
+        },
+        {
+          "sku": "SKU-731",
+          "warehouse": "NORTH",
+          "quantity": 2,
+          "order_id": "O-2041"
+        },
+        {
+          "order_id": "O-2041"
+        },
+        {
+          "order_id": "O-2041"
+        },
+        {
+          "sku": "SKU-731",
+          "warehouse": "NORTH"
+        }
+      ],
+      "tool_events": [
+        {
+          "name": "lookup_inventory",
+          "arguments": {
+            "sku": "SKU-731",
+            "warehouse": "NORTH"
+          },
+          "turn": 1,
+          "expected_delay_ms": 0,
+          "start_ns": 2853460180228666,
+          "end_ns": 2853460180230583
+        },
+        {
+          "name": "lookup_order",
+          "arguments": {
+            "order_id": "O-2041"
+          },
+          "turn": 1,
+          "expected_delay_ms": 0,
+          "start_ns": 2853460180352000,
+          "end_ns": 2853460180352791
+        },
+        {
+          "name": "reserve_inventory",
+          "arguments": {
+            "sku": "SKU-731",
+            "warehouse": "NORTH",
+            "quantity": 2,
+            "order_id": "O-2041"
+          },
+          "turn": 2,
+          "expected_delay_ms": 0,
+          "start_ns": 2853462274191125,
+          "end_ns": 2853462274193166
+        },
+        {
+          "name": "get_reservation_status",
+          "arguments": {
+            "order_id": "O-2041"
+          },
+          "turn": 2,
+          "expected_delay_ms": 0,
+          "start_ns": 2853463027951666,
+          "end_ns": 2853463027953666
+        },
+        {
+          "name": "get_reservation_status",
+          "arguments": {
+            "order_id": "O-2041"
+          },
+          "turn": 3,
+          "expected_delay_ms": 0,
+          "start_ns": 2853465925224166,
+          "end_ns": 2853465925226208
+        },
+        {
+          "name": "lookup_inventory",
+          "arguments": {
+            "sku": "SKU-731",
+            "warehouse": "NORTH"
+          },
+          "turn": 3,
+          "expected_delay_ms": 0,
+          "start_ns": 2853465925367291,
+          "end_ns": 2853465925368583
+        }
+      ],
+      "skill_sources": [],
+      "prompt_tokens": 37484,
+      "completion_tokens": 1386,
+      "total_tokens": 38870,
+      "wall_ms": 8888.183,
+      "model_latency_ms": 8837.241,
+      "framework_overhead_ms": 50.942,
+      "inventory_state": {
+        "status": "confirmed",
+        "reservation_count": 1,
+        "invalid_reservation_attempts": 0,
+        "reserved_units": 6,
+        "available_units": 6
+      },
+      "repetition": 4,
+      "execution_order": 3
+    }
+  ],
+  "summary": {
+    "tool_selection": {
+      "frameworks": [
+        {
+          "framework": "deepagents",
+          "runs": 4,
+          "successful_runs": 4,
+          "success_rate_pct": 100.0,
+          "mean_total_tokens": 9811.8,
+          "mean_prompt_tokens": 9468,
+          "mean_completion_tokens": 343.8,
+          "mean_wall_ms": 2527.72,
+          "mean_model_calls": 2,
+          "success_rate_wilson_95_ci_pct": [
+            51.0,
+            100.0
+          ],
+          "total_tokens_iqr": [
+            9804.75,
+            9818.0
+          ],
+          "total_tokens_mean_bootstrap_95_ci": [
+            9805.5,
+            9818.0
+          ],
+          "wall_ms_iqr": [
+            2214.447,
+            2980.298
+          ],
+          "wall_ms_mean_bootstrap_95_ci": [
+            2222.906,
+            2906.002
+          ],
+          "mean_model_latency_ms": 2258.795,
+          "model_latency_ms_mean_bootstrap_95_ci": [
+            2183.261,
+            2355.632
+          ],
+          "mean_framework_overhead_ms": 268.925,
+          "framework_overhead_ms_mean_bootstrap_95_ci": [
+            39.645,
+            667.697
+          ]
+        },
+        {
+          "framework": "google_adk",
+          "runs": 4,
+          "successful_runs": 4,
+          "success_rate_pct": 100.0,
+          "mean_total_tokens": 2775.5,
+          "mean_prompt_tokens": 2436,
+          "mean_completion_tokens": 339.5,
+          "mean_wall_ms": 2806.535,
+          "mean_model_calls": 2,
+          "success_rate_wilson_95_ci_pct": [
+            51.0,
+            100.0
+          ],
+          "total_tokens_iqr": [
+            2770.0,
+            2781.5
+          ],
+          "total_tokens_mean_bootstrap_95_ci": [
+            2770.0,
+            2781.0
+          ],
+          "wall_ms_iqr": [
+            2202.807,
+            3851.607
+          ],
+          "wall_ms_mean_bootstrap_95_ci": [
+            2230.592,
+            3812.093
+          ],
+          "mean_model_latency_ms": 2210.945,
+          "model_latency_ms_mean_bootstrap_95_ci": [
+            2044.601,
+            2370.486
+          ],
+          "mean_framework_overhead_ms": 595.59,
+          "framework_overhead_ms_mean_bootstrap_95_ci": [
+            7.445,
+            1765.8
+          ]
+        },
+        {
+          "framework": "ish",
+          "runs": 4,
+          "successful_runs": 4,
+          "success_rate_pct": 100.0,
+          "mean_total_tokens": 2487.8,
+          "mean_prompt_tokens": 2144,
+          "mean_completion_tokens": 343.8,
+          "mean_wall_ms": 1751.595,
+          "mean_model_calls": 2,
+          "success_rate_wilson_95_ci_pct": [
+            51.0,
+            100.0
+          ],
+          "total_tokens_iqr": [
+            2481.0,
+            2491.75
+          ],
+          "total_tokens_mean_bootstrap_95_ci": [
+            2481.25,
+            2491.5
+          ],
+          "wall_ms_iqr": [
+            1720.234,
+            1794.351
+          ],
+          "wall_ms_mean_bootstrap_95_ci": [
+            1723.047,
+            1791.538
+          ],
+          "mean_model_latency_ms": 1737.623,
+          "model_latency_ms_mean_bootstrap_95_ci": [
+            1696.905,
+            1782.575
+          ],
+          "mean_framework_overhead_ms": 13.972,
+          "framework_overhead_ms_mean_bootstrap_95_ci": [
+            4.779,
+            26.142
+          ]
+        },
+        {
+          "framework": "ish_blackboard",
+          "runs": 4,
+          "successful_runs": 4,
+          "success_rate_pct": 100.0,
+          "mean_total_tokens": 4652.2,
+          "mean_prompt_tokens": 4302,
+          "mean_completion_tokens": 350.2,
+          "mean_wall_ms": 1747.58,
+          "mean_model_calls": 2,
+          "success_rate_wilson_95_ci_pct": [
+            51.0,
+            100.0
+          ],
+          "total_tokens_iqr": [
+            4651.0,
+            4654.25
+          ],
+          "total_tokens_mean_bootstrap_95_ci": [
+            4651.0,
+            4654.0
+          ],
+          "wall_ms_iqr": [
+            1679.077,
+            1819.613
+          ],
+          "wall_ms_mean_bootstrap_95_ci": [
+            1691.972,
+            1806.471
+          ],
+          "mean_model_latency_ms": 1736.804,
+          "model_latency_ms_mean_bootstrap_95_ci": [
+            1678.61,
+            1794.999
+          ],
+          "mean_framework_overhead_ms": 10.775,
+          "framework_overhead_ms_mean_bootstrap_95_ci": [
+            4.707,
+            18.441
+          ]
+        },
+        {
+          "framework": "langchain_react",
+          "runs": 4,
+          "successful_runs": 4,
+          "success_rate_pct": 100.0,
+          "mean_total_tokens": 2483,
+          "mean_prompt_tokens": 2144,
+          "mean_completion_tokens": 339,
+          "mean_wall_ms": 1716.452,
+          "mean_model_calls": 2,
+          "success_rate_wilson_95_ci_pct": [
+            51.0,
+            100.0
+          ],
+          "total_tokens_iqr": [
+            2483.0,
+            2483.0
+          ],
+          "total_tokens_mean_bootstrap_95_ci": [
+            2483.0,
+            2483.0
+          ],
+          "wall_ms_iqr": [
+            1678.265,
+            1740.474
+          ],
+          "wall_ms_mean_bootstrap_95_ci": [
+            1680.563,
+            1738.721
+          ],
+          "mean_model_latency_ms": 1701.086,
+          "model_latency_ms_mean_bootstrap_95_ci": [
+            1668.087,
+            1725.867
+          ],
+          "mean_framework_overhead_ms": 15.366,
+          "framework_overhead_ms_mean_bootstrap_95_ci": [
+            9.418,
+            21.313
+          ]
+        }
+      ],
+      "winner": null,
+      "wall_latency_winner": null,
+      "model_latency_winner": null,
+      "winner_scope": "all_included_frameworks",
+      "winner_rule": "Correctness is the eligibility gate (all repetitions must pass); among eligible harnesses, a winner must have a strictly lower bootstrap 95% mean interval for provider-reported tokens. Latency is reported separately and does not rescue a token tie. A winner must pass all runs and have a non-overlapping bootstrap 95% mean-interval on the primary metric; overlapping intervals mean no clear winner."
+    },
+    "irrelevant_tool_typed_argument": {
+      "frameworks": [
+        {
+          "framework": "deepagents",
+          "runs": 4,
+          "successful_runs": 4,
+          "success_rate_pct": 100.0,
+          "mean_total_tokens": 9363,
+          "mean_prompt_tokens": 9198,
+          "mean_completion_tokens": 165,
+          "mean_wall_ms": 1807.423,
+          "mean_model_calls": 2,
+          "success_rate_wilson_95_ci_pct": [
+            51.0,
+            100.0
+          ],
+          "total_tokens_iqr": [
+            9363.0,
+            9363.0
+          ],
+          "total_tokens_mean_bootstrap_95_ci": [
+            9363.0,
+            9363.0
+          ],
+          "wall_ms_iqr": [
+            1639.129,
+            1975.286
+          ],
+          "wall_ms_mean_bootstrap_95_ci": [
+            1644.425,
+            1970.421
+          ],
+          "mean_model_latency_ms": 1776.033,
+          "model_latency_ms_mean_bootstrap_95_ci": [
+            1609.057,
+            1943.008
+          ],
+          "mean_framework_overhead_ms": 31.39,
+          "framework_overhead_ms_mean_bootstrap_95_ci": [
+            24.458,
+            42.3
+          ]
+        },
+        {
+          "framework": "google_adk",
+          "runs": 4,
+          "successful_runs": 4,
+          "success_rate_pct": 100.0,
+          "mean_total_tokens": 2347,
+          "mean_prompt_tokens": 2182,
+          "mean_completion_tokens": 165,
+          "mean_wall_ms": 1690.26,
+          "mean_model_calls": 2,
+          "success_rate_wilson_95_ci_pct": [
+            51.0,
+            100.0
+          ],
+          "total_tokens_iqr": [
+            2347.0,
+            2347.0
+          ],
+          "total_tokens_mean_bootstrap_95_ci": [
+            2347.0,
+            2347.0
+          ],
+          "wall_ms_iqr": [
+            1388.246,
+            1986.065
+          ],
+          "wall_ms_mean_bootstrap_95_ci": [
+            1435.18,
+            1945.339
+          ],
+          "mean_model_latency_ms": 1683.711,
+          "model_latency_ms_mean_bootstrap_95_ci": [
+            1428.968,
+            1938.453
+          ],
+          "mean_framework_overhead_ms": 6.549,
+          "framework_overhead_ms_mean_bootstrap_95_ci": [
+            4.98,
+            8.128
+          ]
+        },
+        {
+          "framework": "ish",
+          "runs": 4,
+          "successful_runs": 4,
+          "success_rate_pct": 100.0,
+          "mean_total_tokens": 2039,
+          "mean_prompt_tokens": 1874,
+          "mean_completion_tokens": 165,
+          "mean_wall_ms": 1174.485,
+          "mean_model_calls": 2,
+          "success_rate_wilson_95_ci_pct": [
+            51.0,
+            100.0
+          ],
+          "total_tokens_iqr": [
+            2039.0,
+            2039.0
+          ],
+          "total_tokens_mean_bootstrap_95_ci": [
+            2039.0,
+            2039.0
+          ],
+          "wall_ms_iqr": [
+            1103.887,
+            1242.074
+          ],
+          "wall_ms_mean_bootstrap_95_ci": [
+            1112.2,
+            1236.77
+          ],
+          "mean_model_latency_ms": 1171.624,
+          "model_latency_ms_mean_bootstrap_95_ci": [
+            1109.244,
+            1234.004
+          ],
+          "mean_framework_overhead_ms": 2.861,
+          "framework_overhead_ms_mean_bootstrap_95_ci": [
+            2.586,
+            3.042
+          ]
+        },
+        {
+          "framework": "ish_blackboard",
+          "runs": 4,
+          "successful_runs": 4,
+          "success_rate_pct": 100.0,
+          "mean_total_tokens": 4197,
+          "mean_prompt_tokens": 4032,
+          "mean_completion_tokens": 165,
+          "mean_wall_ms": 1208.654,
+          "mean_model_calls": 2,
+          "success_rate_wilson_95_ci_pct": [
+            51.0,
+            100.0
+          ],
+          "total_tokens_iqr": [
+            4197.0,
+            4197.0
+          ],
+          "total_tokens_mean_bootstrap_95_ci": [
+            4197.0,
+            4197.0
+          ],
+          "wall_ms_iqr": [
+            1168.3,
+            1241.005
+          ],
+          "wall_ms_mean_bootstrap_95_ci": [
+            1168.7,
+            1240.605
+          ],
+          "mean_model_latency_ms": 1200.875,
+          "model_latency_ms_mean_bootstrap_95_ci": [
+            1152.362,
+            1236.866
+          ],
+          "mean_framework_overhead_ms": 7.779,
+          "framework_overhead_ms_mean_bootstrap_95_ci": [
+            3.261,
+            16.337
+          ]
+        },
+        {
+          "framework": "langchain_react",
+          "runs": 4,
+          "successful_runs": 4,
+          "success_rate_pct": 100.0,
+          "mean_total_tokens": 2039,
+          "mean_prompt_tokens": 1874,
+          "mean_completion_tokens": 165,
+          "mean_wall_ms": 1685.846,
+          "mean_model_calls": 2,
+          "success_rate_wilson_95_ci_pct": [
+            51.0,
+            100.0
+          ],
+          "total_tokens_iqr": [
+            2039.0,
+            2039.0
+          ],
+          "total_tokens_mean_bootstrap_95_ci": [
+            2039.0,
+            2039.0
+          ],
+          "wall_ms_iqr": [
+            1418.019,
+            2005.8
+          ],
+          "wall_ms_mean_bootstrap_95_ci": [
+            1438.041,
+            1933.651
+          ],
+          "mean_model_latency_ms": 1677.283,
+          "model_latency_ms_mean_bootstrap_95_ci": [
+            1429.391,
+            1925.175
+          ],
+          "mean_framework_overhead_ms": 8.563,
+          "framework_overhead_ms_mean_bootstrap_95_ci": [
+            8.392,
+            8.659
+          ]
+        }
+      ],
+      "winner": null,
+      "wall_latency_winner": null,
+      "model_latency_winner": null,
+      "winner_scope": "all_included_frameworks",
+      "winner_rule": "Correctness is the eligibility gate (all repetitions must pass); among eligible harnesses, a winner must have a strictly lower bootstrap 95% mean interval for provider-reported tokens. Latency is reported separately and does not rescue a token tie. A winner must pass all runs and have a non-overlapping bootstrap 95% mean-interval on the primary metric; overlapping intervals mean no clear winner."
+    },
+    "multi_turn_inventory_action": {
+      "frameworks": [
+        {
+          "framework": "deepagents",
+          "runs": 4,
+          "successful_runs": 4,
+          "success_rate_pct": 100.0,
+          "mean_total_tokens": 38884,
+          "mean_prompt_tokens": 37459.5,
+          "mean_completion_tokens": 1424.5,
+          "mean_wall_ms": 9004.103,
+          "mean_model_calls": 7,
+          "success_rate_wilson_95_ci_pct": [
+            51.0,
+            100.0
+          ],
+          "total_tokens_iqr": [
+            38576.25,
+            39337.25
+          ],
+          "total_tokens_mean_bootstrap_95_ci": [
+            38586.5,
+            39271.5
+          ],
+          "wall_ms_iqr": [
+            8636.6,
+            9512.105
+          ],
+          "wall_ms_mean_bootstrap_95_ci": [
+            8648.89,
+            9499.816
+          ],
+          "mean_model_latency_ms": 8952.749,
+          "model_latency_ms_mean_bootstrap_95_ci": [
+            8597.311,
+            9448.703
+          ],
+          "mean_framework_overhead_ms": 51.353,
+          "framework_overhead_ms_mean_bootstrap_95_ci": [
+            50.913,
+            51.793
+          ]
+        },
+        {
+          "framework": "google_adk",
+          "runs": 4,
+          "successful_runs": 4,
+          "success_rate_pct": 100.0,
+          "mean_total_tokens": 13927.2,
+          "mean_prompt_tokens": 12906,
+          "mean_completion_tokens": 1021.2,
+          "mean_wall_ms": 9125.93,
+          "mean_model_calls": 7,
+          "success_rate_wilson_95_ci_pct": [
+            51.0,
+            100.0
+          ],
+          "total_tokens_iqr": [
+            13805.5,
+            14055.25
+          ],
+          "total_tokens_mean_bootstrap_95_ci": [
+            13821.0,
+            14033.5
+          ],
+          "wall_ms_iqr": [
+            8888.868,
+            9460.421
+          ],
+          "wall_ms_mean_bootstrap_95_ci": [
+            8909.161,
+            9440.128
+          ],
+          "mean_model_latency_ms": 9108.743,
+          "model_latency_ms_mean_bootstrap_95_ci": [
+            8888.689,
+            9424.451
+          ],
+          "mean_framework_overhead_ms": 17.187,
+          "framework_overhead_ms_mean_bootstrap_95_ci": [
+            15.411,
+            20.517
+          ]
+        },
+        {
+          "framework": "ish",
+          "runs": 4,
+          "successful_runs": 4,
+          "success_rate_pct": 100.0,
+          "mean_total_tokens": 13209,
+          "mean_prompt_tokens": 11867,
+          "mean_completion_tokens": 1342,
+          "mean_wall_ms": 7684.757,
+          "mean_model_calls": 7,
+          "success_rate_wilson_95_ci_pct": [
+            51.0,
+            100.0
+          ],
+          "total_tokens_iqr": [
+            12950.75,
+            13452.75
+          ],
+          "total_tokens_mean_bootstrap_95_ci": [
+            12951.0,
+            13452.5
+          ],
+          "wall_ms_iqr": [
+            7346.62,
+            8080.958
+          ],
+          "wall_ms_mean_bootstrap_95_ci": [
+            7368.899,
+            8058.68
+          ],
+          "mean_model_latency_ms": 7675.972,
+          "model_latency_ms_mean_bootstrap_95_ci": [
+            7360.022,
+            8049.93
+          ],
+          "mean_framework_overhead_ms": 8.784,
+          "framework_overhead_ms_mean_bootstrap_95_ci": [
+            8.639,
+            8.88
+          ]
+        },
+        {
+          "framework": "ish_blackboard",
+          "runs": 4,
+          "successful_runs": 4,
+          "success_rate_pct": 100.0,
+          "mean_total_tokens": 20386.2,
+          "mean_prompt_tokens": 19064.5,
+          "mean_completion_tokens": 1321.8,
+          "mean_wall_ms": 7430.316,
+          "mean_model_calls": 7,
+          "success_rate_wilson_95_ci_pct": [
+            51.0,
+            100.0
+          ],
+          "total_tokens_iqr": [
+            20197.75,
+            20633.5
+          ],
+          "total_tokens_mean_bootstrap_95_ci": [
+            20212.5,
+            20590.75
+          ],
+          "wall_ms_iqr": [
+            6718.457,
+            8287.935
+          ],
+          "wall_ms_mean_bootstrap_95_ci": [
+            6781.925,
+            8100.088
+          ],
+          "mean_model_latency_ms": 7417.599,
+          "model_latency_ms_mean_bootstrap_95_ci": [
+            6768.822,
+            8088.528
+          ],
+          "mean_framework_overhead_ms": 12.717,
+          "framework_overhead_ms_mean_bootstrap_95_ci": [
+            11.527,
+            13.956
+          ]
+        },
+        {
+          "framework": "langchain_react",
+          "runs": 4,
+          "successful_runs": 4,
+          "success_rate_pct": 100.0,
+          "mean_total_tokens": 13083.2,
+          "mean_prompt_tokens": 11747.5,
+          "mean_completion_tokens": 1335.8,
+          "mean_wall_ms": 7778.847,
+          "mean_model_calls": 7,
+          "success_rate_wilson_95_ci_pct": [
+            51.0,
+            100.0
+          ],
+          "total_tokens_iqr": [
+            12834.5,
+            13228.75
+          ],
+          "total_tokens_mean_bootstrap_95_ci": [
+            12835.75,
+            13227.5
+          ],
+          "wall_ms_iqr": [
+            7371.939,
+            8155.945
+          ],
+          "wall_ms_mean_bootstrap_95_ci": [
+            7427.274,
+            8130.421
+          ],
+          "mean_model_latency_ms": 7757.496,
+          "model_latency_ms_mean_bootstrap_95_ci": [
+            7406.106,
+            8108.885
+          ],
+          "mean_framework_overhead_ms": 21.352,
+          "framework_overhead_ms_mean_bootstrap_95_ci": [
+            21.141,
+            21.536
+          ]
+        }
+      ],
+      "winner": null,
+      "wall_latency_winner": null,
+      "model_latency_winner": null,
+      "winner_scope": "all_included_frameworks",
+      "winner_rule": "Correctness is the eligibility gate (all repetitions must pass); among eligible harnesses, a winner must have a strictly lower bootstrap 95% mean interval for provider-reported tokens. Latency is reported separately and does not rescue a token tie. A winner must pass all runs and have a non-overlapping bootstrap 95% mean-interval on the primary metric; overlapping intervals mean no clear winner."
+    }
+  },
+  "artifact_provenance": {
+    "implementation": "ish",
+    "ish_package_version": "0.2.3",
+    "benchmark_source_sha256": "d896ff943ed3867e765c0fe5074f2849f6ffcc7f0b497eb559938dc78beac65c",
+    "aggregation": "Means include every observation; correctness controls winner eligibility only."
+  }
+}

@@ -6,6 +6,8 @@ See the [official ISH documentation](https://ish-harness.github.io/) for runtime
 
 ## Benchmark Results Overview
 
+Results for **gpt-5.6-luna (ISH 0.2.1)** and **Claude Haiku 5.5 (ISH 0.2.3)** are side by side in [Results by model](RESULTS_BY_MODEL.md). The tables on this page are the gpt-5.6-luna, ISH 0.2.1 results.
+
 This page consolidates validated mean token usage, mean wall time, and mean residual from saved benchmark results. 🟩 marks a supported winner only (tokens or residual): all runs correct and a 95% bootstrap interval for the mean strictly below every other all-correct framework. No mark means no clear winner. Wall and residual values are in milliseconds. Residual is agent/framework time after subtracting model time. See each suite README for sources and measurement details.
 
 > These are benchmark-specific workloads, not a cross-suite ranking. Framework coverage differs by workload. LongBench has one 100-task pass on ISh 0.2.1, shown without a winner; the older three-run pooled means are from the 0.1.0 era. The τ² row is one selected task per framework, not a full-suite result. Local Runtime makes no model calls, so token usage is unavailable.

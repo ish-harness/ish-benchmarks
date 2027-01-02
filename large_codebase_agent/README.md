@@ -26,7 +26,7 @@ This is a controlled internal code-editing workload, not an official benchmark l
 
 ```sh
 uv sync --frozen --python 3.13
-uv pip install --python .venv/bin/python ish-harness==0.2.1   # ish is installed separately
+uv pip install --python .venv/bin/python ish-harness==0.2.3   # ish is installed separately
 uv run --no-sync python run.py
 ```
 
